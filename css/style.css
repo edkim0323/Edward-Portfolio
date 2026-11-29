@@ -2347,6 +2347,35 @@ ul, ol { list-style: none; }
   background: linear-gradient(90deg, var(--grey-5) 0%, transparent 100%);
 }
 
+/* ===== REVEL-SPECIFIC ===== */
+.revel .case-hero-gradient {
+  background: radial-gradient(ellipse at 80% 30%, rgba(59,130,246,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 0% 100%, rgba(59,130,246,0.05) 0%, transparent 50%),
+              linear-gradient(to bottom, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.45) 60%, rgba(12,12,12,0.85) 100%);
+}
+.revel .case-label-line { background: #3b82f6; }
+.revel .case-label-text { color: #3b82f6; }
+.revel .case-subtitle { color: #c8c5c0; }
+.revel .case-meta-label { color: var(--grey-34); }
+.revel .case-section-number { color: var(--grey-34); }
+.revel .case-section-name { color: #3b82f6; }
+.revel .case-section-line { background: var(--grey-34); }
+.revel .case-heading .accent { color: #3b82f6; }
+.revel .case-detail-label { color: var(--grey-34); }
+.revel .case-tag { color: var(--grey-34); border-color: var(--grey-34); }
+.revel .problem-card-desc { color: #c8c5c0; }
+.revel .case-hero-fade-left {
+  background: linear-gradient(90deg, var(--grey-5) 0%, transparent 100%);
+}
+.revel .sk-progress-fill,
+.revel .rv-progress-fill { background: #3b82f6; }
+.revel .sk-progress-btn.active,
+.revel .rv-progress-btn.active { color: #3b82f6; }
+.revel .sk-progress-btn.active::after,
+.revel .rv-progress-btn.active::after { background: #3b82f6; }
+.revel .sk-progress-nav a:hover,
+.revel .rv-progress-nav a:hover { color: #3b82f6; }
+
 /* ===== BACK TO TOP BUTTON ===== */
 .back-to-top {
   position: fixed;
