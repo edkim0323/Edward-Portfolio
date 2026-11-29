@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>METALITIX vs INFORMXR — Competitor Analysis Chart</title>
+<style>
+  :root {
+    --bg: #0a0d0f;
+    --panel: #11161a;
+    --panel-2: #0d1215;
+    --border: #1c2429;
+    --cyan: #22e6e6;
+    --cyan-soft: #4ff3f3;
+    --text: #e6edf0;
+    --muted: #8a969d;
+    --dim: #5c676d;
+    --warn: #ff7a59;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 48px 40px 64px;
+  }
+
+  /* Topbar — matches informXR branding */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brand {
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    font-size: 13px;
+  }
+  .brand .accent {
+    color: var(--cyan);
+    background: linear-gradient(90deg, var(--cyan), var(--cyan-soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .topbar nav span { margin-left: 28px; }
+
+  /* Header */
+  .section-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 36px;
+    line-height: 1.12;
+    margin: 0 0 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  h1 .accent { color: var(--cyan); }
+  .sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 820px;
+    margin: 0 0 28px;
+  }
+  .sub b { color: var(--text); }
+  .sub .c { color: var(--cyan); }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, var(--cyan), transparent 60%);
+    opacity: 0.45;
+    margin: 0 0 22px;
+  }
+
+  /* Chart table */
+  table.chart {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  table.chart thead th {
+    text-align: left;
+    padding: 16px 18px;
+    background: #0b1113;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table.chart thead th.metalitix { color: var(--warn); }
+  table.chart thead th.informxr { color: var(--cyan); }
+
+  table.chart tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  table.chart tbody tr:last-child td { border-bottom: none; }
+
+  /* Dimension cell */
+  .dim-cell { width: 16%; background: #0b1113; }
+  .dim-cell .name {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .dim-cell .tag-sub {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+
+  .meta-cell { width: 32%; color: var(--text); }
+  .info-cell { width: 32%; color: var(--cyan); }
+  .cat-cell { width: 14%; }
+
+  /* Orientation tag — matching informXR cyan */
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--cyan);
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .tag.warn {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+
+  .winner-m { color: var(--warn); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
+  .winner-i { color: var(--cyan); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; }
+
+  .legend {
+    display: flex;
+    gap: 22px;
+    margin: 22px 0 14px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .legend .sw {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .legend .sw-cy { background: var(--cyan); }
+  .legend .sw-wn { background: var(--warn); }
+
+  /* Graph section */
+  .graph-section {
+    margin-top: 56px;
+  }
+  .graph-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .graph-title .accent { color: var(--cyan); }
+  .graph-sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 22px;
+    max-width: 820px;
+  }
+
+  /* Legend strip for graph */
+  .graph-legend {
+    display: flex;
+    gap: 28px;
+    margin: 0 0 18px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .graph-legend .sw {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .graph-legend .sw-cy { background: var(--cyan); }
+  .graph-legend .sw-wn { background: var(--warn); }
+
+  /* Single-track bars */
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 220px 1fr 110px;
+    gap: 20px;
+    align-items: center;
+  }
+  .bar-row .label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .track {
+    height: 22px;
+    background: transparent;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+  }
+  .fill.cy { background: var(--cyan); opacity: 0.95; }
+  .fill.wn { background: var(--warn); opacity: 0.9; }
+  .bar-winner {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-align: left;
+  }
+  .bar-winner.cy { color: var(--cyan); }
+  .bar-winner.wn { color: var(--warn); }
+
+  /* Winner table */
+  table.winner-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  table.winner-table thead th {
+    text-align: left;
+    padding: 14px 18px;
+    background: #0b1113;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  table.winner-table tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  table.winner-table tbody tr:last-child td { border-bottom: none; }
+  table.winner-table td.winner-cy {
+    color: var(--cyan);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.08em;
+  }
+  table.winner-table td.winner-wn {
+    color: var(--warn);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .stat {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    padding: 20px 18px;
+    text-align: left;
+  }
+  .stat .num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .stat .num .u {
+    font-size: 13px;
+    color: var(--muted);
+    margin-left: 2px;
+    font-weight: 600;
+  }
+  .stat .lbl {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 28px;
+    padding-top: 18px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">INFORM<span class="accent">XR</span></div>
+    <nav>
+      <span>COMPETITIVE</span>
+      <span>UX ANALYSIS</span>
+      <span>APR · 2026</span>
+    </nav>
+  </div>
+
+  <div class="section-label">// COMPETITOR TEARDOWN</div>
+  <h1>METALITIX <span class="accent">vs</span> INFORMXR — UX Landscape</h1>
+  <p class="sub">Cross-category comparison between an <b>analytics</b> incumbent and an <b class="c">enterprise XR</b> challenger. One chart, every dimension.</p>
+  <div class="rule"></div>
+
+  <table class="chart">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th class="metalitix">METALITIX</th>
+        <th class="informxr">INFORMXR</th>
+        <th>Orientation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- HIGH LEVEL -->
+      <tr>
+        <td class="dim-cell"><div class="name">Core Use Case</div><div class="tag-sub">01 · Overview</div></td>
+        <td class="meta-cell">Data analysis &amp; dashboards</td>
+        <td class="info-cell">Immersive industrial workflows</td>
+        <td class="cat-cell"><span class="tag">Overview</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Target Users</div><div class="tag-sub">02 · Audience</div></td>
+        <td class="meta-cell">Analysts, admins, reviewers</td>
+        <td class="info-cell">Field workers, engineers, operators</td>
+        <td class="cat-cell"><span class="tag">Audience</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Interaction Model</div><div class="tag-sub">03 · Modality</div></td>
+        <td class="meta-cell">2D UI — dashboards, tables</td>
+        <td class="info-cell">3D / AR / VR environments</td>
+        <td class="cat-cell"><span class="tag">Modality</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Complexity Type</div><div class="tag-sub">04 · Complexity</div></td>
+        <td class="meta-cell">Cognitive — data-heavy</td>
+        <td class="info-cell">Physical + spatial — environment-heavy</td>
+        <td class="cat-cell"><span class="tag">Complexity</span></td>
+      </tr>
+
+      <!-- UX -->
+      <tr>
+        <td class="dim-cell"><div class="name">Onboarding</div><div class="tag-sub">05 · Learnability</div></td>
+        <td class="meta-cell">Data setup complexity; dashboard config friction; data → visualization mental model</td>
+        <td class="info-cell">XR hardware familiarity; spatial navigation learning curve; guided simulations &amp; training</td>
+        <td class="cat-cell"><span class="tag">Learnability</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Navigation</div><div class="tag-sub">06 · Interaction</div></td>
+        <td class="meta-cell">Menus, tabs, dashboards</td>
+        <td class="info-cell">Spatial movement, gestures</td>
+        <td class="cat-cell"><span class="tag">Interaction</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Input</div><div class="tag-sub">07 · Interaction</div></td>
+        <td class="meta-cell">Mouse, keyboard</td>
+        <td class="info-cell">Hands, controllers, gaze</td>
+        <td class="cat-cell"><span class="tag">Interaction</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Feedback</div><div class="tag-sub">08 · Interaction</div></td>
+        <td class="meta-cell">Visual UI states</td>
+        <td class="info-cell">Immersive, real-time feedback</td>
+        <td class="cat-cell"><span class="tag">Interaction</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Info Consumption</div><div class="tag-sub">09 · Data Display</div></td>
+        <td class="meta-cell">Dense dashboards; multi-layered data; requires analytical interpretation</td>
+        <td class="info-cell">Contextual overlays; "see it where it happens"; reduces context switching</td>
+        <td class="cat-cell"><span class="tag">Data</span></td>
+      </tr>
+
+      <!-- COLLABORATION -->
+      <tr>
+        <td class="dim-cell"><div class="name">Comments</div><div class="tag-sub">10 · Collab</div></td>
+        <td class="meta-cell">Structured threads</td>
+        <td class="info-cell">Limited / session-based</td>
+        <td class="cat-cell"><span class="tag">Collab</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Real-time Collab</div><div class="tag-sub">11 · Collab</div></td>
+        <td class="meta-cell">Possible</td>
+        <td class="info-cell">Synchronous sessions</td>
+        <td class="cat-cell"><span class="tag">Collab</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Context Sharing</div><div class="tag-sub">12 · Collab</div></td>
+        <td class="meta-cell">Data-driven</td>
+        <td class="info-cell">Spatial / visual</td>
+        <td class="cat-cell"><span class="tag">Collab</span></td>
+      </tr>
+
+      <!-- PERFORMANCE -->
+      <tr>
+        <td class="dim-cell"><div class="name">Performance Risk</div><div class="tag-sub">13 · Performance</div></td>
+        <td class="meta-cell">Slow dashboards; data loading delays</td>
+        <td class="info-cell">Latency breaks immersion; hardware constraints</td>
+        <td class="cat-cell"><span class="tag warn">Risk</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Latency Tolerance</div><div class="tag-sub">14 · Performance</div></td>
+        <td class="meta-cell">1–2s UI latency tolerance (&lt;100ms perceived instant)</td>
+        <td class="info-cell">20–50ms XR latency tolerance (0ms skeleton paint target)</td>
+        <td class="cat-cell"><span class="tag">Performance</span></td>
+      </tr>
+
+      <!-- PAIN POINTS -->
+      <tr>
+        <td class="dim-cell"><div class="name">Pain Points</div><div class="tag-sub">15 · Friction</div></td>
+        <td class="meta-cell">"I don't know where to start" · "Too many options" · "Hard to find key actions"</td>
+        <td class="info-cell">"Hard to control precisely" · "Physical fatigue over time" · "Requires training before value"</td>
+        <td class="cat-cell"><span class="tag warn">Friction</span></td>
+      </tr>
+
+      <!-- POSITIONING -->
+      <tr>
+        <td class="dim-cell"><div class="name">Ease of Use</div><div class="tag-sub">16 · Positioning</div></td>
+        <td class="meta-cell">Higher barrier — dashboard complexity</td>
+        <td class="info-cell"><span class="winner-i">Winner —</span> lower barrier, no hardware dependency</td>
+        <td class="cat-cell"><span class="tag">Positioning</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Immersion</div><div class="tag-sub">17 · Positioning</div></td>
+        <td class="meta-cell"><span class="winner-m">Winner —</span> spatial + real-world context</td>
+        <td class="info-cell">2D abstraction — less immersive</td>
+        <td class="cat-cell"><span class="tag warn">Positioning</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Scalability</div><div class="tag-sub">18 · Positioning</div></td>
+        <td class="meta-cell">Heavier per-seat / per-env rollout</td>
+        <td class="info-cell"><span class="winner-i">Winner —</span> easier deployment across orgs</td>
+        <td class="cat-cell"><span class="tag">Positioning</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Async Collaboration</div><div class="tag-sub">19 · Positioning</div></td>
+        <td class="meta-cell">Session-bound, less documented</td>
+        <td class="info-cell"><span class="winner-i">Winner —</span> comments, threads, tracking</td>
+        <td class="cat-cell"><span class="tag">Positioning</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Real-time Teamwork</div><div class="tag-sub">20 · Positioning</div></td>
+        <td class="meta-cell"><span class="winner-m">Winner —</span> shared immersive sessions</td>
+        <td class="info-cell">Cursor / presence needs closure</td>
+        <td class="cat-cell"><span class="tag warn">Positioning</span></td>
+      </tr>
+
+      <!-- OPPORTUNITIES -->
+      <tr>
+        <td class="dim-cell"><div class="name">Opportunity 01</div><div class="tag-sub">21 · Strategy</div></td>
+        <td class="meta-cell">Borrow from XR strengths</td>
+        <td class="info-cell">Contextual data display; visual storytelling over raw charts</td>
+        <td class="cat-cell"><span class="tag">Strategy</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Opportunity 02</div><div class="tag-sub">22 · Strategy</div></td>
+        <td class="meta-cell">Lean into native strengths</td>
+        <td class="info-cell">Precision · structured workflows · async collaboration</td>
+        <td class="cat-cell"><span class="tag">Strategy</span></td>
+      </tr>
+      <tr>
+        <td class="dim-cell"><div class="name">Opportunity 03</div><div class="tag-sub">23 · Strategy</div></td>
+        <td class="meta-cell">Differentiate clearly</td>
+        <td class="info-cell">Compete on time-to-insight &amp; zero-hardware deployment</td>
+        <td class="cat-cell"><span class="tag">Strategy</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <span><span class="sw sw-cy"></span>INFORMXR advantage</span>
+    <span><span class="sw sw-wn"></span>METALITIX advantage</span>
+  </div>
+
+  <!-- GRAPH SECTION -->
+  <section class="graph-section">
+    <div class="section-label">// 05 — POSITIONING SUMMARY</div>
+    <h2 class="graph-title">Who wins <span class="accent">which dimension</span></h2>
+
+    <div class="graph-legend">
+      <span><span class="sw sw-cy"></span>INFORMXR advantage</span>
+      <span><span class="sw sw-wn"></span>METALITIX advantage</span>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row">
+        <div class="label">Ease of Use</div>
+        <div class="track"><div class="fill cy" style="width:72%;"></div></div>
+        <div class="bar-winner cy">INFORMXR</div>
+      </div>
+      <div class="bar-row">
+        <div class="label">Immersion</div>
+        <div class="track"><div class="fill wn" style="width:88%;"></div></div>
+        <div class="bar-winner wn">METALITIX</div>
+      </div>
+      <div class="bar-row">
+        <div class="label">Scalability</div>
+        <div class="track"><div class="fill cy" style="width:82%;"></div></div>
+        <div class="bar-winner cy">INFORMXR</div>
+      </div>
+      <div class="bar-row">
+        <div class="label">Async Collaboration</div>
+        <div class="track"><div class="fill cy" style="width:78%;"></div></div>
+        <div class="bar-winner cy">INFORMXR</div>
+      </div>
+      <div class="bar-row">
+        <div class="label">Real-time Teamwork</div>
+        <div class="track"><div class="fill wn" style="width:84%;"></div></div>
+        <div class="bar-winner wn">METALITIX</div>
+      </div>
+    </div>
+
+    <table class="winner-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Winner</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ease of Use</td>
+          <td class="winner-cy">INFORMXR</td>
+          <td>Lower barrier — no hardware dependency</td>
+        </tr>
+        <tr>
+          <td>Immersion</td>
+          <td class="winner-wn">METALITIX</td>
+          <td>Spatial + real-world context</td>
+        </tr>
+        <tr>
+          <td>Scalability</td>
+          <td class="winner-cy">INFORMXR</td>
+          <td>Easier deployment across orgs</td>
+        </tr>
+        <tr>
+          <td>Collaboration (async)</td>
+          <td class="winner-cy">INFORMXR</td>
+          <td>Comments, threads, tracking</td>
+        </tr>
+        <tr>
+          <td>Real-time Teamwork</td>
+          <td class="winner-wn">METALITIX</td>
+          <td>Shared immersive sessions</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Latency benchmark callouts -->
+    <div class="stat-row">
+      <div class="stat">
+        <div class="num">20–50<span class="u">ms</span></div>
+        <div class="lbl">XR Latency Tolerance</div>
+      </div>
+      <div class="stat">
+        <div class="num">1–2<span class="u">s</span></div>
+        <div class="lbl">UI Latency Tolerance</div>
+      </div>
+      <div class="stat">
+        <div class="num">&lt;100<span class="u">ms</span></div>
+        <div class="lbl">Perceived Instant</div>
+      </div>
+      <div class="stat">
+        <div class="num">0<span class="u">ms</span></div>
+        <div class="lbl">Skeleton Paint Target</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>INFORMXR · COMPETITIVE INTELLIGENCE</span>
+    <span>PAGE 01 / 01</span>
+  </footer>
+
+</div>
+</body>
+</html>

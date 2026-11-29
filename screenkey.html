@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenkey - Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=JetBrains+Mono:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body class="screenkey">
+  <a href="#case-overview" class="skip-to-content">Skip to main content</a>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Edward Kim — Home"><img src="assets/home/logo.png" alt="Edward Kim logo"></a>
+      <div class="nav-links">
+        <a href="index.html#services" aria-label="View services">Projects</a>
+        <a href="index.html#about" aria-label="About Edward Kim">About</a>
+        <a href="index.html#contact" aria-label="Get in touch">Contact</a>
+        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener" aria-label="View resume">Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CASE STUDY HERO ===== -->
+  <section class="case-hero">
+    <div class="case-hero-bg">
+      <video id="skHeroBgVideo" muted playsinline preload="auto" class="case-hero-bg-video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1s ease;">
+        <source src="assets/screenkey/sk-hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="case-hero-gradient"></div>
+    </div>
+    <div class="case-hero-fade-left"></div>
+    <button id="skReplayBtn" class="sk-replay-btn" aria-label="Replay preview video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      Replay
+    </button>
+    <div class="case-hero-content">
+      <div class="case-label">
+        <span class="case-label-line"></span>
+        <span class="case-label-text">Case Study</span>
+      </div>
+      <h1 class="sr-only">Screenkey Case Study</h1>
+      <img src="assets/screenkey/title.png" alt="Screenkey" class="case-title-image" style="height: 144px; max-width: 100%;">
+      <p class="case-subtitle">Encrypted screenings with flexible collaboration tools, accessible on any device, anywhere.</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <div class="case-meta-label">Role</div>
+          <div class="case-meta-value">Senior Product Designer</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Timeline</div>
+          <div class="case-meta-value">5 Months, 2025-2026</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Scope</div>
+          <div class="case-meta-value">Concept &rarr; MVP</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Platform</div>
+          <div class="case-meta-value">Web, Mobile, TV</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 01 / OVERVIEW ===== -->
+  <section class="case-section" id="case-overview">
+    <div class="case-section-header">
+      <span class="case-section-number">01 /</span>
+      <span class="case-section-name">Overview</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="case-overview-grid">
+      <div class="case-overview-left">
+        <h2 class="case-heading">Encrypted <span class="accent">Screenings,</span> Flexible Tools.</h2>
+        <p class="case-body">ScreenKey is a secure screening platform that bridges the gap between production and distribution — giving teams encrypted screenings with flexible collaboration tools, accessible on any device.</p>
+        <div class="case-tags">
+          <span class="case-tag">Figma &amp; Figma Make</span>
+          <span class="case-tag">FigJam</span>
+          <span class="case-tag">Miro</span>
+          <span class="case-tag">AI Research</span>
+          <span class="case-tag">Confluence</span>
+        </div>
+      </div>
+      <div class="case-overview-right">
+        <div class="case-detail-row">
+          <span class="case-detail-label">Industry</span>
+          <span class="case-detail-value">Entertainment / Film Tech</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Platform</span>
+          <span class="case-detail-value">iOS &amp; Android Mobile, Web, TV</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Stage</span>
+          <span class="case-detail-value">Concept &rarr; Architecture &rarr; MVP</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Model</span>
+          <span class="case-detail-value">2-Sided Marketplace</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Deliverables</span>
+          <span class="case-detail-value">Research &middot; IA &middot; Hi-Fi Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 / THE PROBLEM ===== -->
+  <section class="case-section" id="case-problem">
+    <div class="case-section-header">
+      <span class="case-section-number">02 /</span>
+      <span class="case-section-name">The Problem</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div style="display: flex; gap: 64px; align-items: flex-start;">
+      <!-- LEFT COLUMN -->
+      <div style="flex: 1;">
+        <h2 class="case-heading">Teams Are Losing Context At The <span class="accent">Workflow Cliff</span></h2>
+        <div style="margin-top: 48px;">
+          <img src="assets/screenkey/industry-interview.png" alt="Industry Interview" style="width: 95%; border-radius: 12px;">
+          <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #5a5754; margin-top: 12px; text-align: left;">Industry Interview</p>
+        </div>
+      </div>
+      <!-- RIGHT COLUMN -->
+      <div style="flex: 1;">
+        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+          <div class="problem-card-header">
+            <span class="problem-card-title">Context Lost</span>
+            <span class="problem-card-number">01</span>
+          </div>
+          <p class="problem-card-desc">Switching platforms mid-lifecycle destroys metadata and organizational structure built in production.</p>
+        </div>
+        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+          <div class="problem-card-header">
+            <span class="problem-card-title">One-Size UX Fails</span>
+            <span class="problem-card-number">02</span>
+          </div>
+          <p class="problem-card-desc">Tools that work for producers overwhelm critics. Tools for viewers frustrate post-production supervisors.</p>
+        </div>
+        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+          <div class="problem-card-header">
+            <span class="problem-card-title">No Secure Bridge</span>
+            <span class="problem-card-number">03</span>
+          </div>
+          <p class="problem-card-desc">Distribution tools are flat and rigid. They offer no way to carry the richness of production context through to delivery.</p>
+        </div>
+        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+          <div class="problem-card-header">
+            <span class="problem-card-title">Status Blindness</span>
+            <span class="problem-card-number">04</span>
+          </div>
+          <p class="problem-card-desc">Admins have no real-time clarity on whether a project is Live or Secure &mdash; causing costly errors.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 / RESEARCH PROCESS ===== -->
+  <section class="case-section" id="case-research" style="padding-right: 0; overflow: hidden;">
+    <div style="display: flex; gap: 96px; align-items: center;">
+      <!-- LEFT: Text content -->
+      <div style="flex: 0 0 720px;">
+        <div class="case-section-header">
+          <span class="case-section-number">03 /</span>
+          <span class="case-section-name">Research Process</span>
+          <div class="case-section-line"></div>
+        </div>
+        <h2 class="case-heading">Early Brainstorm &amp; <span class="accent">Discovery</span></h2>
+        <p class="case-body" style="margin-top: 24px;">12 deep-dive industry interviews and competitive analysis of 5 legacy platforms revealed a universal pattern.</p>
+        <div style="margin-top: 32px; padding: 0 16px;">
+          <div class="research-item">
+            <span class="research-item-num">01</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Deep-Dive Interviews</div>
+              <div class="research-item-desc">Industry sessions with producers, press and post-production teams.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">02</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Platform Analysis</div>
+              <div class="research-item-desc">Competitive analysis: Frame.io, Indee., Vimeo, Aspera, Screening Room.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">03</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Persona Identification</div>
+              <div class="research-item-desc">Distinct mental models: Admin (hierarchical) and Viewer (curated).</div>
+            </div>
+          </div>
+          <div class="research-item" style="border-bottom: none;">
+            <span class="research-item-num">04</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Architecture &rarr; Validation</div>
+              <div class="research-item-desc">Information architecture, hi-fi prototyping, usability testing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- RIGHT: Persona carousel -->
+      <div style="flex: 1; min-width: 0; position: relative;">
+        <div class="persona-carousel" id="personaCarousel" style="display: flex; gap: 16px; overflow: hidden; scroll-behavior: smooth;">
+          <img src="assets/screenkey/persona-1.png" alt="Maya Patel - Project Manager" class="persona-slide" style="border-radius: 24px; height: 506px; width: auto; flex-shrink: 0;">
+          <img src="assets/screenkey/persona-2.png" alt="Jordan Kim - Reviewer" class="persona-slide" style="border-radius: 24px; height: 506px; width: auto; flex-shrink: 0;">
+        </div>
+        <!-- Carousel Left Arrow (hidden initially) -->
+        <button id="personaPrev" aria-label="Previous persona" style="position: absolute; left: 24px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(168,85,247,0.9); border: none; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 2; transition: background 0.2s;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <!-- Carousel Right Arrow -->
+        <button id="personaNext" aria-label="Next persona" style="position: absolute; right: 24px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(168,85,247,0.9); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; transition: background 0.2s;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var carousel = document.getElementById('personaCarousel');
+        var nextBtn = document.getElementById('personaNext');
+        var prevBtn = document.getElementById('personaPrev');
+        var idx = 0;
+        function scrollTo(i) {
+          var slides = carousel.querySelectorAll('.persona-slide');
+          idx = i;
+          var offset = slides[idx].offsetLeft - carousel.offsetLeft;
+          carousel.scrollTo({ left: offset, behavior: 'smooth' });
+          // Show/hide arrows
+          prevBtn.style.display = idx > 0 ? 'flex' : 'none';
+          nextBtn.style.display = idx < slides.length - 1 ? 'flex' : 'none';
+        }
+        if(nextBtn && prevBtn && carousel) {
+          nextBtn.addEventListener('click', function(){
+            var slides = carousel.querySelectorAll('.persona-slide');
+            if(idx < slides.length - 1) scrollTo(idx + 1);
+          });
+          prevBtn.addEventListener('click', function(){
+            if(idx > 0) scrollTo(idx - 1);
+          });
+        }
+      })();
+    </script>
+  </section>
+
+  <!-- ===== 04 / ECOSYSTEM & USERS ===== -->
+  <section class="case-section" id="case-ecosystem">
+    <div class="case-section-header">
+      <span class="case-section-number">04 /</span>
+      <span class="case-section-name">Ecosystem &amp; Users</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Dual-System <span class="accent">Architecture</span></h2>
+    <div style="margin-top: 56px;">
+      <div style="border: 0.5px solid #5a5754; padding: 56px 48px; border-radius: 24px; overflow: clip;">
+        <!-- Single 3-column layout: Admin | Divider | Reviewer -->
+        <div style="display: flex; gap: 0;">
+          <!-- Admin Column -->
+          <div style="flex: 1; padding-right: 40px;">
+            <div style="padding-bottom: 72px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 10.4px; letter-spacing: 2px; text-transform: uppercase; color: #5a5754; margin-bottom: 19px;">ADMIN</div>
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 1px; text-transform: uppercase; color: #f0ece4; line-height: 51.2px;">Producers / Operations</div>
+              <div style="font-family: 'Inter', sans-serif; font-weight: 300; font-style: italic; font-size: 13px; color: #5a5754; margin-top: 8px;">Hierarchical — like Google Drive</div>
+              <div style="margin-top: 24px; display: flex; gap: 24px;">
+                <div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">3-Tier nested folder structure</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Permission-level controls</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Real-time status + feedback loops</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Asset version management</span></div>
+                </div>
+                <div>
+                  <div style="margin-bottom: 24px;">
+                    <div style="background: rgba(168,85,247,0.15); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #a855f7; margin-bottom: 8px;">UX RISK</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #b3b3b3; line-height: 20px;">Confusing invite flow causes ~30% drop-off. Use clear steps + progress indicator.</div>
+                  </div>
+                  <div>
+                    <div style="background: rgba(168,85,247,0.15); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #a855f7; margin-bottom: 8px;">TRUST SIGNAL</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #b3b3b3; line-height: 20px;">Show admin name, org &amp; logo. Builds reviewer confidence before joining.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <img src="assets/screenkey/ecosystem-admin.png" alt="Admin Flow Diagram" style="width: 100%; height: auto; object-fit: contain;">
+          </div>
+          <!-- Single Continuous Vertical Divider -->
+          <div style="width: 1px; background: #5a5754; flex-shrink: 0;"></div>
+          <!-- Reviewer Column -->
+          <div style="flex: 1; padding-left: 40px;">
+            <div style="padding-bottom: 72px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 10.4px; letter-spacing: 2px; text-transform: uppercase; color: #5a5754; margin-bottom: 19px;">REVIEWER</div>
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 1px; text-transform: uppercase; color: #f0ece4; line-height: 51.2px;">Collaborators / Stakeholders</div>
+              <div style="font-family: 'Inter', sans-serif; font-weight: 300; font-style: italic; font-size: 13px; color: #5a5754; margin-top: 8px;">Curated — like Netflix / OTT</div>
+              <div style="margin-top: 24px; display: flex; gap: 24px;">
+                <div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Context-First Hub layout</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Cinema-first experience</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">No technical noise</span></div>
+                  <div style="padding: 10px 0 10px 20px; position: relative;"><span style="position: absolute; left: 0; top: 50%; width: 8px; height: 1px; background: #a855f7;"></span><span style="font-family: 'Arial', sans-serif; font-size: 14px; color: #c8c5c0;">Role-aware persistent navigation</span></div>
+                </div>
+                <div>
+                  <div style="margin-bottom: 24px;">
+                    <div style="background: rgba(168,85,247,0.15); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #a855f7; margin-bottom: 8px;">ENGAGEMENT</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #b3b3b3; line-height: 20px;">Onboarding tutorial. No dead-end states after join.</div>
+                  </div>
+                  <div>
+                    <div style="background: rgba(168,85,247,0.15); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #a855f7; margin-bottom: 8px;">TRUST SIGNAL</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #b3b3b3; line-height: 20px;">Always show who invited you, what project, why.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <img src="assets/screenkey/ecosystem-reviewer.png" alt="Reviewer Flow Diagram" style="width: 100%; height: auto; object-fit: contain;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 05 / COMPETITOR ANALYSIS ===== -->
+  <section class="case-section" id="case-competitors">
+    <div class="case-section-header">
+      <span class="case-section-number">05 /</span>
+      <span class="case-section-name">Competitor Analysis</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="competitor-grid">
+      <div class="competitor-left">
+        <h2 class="case-heading">Admin vs User <span class="accent">Structures</span></h2>
+        <p class="case-body">How competing platforms separate admin control from end-user experience — and where the gaps live.</p>
+        <div class="key-insight">
+          <div class="key-insight-label">Key Insight</div>
+          <p class="key-insight-text">Every competitor either exposes full project structure (Frame.io) or completely hides it (Indee, Vision Media, CineSend, Screeners.com). None offer a middle ground — selective transparency that gives users context without complexity.</p>
+        </div>
+      </div>
+      <div class="competitor-right">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Admin View</th>
+              <th>User View</th>
+              <th>Orientation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="comp-platform">Frame.io</div>
+                <div class="comp-subtitle">Production-Centric</div>
+              </td>
+              <td><span class="comp-desc">Workspace &rarr; Projects &rarr; Folders &rarr; Files; role-based perms; versioning &amp; feedback</span></td>
+              <td><span class="comp-desc">Projects they're invited to &rarr; Folders &rarr; Files; can review/comment</span></td>
+              <td><span class="comp-badge">Production</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="comp-platform">Indee.tv</div>
+                <div class="comp-subtitle">Awards &amp; Sales</div>
+              </td>
+              <td><span class="comp-desc">Campaigns/Screening Rooms; viewer perms; analytics; forensic watermark &amp; security</span></td>
+              <td><span class="comp-desc">Curated screening room — playlist or single asset; no folders, no collaboration</span></td>
+              <td><span class="comp-badge">Distribution</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="comp-platform">Vision Media</div>
+                <div class="comp-subtitle">Enterprise Campaigns</div>
+              </td>
+              <td><span class="comp-desc">Campaigns by Title/Season; branded FYC portals; invitation control &amp; analytics</span></td>
+              <td><span class="comp-desc">Branded portal with titles; playback-only; no comments or annotations</span></td>
+              <td><span class="comp-badge">Awards</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="comp-platform">CineSend</div>
+                <div class="comp-subtitle">Indie &amp; Festivals</div>
+              </td>
+              <td><span class="comp-desc">Festival/Distributor portals; DRM, expiry, geo-blocking; secure delivery methods</span></td>
+              <td><span class="comp-desc">Festival portal or secure link; playback-only; temporary &amp; restricted access</span></td>
+              <td><span class="comp-badge">Festivals</span></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="comp-platform">Screeners.com</div>
+                <div class="comp-subtitle">Press Access</div>
+              </td>
+              <td><span class="comp-desc">Studio campaigns; curated hubs; per-user watermark; campaign analytics &amp; branding</span></td>
+              <td><span class="comp-desc">Netflix-like gallery by title/episode; playback-only; no uploads or comments</span></td>
+              <td><span class="comp-badge">Awards/Press</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 / INFORMATION ARCHITECTURE ===== -->
+  <section class="case-section" id="case-ia">
+    <div class="case-section-header">
+      <span class="case-section-number">06 /</span>
+      <span class="case-section-name">Information Architecture</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Scalable <span class="accent">3-Tier</span> Structure</h2>
+    <p class="case-body">A flat list fails after 20% of items. This hierarchy scales from a single indie short to a multi-season enterprise distribution.</p>
+    <div class="tier-row">
+      <div class="tier-card">
+        <div class="tier-label">Tier 1</div>
+        <div class="tier-title">Main Folder</div>
+        <div class="tier-desc">Studio / Distribution Company Project Title</div>
+      </div>
+      <div class="tier-arrow">&rarr;</div>
+      <div class="tier-card">
+        <div class="tier-label">Tier 2</div>
+        <div class="tier-title">Subfolder</div>
+        <div class="tier-desc">Season / Category / Screener Group Press Slate</div>
+      </div>
+      <div class="tier-arrow">&rarr;</div>
+      <div class="tier-card">
+        <div class="tier-label">Tier 3</div>
+        <div class="tier-title">Asset</div>
+        <div class="tier-desc">Film_Final_v1.mov Episode_01.4K.mov</div>
+      </div>
+    </div>
+    <div class="case-image-row" style="margin-top: 56px;">
+      <div style="flex: 1;">
+        <img src="assets/screenkey/grid-view.png" alt="Grid View" style="width: 100%; border-radius: 12px;">
+        <p class="tier-view-label">Grid View</p>
+        <p class="tier-view-desc">Grid view in the ScreenKey app presents content as visual cards with thumbnails, making it easier for users to quickly browse and recognize projects or media, especially during exploration or when visuals matter most. In contrast, list view organizes content in a structured, table-like format with detailed metadata such as dates, access levels, and status, which supports efficient scanning, comparison, and task-driven actions like sorting or managing permissions.</p>
+      </div>
+      <div style="flex: 1;">
+        <img src="assets/screenkey/list-view.png" alt="List View" style="width: 100%; border-radius: 12px;">
+        <p class="tier-view-label">List View</p>
+        <p class="tier-view-desc">List view in the ScreenKey app displays content in a structured, row-based format with key details like file name, date, access permissions, and status, enabling users to efficiently scan, compare, and manage large amounts of data. This layout supports task-driven workflows such as sorting, filtering, and bulk actions, making it especially useful for admins or power users who need quick access to detailed information and control over sharing or review processes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 / UX FINDINGS ===== -->
+  <section class="case-section" id="case-ux">
+    <div class="case-section-header">
+      <span class="case-section-number">07 /</span>
+      <span class="case-section-name">UX Findings</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Design <span class="accent">Decisions</span></h2>
+    <p class="case-body">Design decisions are based on direct feedback from industry users, revealing current pain points with Screenkey.</p>
+    <div style="margin-top: 72px; display: flex; flex-direction: column; gap: 80px;">
+      <!-- Reviewer Access Clarity -->
+      <div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; color: #c8c5c0; line-height: 51.2px; margin-bottom: 32px;">Reviewer Access Clarity - Claim Access Modal</div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; padding: 24px 32px; overflow: clip;">
+          <div style="display: flex; align-items: stretch;">
+            <div style="flex: 1; padding: 40px; display: flex; flex-direction: column;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.1</div>
+              <div style="background: #0b0b0b; padding: 32px; display: flex; justify-content: center; align-items: center; margin-bottom: 24px; flex: 1;"><img src="assets/screenkey/ux-reviewer-v1.png" alt="V1" style="max-width: 100%; height: auto;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(239,68,68,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #ef4444;">PROBLEM</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Reviewers were entering projects from a shared invite link without enough context. It felt unclear whether they were joining a screening event, opening a project, or viewing a file.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px; display: flex; flex-direction: column;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.2</div>
+              <div style="background: #0b0b0b; padding: 32px; display: flex; justify-content: center; align-items: center; margin-bottom: 24px; flex: 1;"><img src="assets/screenkey/ux-reviewer-v2.png" alt="V2" style="max-width: 100%; height: auto;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(34,197,94,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #22c55e;">SOLUTION</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Introduced a clearer invite-entry experience with project context upfront — including project title, relevant details, and a direct path to view invited projects.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;">IMPACT</div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #c8c5c0; letter-spacing: 0.43px; margin-bottom: 32px;">Reduced confusion at entry and made reviewer access feel intentional, not like a generic link handoff.</p>
+              <img src="assets/screenkey/ux-reviewer-impact.png" alt="Impact" style="width: 100%;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduction in Time to First-Action -->
+      <div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; color: #c8c5c0; line-height: 51.2px; margin-bottom: 32px;">Reduction in Time to First-Action - Onboarding page</div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; padding: 24px 32px; overflow: clip;">
+          <div style="display: flex; align-items: stretch;">
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.1</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-time-v1.png" alt="V1" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(239,68,68,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #ef4444;">PROBLEM</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Users are being pushed into a pricing decision before experiencing any product value, leading to high bounce rates. Without context, trust, or understanding of benefits, users are more likely to leave instead of engaging.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.2</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-time-v2.png" alt="V2" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(34,197,94,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #22c55e;">SOLUTION</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Shift to a value-first experience by letting users create a project immediately instead of showing pricing upfront. Use a subtle upgrade banner to communicate limits and only prompt for plans after users experience value, reducing bounce and improving engagement.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;">IMPACT</div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #c8c5c0; letter-spacing: 0.43px;">This shift to a value-first onboarding reduces bounce, increases user activation (more users creating their first project), and improves conversion by introducing pricing after users experience value. It also enhances user confidence and sense of control, leading to higher engagement and a smoother overall experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Permission Transparency - Sharing page -->
+      <div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; color: #c8c5c0; line-height: 51.2px; margin-bottom: 32px;">Permission Transparency - Sharing page</div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; padding: 24px 32px; overflow: clip;">
+          <div style="display: flex; align-items: stretch;">
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.1</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-perm1-v1.png" alt="V1" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(239,68,68,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #ef4444;">PROBLEM</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Access management was inconsistent, with Upload Access misplaced outside the Sharing tab. This led to low discoverability and confusion about managing permissions. Users struggled to understand how different access types.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.2</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-perm1-v2.png" alt="V2" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(34,197,94,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #22c55e;">SOLUTION</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">All access controls were centralized into a unified Sharing experience by introducing an Upload Access sub-tab alongside existing sharing options, using consistent UI patterns and interaction models.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;">IMPACT</div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #c8c5c0; letter-spacing: 0.43px; margin-bottom: 32px;">Upload Access being explicitly defined reduces ambiguity around contributor roles.</p>
+              <img src="assets/screenkey/ux-perm1-impact.png" alt="Impact" style="width: 100%;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reduction in Time to First-Action - Feedback Modal -->
+      <div>
+        <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 1px; text-transform: uppercase; color: #c8c5c0; line-height: 51.2px; margin-bottom: 32px;">Reduction in Time to First-Action - feedback modal</div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; padding: 24px 32px; overflow: clip;">
+          <div style="display: flex; align-items: stretch;">
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.1</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-perm2-v1.png" alt="V1" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(239,68,68,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #ef4444;">PROBLEM</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">ScreenKey's feedback workflow is inefficient due to unclear comment organization, weak status visibility, limited reply feedback visibility, and poor video navigation, making it difficult for users to quickly review, respond to, and act on feedback.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; margin-bottom: 32px;">V.2</div>
+              <div style="border: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;"><img src="assets/screenkey/ux-perm2-v2.png" alt="V2" style="width: 100%;"></div>
+              <div style="margin-bottom: 12px;"><span style="background: rgba(34,197,94,0.12); display: inline-block; padding: 3px 8px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 10px; letter-spacing: 1px; color: #22c55e;">SOLUTION</span></div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #b3b3b3; letter-spacing: 0.43px;">Simplify the experience by introducing clear sorting, visible comment and reply states (new/seen/resolved), one-click timestamp navigation, intuitive filtering, and a more structured reply feedback flow to support fast scanning, response, and prioritization.</p>
+            </div>
+            <div style="width: 1px; background: #5a5754;"></div>
+            <div style="flex: 1; padding: 40px;">
+              <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 48px; color: #5a5754; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;">IMPACT</div>
+              <p style="font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 22px; color: #c8c5c0; letter-spacing: 0.43px;">Simplifying the experience with clear sorting, visible comment states, and structured reply flows improves users' ability to quickly scan and prioritize feedback, reducing time spent searching for relevant information. Features like one-click timestamp navigation and intuitive filtering enable faster access to context, leading to more efficient decision-making and response workflows. Overall, this enhances clarity, reduces missed or unresolved comments, and supports a more organized and responsive collaboration experience.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 / HI-FIDELITY DESIGN ===== -->
+  <section class="case-section" id="case-hifi">
+    <div class="case-section-header">
+      <span class="case-section-number">08 /</span>
+      <span class="case-section-name">Hi-Fidelity Design</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">End-to-End Production <span class="accent">Screens</span></h2>
+    <div style="margin-top: 64px; display: flex; flex-direction: column; gap: 72px;">
+      <div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px;">
+          <video autoplay muted loop playsinline style="max-width: 80%; height: auto; display: block; border-radius: 12px;">
+            <source src="assets/screenkey/web-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: #f5f2ed; margin-top: 24px;">Web</p>
+      </div>
+      <div>
+        <div style="border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px;">
+          <video autoplay muted loop playsinline style="max-height: 700px; width: auto; display: block; border-radius: 12px;">
+            <source src="assets/screenkey/mobile-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p style="font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: #f5f2ed; margin-top: 24px;">Mobile</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 09 / OUTCOMES & VALIDATION ===== -->
+  <section class="case-section" id="case-outcomes">
+    <div class="case-section-header">
+      <span class="case-section-number">09 /</span>
+      <span class="case-section-name">Outcomes &amp; Validation</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Measurable <span class="accent">Impact</span></h2>
+    <p class="case-body">A flat list fails after 20% of items. This hierarchy scales from a single indie short to a multi-season enterprise distribution.</p>
+    <div class="impact-grid-v2">
+      <div class="impact-stat-v2">
+        <div class="stat-number">88<span class="stat-unit">%</span></div>
+        <div class="stat-label">Completion</div>
+        <div class="stat-desc">Task success rate increased from 60%. Complex project setup rose from 60% to 88% task success.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">40<span class="stat-unit">%</span></div>
+        <div class="stat-label">Efficiency</div>
+        <div class="stat-desc">Reduction in Time to First-Action. Time from landing to the first significant action decreased by 40%.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">300<span class="stat-unit">%</span></div>
+        <div class="stat-label">Growth</div>
+        <div class="stat-desc">User growth validated by the dual-mode approach and simplified reviewer experience.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">2-Sided</div>
+        <div class="stat-label">Marketplace</div>
+        <div class="stat-desc">Admin mode for producers. Viewer mode for press &amp; stakeholders.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOWNLOAD SECTION ===== -->
+  <section class="download-section">
+    <h2>Download<br>Screenkey App</h2>
+    <div class="download-content">
+      <img src="assets/screenkey/qr-code.png" alt="QR Code" style="width: 227px; height: 227px; margin: 0 auto 8px;">
+      <a href="https://app.screenkey.com/login?targetUrl=%252F" class="screenkey-dl-link" target="_blank">https://app.screenkey.com/login?targetUrl=%252F</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-copyright">&copy; 2026 Edward. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html#services">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://www.linkedin.com/in/edward-kim-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div class="sk-progress-bar" id="skProgressBar">
+    <div class="sk-progress-track">
+      <div class="sk-progress-fill" id="skProgressFill"></div>
+    </div>
+    <div class="sk-progress-inner">
+      <a href="index.html" class="sk-progress-logo" aria-label="Edward Kim — Home">
+        <img src="assets/home/logo.png" alt="Edward Kim logo">
+      </a>
+      <div class="sk-progress-sections">
+        <button data-target="case-overview" class="sk-progress-btn active">01 Overview</button>
+        <button data-target="case-problem" class="sk-progress-btn">02 Problem</button>
+        <button data-target="case-research" class="sk-progress-btn">03 Research</button>
+        <button data-target="case-ecosystem" class="sk-progress-btn">04 Ecosystem</button>
+        <button data-target="case-competitors" class="sk-progress-btn">05 Competitors</button>
+        <button data-target="case-ia" class="sk-progress-btn">06 IA</button>
+        <button data-target="case-ux" class="sk-progress-btn">07 UX Findings</button>
+        <button data-target="case-hifi" class="sk-progress-btn">08 Hi-Fi Design</button>
+        <button data-target="case-outcomes" class="sk-progress-btn">09 Outcomes</button>
+      </div>
+      <div class="sk-progress-nav">
+        <a href="index.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .sk-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 101;
+      background: rgba(12,12,12,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0 60px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .sk-progress-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sk-progress-track {
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      width: 100%;
+    }
+    .sk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #a855f7;
+      transition: width 0.15s ease;
+    }
+    .sk-progress-inner {
+      display: flex;
+      align-items: center;
+    }
+    .sk-progress-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      padding: 0;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      height: 100%;
+      overflow: hidden;
+    }
+    .sk-progress-logo img {
+      height: 20px !important;
+      width: auto !important;
+      max-width: 40px !important;
+      object-fit: contain;
+      opacity: 0.9;
+    }
+    .sk-progress-logo:hover img { opacity: 1; }
+    .sk-progress-sections {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .sk-progress-sections::-webkit-scrollbar { display: none; }
+    .sk-progress-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #555;
+      padding: 12px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .sk-progress-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: #a855f7;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .sk-progress-btn:hover { color: #c8c5c0; }
+    .sk-progress-btn.active { color: #a855f7; }
+    .sk-progress-btn.active::after { opacity: 1; }
+    .sk-progress-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+      padding-left: 24px;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      margin-left: auto;
+    }
+    .sk-progress-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      color: #8a8884;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .sk-progress-nav a:hover { color: #a855f7; }
+
+    .sk-replay-btn {
+      position: absolute;
+      bottom: 63px;
+      right: 63px;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 8px 16px 8px 12px;
+      color: #c8c5c0;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .sk-replay-btn:hover {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .sk-replay-btn.visible {
+      display: flex;
+    }
+  </style>
+
+  <script src="js/lightbox.js?v=3"></script>
+  <script src="js/interactions.js"></script>
+  <script>
+    // Hero background video: play after 3 seconds, fade out when ended
+    (function() {
+      var heroVid = document.getElementById('skHeroBgVideo');
+      var replayBtn = document.getElementById('skReplayBtn');
+      if (!heroVid) return;
+
+      function tryPlay() {
+        heroVid.muted = true;
+        var p = heroVid.play();
+        if (p && p.then) {
+          p.then(function() {
+            heroVid.style.opacity = '0.6';
+          }).catch(function(e) {
+            console.log('Video play failed, retrying...', e);
+            setTimeout(tryPlay, 1000);
+          });
+        } else {
+          heroVid.style.opacity = '0.6';
+        }
+      }
+
+      heroVid.addEventListener('ended', function() {
+        heroVid.style.opacity = '0';
+        if (replayBtn) replayBtn.classList.add('visible');
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function() {
+          replayBtn.classList.remove('visible');
+          heroVid.currentTime = 0;
+          tryPlay();
+        });
+      }
+
+      setTimeout(function() {
+        tryPlay();
+      }, 2000);
+    })();
+
+    // ScreenKey Progress bar logic
+    (function() {
+      var bar = document.getElementById('skProgressBar');
+      var fill = document.getElementById('skProgressFill');
+      var btns = document.querySelectorAll('.sk-progress-btn');
+      var hero = document.querySelector('.case-hero');
+      var sections = [];
+
+      btns.forEach(function(btn) {
+        var target = document.getElementById(btn.dataset.target);
+        if (target) sections.push({ el: target, btn: btn });
+        btn.addEventListener('click', function() {
+          var t = document.getElementById(btn.dataset.target);
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      var nav = document.querySelector('.nav');
+
+      window.addEventListener('scroll', function() {
+        // Show/hide progress bar after hero, hide nav
+        if (hero) {
+          var heroBottom = hero.getBoundingClientRect().bottom;
+          if (heroBottom < 0) {
+            bar.classList.add('visible');
+            if (nav) nav.style.opacity = '0';
+          } else {
+            bar.classList.remove('visible');
+            if (nav) nav.style.opacity = '1';
+          }
+        }
+
+        // Update progress fill
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        fill.style.width = Math.min(pct, 100) + '%';
+
+        // Update active button
+        var current = null;
+        var atBottom = (scrollTop + 5) >= docHeight;
+        if (atBottom) {
+          current = sections.length - 1;
+        } else {
+          for (var i = sections.length - 1; i >= 0; i--) {
+            var rect = sections[i].el.getBoundingClientRect();
+            if (rect.top <= 120) { current = i; break; }
+          }
+        }
+        btns.forEach(function(b) { b.classList.remove('active'); });
+        if (current !== null) {
+          sections[current].btn.classList.add('active');
+          var container = bar.querySelector('.sk-progress-sections');
+          var activeBtn = sections[current].btn;
+          var scrollLeft = activeBtn.offsetLeft - container.offsetWidth / 2 + activeBtn.offsetWidth / 2;
+          container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+        }
+      });
+    })();
+  </script>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4l-6 6h4v6h4v-6h4l-6-6z" fill="currentColor"/></svg>
+  </button>
+  <script>
+    (function(){
+      var btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function(){
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollTop / docHeight > 0.85) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+      });
+      btn.addEventListener('click', function(){
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

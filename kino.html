@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KINO - Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;1,300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=DM+Mono&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body class="kino">
+  <a href="#case-overview" class="skip-to-content">Skip to main content</a>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Edward Kim — Home">
+        <img src="assets/home/logo.png" alt="Edward Kim logo">
+      </a>
+      <div class="nav-links">
+        <a href="index.html#work" aria-label="View services">Projects</a>
+        <a href="index.html#about" aria-label="About Edward Kim">About</a>
+        <a href="index.html#contact" aria-label="Get in touch">Contact</a>
+        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener" aria-label="View resume">Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CASE STUDY HERO -->
+  <section class="case-hero kino-hero-video">
+    <div class="case-hero-bg">
+      <video id="kinoHeroBgVideo" class="kino-hero-bg-video" muted playsinline style="opacity:0;transition:opacity 1s ease;">
+        <source src="assets/kino/kino-web.mp4" type="video/mp4">
+      </video>
+      <div class="kino-hero-video-overlay"></div>
+      <div class="case-hero-gradient"></div>
+      <div class="case-hero-fade-left"></div>
+    </div>
+    <button id="kinoReplayBtn" class="kino-replay-btn" aria-label="Replay preview video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      Replay
+    </button>
+    <div class="case-hero-content">
+      <div class="case-label">
+        <div class="case-label-line"></div>
+        <span class="case-label-text">Case Study</span>
+      </div>
+      <h1 class="sr-only">KINO Case Study</h1>
+      <img src="assets/kino/kino-title.png" alt="KINO" class="case-title-image">
+      <p class="case-subtitle">Democratizing film discovery through a social-first ecosystem built for taste, mood, and community.</p>
+      <div class="case-meta">
+        <div class="case-meta-item">
+          <div class="case-meta-label">Role</div>
+          <div class="case-meta-value">Senior Product Designer</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Timeline</div>
+          <div class="case-meta-value">4 Months, 2024-2025</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Scope</div>
+          <div class="case-meta-value">Concept &rarr; MVP</div>
+        </div>
+        <div class="case-meta-item">
+          <div class="case-meta-label">Platform</div>
+          <div class="case-meta-value">Web, Mobile, TV</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / OVERVIEW -->
+  <section class="case-section" id="case-overview">
+    <div class="case-section-header">
+      <span class="case-section-number">01 /</span>
+      <span class="case-section-name">Overview</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="case-overview-grid">
+      <div class="case-overview-left">
+        <h2 class="case-heading">FILM AS <span class="accent">CULTURE</span>, NOT CONTENT.</h2>
+        <p class="case-body">KINO is a mobile-first film discovery platform that bridges the gap between how people experience film on social media and how they actually find and watch it. The project spanned four months, from early research through information architecture to a fully scoped MVP.</p>
+        <div class="case-tags">
+          <span class="case-tag">Figma</span>
+          <span class="case-tag">FigJam</span>
+          <span class="case-tag">Miro</span>
+          <span class="case-tag">AI Research</span>
+          <span class="case-tag">Confluence</span>
+        </div>
+      </div>
+      <div class="case-overview-right">
+        <div class="case-detail-row">
+          <span class="case-detail-label">Industry</span>
+          <span class="case-detail-value">Entertainment / Film Tech</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Platform</span>
+          <span class="case-detail-value">iOS & Android Mobile (80% Mobile-First), Web, TV</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Stage</span>
+          <span class="case-detail-value">Concept &rarr; Architecture &rarr; MVP</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Model</span>
+          <span class="case-detail-value">2-Sided Marketplace</span>
+        </div>
+        <div class="case-detail-row">
+          <span class="case-detail-label">Deliverables</span>
+          <span class="case-detail-value">Research &middot; IA &middot; Hi-Fi Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / THE PROBLEM -->
+  <section class="case-section kino-problem-section" id="case-problem">
+    <div class="case-section-header">
+      <span class="case-section-number">02 /</span>
+      <span class="case-section-name">The Problem</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">YOUNG AUDIENCES AREN'T DISCONNECTING FROM FILM &mdash; THEY'RE DISCONNECTING FROM THE <span class="accent">FRICTION</span> OF FINDING IT.</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-card-header">
+          <span class="problem-card-title">SEARCH ENGINE FATIGUE</span>
+          <span class="problem-card-number">01</span>
+        </div>
+        <p class="problem-card-desc">More time searching than watching. Signal-to-noise is broken across every platform.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-card-header">
+          <span class="problem-card-title">UNOPTIMIZED ALGORITHMS</span>
+          <span class="problem-card-number">03</span>
+        </div>
+        <p class="problem-card-desc">Algorithms optimized for scale ignore taste, mood, and identity entirely.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-card-header">
+          <span class="problem-card-title">PROCESS DISCONNECT</span>
+          <span class="problem-card-number">02</span>
+        </div>
+        <p class="problem-card-desc">The gap between seeing a trailer and finding the streaming service is too wide.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-card-header">
+          <span class="problem-card-title">BLANK PAGE SYNDROME</span>
+          <span class="problem-card-number">04</span>
+        </div>
+        <p class="problem-card-desc">Users know what they don't want, but can't articulate what they do want.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / RESEARCH PROCESS -->
+  <section class="case-section" id="case-research">
+    <div class="case-section-header">
+      <span class="case-section-number">03 /</span>
+      <span class="case-section-name">Research Process</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="research-grid kino-research-grid">
+      <div class="research-left">
+        <h2 class="case-heading" style="margin-bottom:24px;">EARLY BRAINSTORM &amp; <span class="accent">DISCOVERY</span></h2>
+        <p class="case-body" style="margin-bottom:32px; font-size:16px; line-height:22px; letter-spacing:0.432px;">KINO is a mobile-first film discovery platform that bridges the gap between how people experience film on social media and how they actually find and watch it. The project spanned four months, from early research through information architecture to a fully scoped MVP.</p>
+        <div class="research-items-list">
+          <div class="research-item">
+            <span class="research-item-num">01</span>
+            <div class="research-item-content">
+              <div class="research-item-title">PAIN POINTS</div>
+              <div class="research-item-desc">What's the user's current process around searching films?</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">02</span>
+            <div class="research-item-content">
+              <div class="research-item-title">GOALS</div>
+              <div class="research-item-desc">Help users discover new films &mdash; fun &amp; engaging, clips &rarr; social.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">03</span>
+            <div class="research-item-content">
+              <div class="research-item-title">RESEARCH METHODS</div>
+              <div class="research-item-desc">Persona &middot; Journey &middot; User Interviews &middot; Competitor Analysis &middot; Flow &middot; AI Research.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">04</span>
+            <div class="research-item-content">
+              <div class="research-item-title">CLIPS FLOW</div>
+              <div class="research-item-desc">Clips &rarr; Link &rarr; Streaming Platforms (charge fees per click).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="research-right kino-research-images">
+        <img src="assets/kino/brainstorm.png" alt="Early brainstorm session">
+        <img src="assets/kino/research.png" alt="Research findings">
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / ECOSYSTEM & USERS -->
+  <section class="case-section kino-ecosystem-section" id="case-ecosystem">
+    <div class="case-section-header">
+      <span class="case-section-number">04 /</span>
+      <span class="case-section-name">Ecosystem &amp; Users</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">TARGET <span class="accent">AUDIENCE</span></h2>
+    <div class="kino-audience-box">
+      <div class="kino-audience-inner">
+        <div class="kino-audience-columns">
+          <div class="kino-audience-col">
+            <div class="kino-audience-side-label">Creators &middot; Supply Side</div>
+            <h3 class="kino-audience-title">PRODUCERS / OPERATIONS</h3>
+            <p class="kino-audience-subtitle">Visibility &amp; audience data insights</p>
+            <ul class="kino-audience-list">
+              <li>Equitable access to distribution</li>
+              <li>Direct monetization tools</li>
+              <li>Analytics on engagement</li>
+              <li>Creator profile &amp; portfolio</li>
+            </ul>
+          </div>
+          <div class="kino-audience-divider"></div>
+          <div class="kino-audience-col">
+            <div class="kino-audience-side-label">Audience &middot; Demand Side</div>
+            <h3 class="kino-audience-title">FANS &amp; COMMUNITY</h3>
+            <p class="kino-audience-subtitle">Discovery with context &amp; social proof</p>
+            <ul class="kino-audience-list">
+              <li>Frictionless path to viewing</li>
+              <li>Shared experiences &amp; community</li>
+              <li>Mood-based smart recommendations</li>
+              <li>Social curation tools</li>
+            </ul>
+          </div>
+        </div>
+        <img src="assets/kino/target-audience-flow.png" alt="Target audience flow diagram" class="kino-audience-flow-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / PROTOTYPE -->
+  <section class="case-section" id="case-prototype">
+    <div class="case-section-header">
+      <span class="case-section-number">05 /</span>
+      <span class="case-section-name">Prototype</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">LO-FI <span class="accent">WIREFRAMES</span></h2>
+    <img src="assets/kino/lofi.png" alt="Lo-fi wireframes" class="case-image-full">
+  </section>
+
+  <!-- 06 / MARKET STRATEGY -->
+  <section class="case-section kino-market-section" id="case-market">
+    <div class="case-section-header">
+      <span class="case-section-number">06 /</span>
+      <span class="case-section-name">Market Strategy</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="kino-market-layout">
+      <div class="kino-market-text">
+        <h2 class="case-heading">ACTIVE SOCIAL+ <span class="accent">SMART DISCOVERY</span></h2>
+        <p class="case-body">KINO occupies the intersection left empty by streamers and social platforms &mdash; high-fidelity discovery with genuine social proof. No existing product combines smart, contextual film search with the community mechanics that make content feel culturally alive.</p>
+      </div>
+      <div class="kino-market-chart">
+        <div class="kino-quadrant">
+          <div class="kino-quadrant-label kino-quadrant-top">&uarr; High Social</div>
+          <div class="kino-quadrant-label kino-quadrant-bottom">&darr; Low Social</div>
+          <div class="kino-quadrant-label kino-quadrant-left">&larr; Smart</div>
+          <div class="kino-quadrant-label kino-quadrant-right">Basic &rarr;</div>
+          <div class="kino-quadrant-grid">
+            <div class="kino-quadrant-line-h"></div>
+            <div class="kino-quadrant-line-v"></div>
+            <div class="kino-quadrant-dot" style="top:65%;left:30%;">
+              <span>Netflix</span>
+            </div>
+            <div class="kino-quadrant-dot" style="top:70%;left:55%;">
+              <span>IMDb</span>
+            </div>
+            <div class="kino-quadrant-dot" style="top:35%;left:25%;">
+              <span>TikTok</span>
+            </div>
+            <div class="kino-quadrant-dot" style="top:40%;left:60%;">
+              <span>Letterboxd</span>
+            </div>
+            <div class="kino-quadrant-dot kino-quadrant-kino" style="top:20%;left:75%;">
+              <span>KINO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / STRATEGIC ARCHITECTURE -->
+  <section class="case-section" id="case-architecture">
+    <div class="case-section-header">
+      <span class="case-section-number">06 /</span>
+      <span class="case-section-name">Strategic Architecture</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">3 BEHAVIORAL <span class="accent">LOOPS</span></h2>
+
+    <!-- Tab Header -->
+    <div class="kino-loop-tabs">
+      <div class="kino-loop-tab active">Discover</div>
+      <div class="kino-loop-tab">Watch</div>
+      <div class="kino-loop-tab">Engage</div>
+    </div>
+
+    <!-- Loop Cards -->
+    <div class="kino-loop-cards">
+      <div class="kino-loop-card">
+        <div class="kino-loop-card-inner">
+          <h4 class="kino-loop-card-title">AI CONTEXTUAL SEARCH</h4>
+          <p class="kino-loop-card-desc">More time searching than watching. Signal-to-noise is broken across every platform.</p>
+        </div>
+        <div class="kino-loop-card-num">01</div>
+      </div>
+      <div class="kino-loop-card">
+        <div class="kino-loop-card-inner">
+          <h4 class="kino-loop-card-title">CLIP AS ATOMIC UNIT</h4>
+          <p class="kino-loop-card-desc">Primary discovery is video. Trailers, scenes, BTS content for quick vibe checks.</p>
+        </div>
+        <div class="kino-loop-card-num">03</div>
+      </div>
+      <div class="kino-loop-card">
+        <div class="kino-loop-card-inner">
+          <h4 class="kino-loop-card-title">DEEP ENTITY LINKING</h4>
+          <p class="kino-loop-card-desc">Metadata Nodes link films by Director, Actor, Genre; pivot from title to full filmography.</p>
+        </div>
+        <div class="kino-loop-card-num">02</div>
+      </div>
+      <div class="kino-loop-card">
+        <div class="kino-loop-card-inner">
+          <h4 class="kino-loop-card-title">ACTIVE CURATION LIBRARY</h4>
+          <p class="kino-loop-card-desc">Custom Watchlists turn personal taste into shareable social assets.</p>
+        </div>
+        <div class="kino-loop-card-num">04</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 / THE SOLUTION -->
+  <section class="case-section kino-solution-section" id="case-solution">
+    <div class="case-section-header">
+      <span class="case-section-number">07 /</span>
+      <span class="case-section-name">The Solution</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="kino-ecosystem-layout">
+      <div class="kino-ecosystem-left">
+        <h2 class="case-heading">MOBILE-FIRST <span class="accent">ECOSYSTEM</span></h2>
+        <p class="case-body">80% of discovery &amp; curation happens on mobile. The platform is designed around short-burst attention spans and social sharing.</p>
+        <div class="kino-feature-stack">
+          <div class="kino-feature-card">
+            <div class="kino-feature-content">
+              <h4 class="kino-feature-title">DISCOVER FEED</h4>
+              <p class="kino-feature-desc">Infinite vertical scroll of high-signal movie moments. Optimized for short-burst mobile attention spans.</p>
+            </div>
+          </div>
+          <div class="kino-feature-card">
+            <div class="kino-feature-content">
+              <h4 class="kino-feature-title">WATCHLIST</h4>
+              <p class="kino-feature-desc">A visual, interactive "save for later" feature that lets users collect films during discovery.</p>
+            </div>
+          </div>
+          <div class="kino-feature-card">
+            <div class="kino-feature-content">
+              <h4 class="kino-feature-title">WHERE TO WATCH</h4>
+              <p class="kino-feature-desc">Cross-platform integration instantly locates the correct streaming service, removing app-switching friction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="kino-ecosystem-right">
+        <div class="kino-phone-mockups">
+          <div class="kino-phone-col">
+            <img src="assets/kino/phone-discover.png" alt="Discover Feed screen" class="kino-phone-img">
+            <span class="kino-phone-label">Discover Feed</span>
+          </div>
+          <div class="kino-phone-col">
+            <img src="assets/kino/phone-watchlist.png" alt="Watchlist screen" class="kino-phone-img">
+            <span class="kino-phone-label">Watchlist</span>
+          </div>
+          <div class="kino-phone-col">
+            <img src="assets/kino/phone-watch.png" alt="Where to Watch screen" class="kino-phone-img">
+            <span class="kino-phone-label">Where to Watch</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 / HI-FIDELITY DESIGN -->
+  <section class="case-section" id="case-hifi">
+    <div class="case-section-header">
+      <span class="case-section-number">08 /</span>
+      <span class="case-section-name">Hi-Fidelity Design</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">END-TO-END <span class="accent">PRODUCTION SCREENS</span></h2>
+    <div class="kino-production-screens">
+      <div class="kino-production-item">
+        <div class="final-design-media">
+          <video autoplay loop muted playsinline poster="assets/kino/final-web.png">
+            <source src="assets/kino/kino-web.mp4" type="video/mp4">
+            <img src="assets/kino/final-web.png" alt="KINO Web App">
+          </video>
+        </div>
+        <span class="final-design-label">Web</span>
+      </div>
+      <div class="kino-production-item">
+        <div class="final-design-media">
+          <video autoplay loop muted playsinline>
+            <source src="assets/kino/kino-mobile.mp4" type="video/mp4">
+            <img src="assets/kino/final-mobile-1.png" alt="KINO Mobile App">
+          </video>
+        </div>
+        <span class="final-design-label">Mobile</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 / OUTCOMES & VALIDATION -->
+  <section class="case-section kino-outcomes-section" id="case-outcomes">
+    <div class="case-section-header">
+      <span class="case-section-number">09 /</span>
+      <span class="case-section-name">Outcomes &amp; Validation</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">MEASURABLE <span class="accent">IMPACT</span></h2>
+    <p class="case-body" style="margin-bottom:40px;">By combining TikTok-style browsing habits with the depth of a film database, KINO brings the social experience back to cinema.</p>
+    <div class="impact-grid-v2 kino-impact">
+      <div class="impact-stat-v2">
+        <div class="stat-number">80<span class="stat-unit">%</span></div>
+        <div class="stat-label">Mobile</div>
+        <div class="stat-desc">Discovery validated as mobile-first across all user cohorts.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">4<span class="stat-unit">mo</span></div>
+        <div class="stat-label">Timeline</div>
+        <div class="stat-desc">Concept to MVP in 4 months. Research, IA, and hi-fi design delivered.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Loops</div>
+        <div class="stat-desc">Discover &middot; Watch &middot; Engage framework validated through user testing.</div>
+      </div>
+      <div class="impact-stat-v2">
+        <div class="stat-number">2-Sided</div>
+        <div class="stat-label">Marketplace</div>
+        <div class="stat-desc">Creators &amp; audiences connected through a balanced ecosystem.</div>
+      </div>
+    </div>
+    <div class="kino-download-cta">
+      <h2 class="kino-download-heading">DOWNLOAD KINO APP</h2>
+      <div class="kino-download-inner">
+        <img src="assets/kino/qr-code.png" alt="QR Code" class="kino-download-qr" style="margin-bottom: 8px;">
+        <a href="https://kino.studio/discover" target="_blank" class="kino-dl-link">https://kino.studio/discover</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span class="footer-copyright">&copy; 2026 Edward. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="index.html#services">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </footer>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <div class="kino-progress-bar" id="kinoProgressBar">
+    <div class="kino-progress-track">
+      <div class="kino-progress-fill" id="kinoProgressFill"></div>
+    </div>
+    <div class="kino-progress-inner">
+      <a href="index.html" class="kino-progress-logo" aria-label="Edward Kim — Home">
+        <img src="assets/home/logo.png" alt="Edward Kim logo">
+      </a>
+      <div class="kino-progress-sections">
+        <button data-target="case-overview" class="kino-progress-btn active">01 Overview</button>
+        <button data-target="case-problem" class="kino-progress-btn">02 Problem</button>
+        <button data-target="case-research" class="kino-progress-btn">03 Research</button>
+        <button data-target="case-ecosystem" class="kino-progress-btn">04 Ecosystem</button>
+        <button data-target="case-prototype" class="kino-progress-btn">05 Prototype</button>
+        <button data-target="case-market" class="kino-progress-btn">06 Market</button>
+        <button data-target="case-solution" class="kino-progress-btn">07 Solution</button>
+        <button data-target="case-hifi" class="kino-progress-btn">08 Hi-Fi Design</button>
+        <button data-target="case-outcomes" class="kino-progress-btn">09 Outcomes</button>
+      </div>
+      <div class="kino-progress-nav">
+        <a href="index.html">Projects</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .kino-progress-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+      background: rgba(12,12,12,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 60px;
+      opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .kino-progress-bar.visible { opacity: 1; pointer-events: auto; }
+    .kino-progress-track { height: 2px; background: rgba(255,255,255,0.06); width: 100%; }
+    .kino-progress-fill { height: 100%; width: 0%; background: #dc2626; transition: width 0.15s ease; }
+    .kino-progress-inner { display: flex; align-items: center; }
+    .kino-progress-logo {
+      display: flex; align-items: center; justify-content: center; width: 48px; padding: 0;
+      flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.08); height: 100%; overflow: hidden;
+    }
+    .kino-progress-logo img { height: 20px !important; width: auto !important; max-width: 40px !important; object-fit: contain; opacity: 0.9; }
+    .kino-progress-logo:hover img { opacity: 1; }
+    .kino-progress-sections {
+      display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; flex: 1; min-width: 0;
+    }
+    .kino-progress-sections::-webkit-scrollbar { display: none; }
+    .kino-progress-btn {
+      flex-shrink: 0; background: none; border: none; font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #555;
+      padding: 12px 16px; cursor: pointer; white-space: nowrap; transition: color 0.2s ease; position: relative;
+    }
+    .kino-progress-btn::after {
+      content: ''; position: absolute; bottom: 0; left: 16px; right: 16px;
+      height: 2px; background: #dc2626; opacity: 0; transition: opacity 0.2s ease;
+    }
+    .kino-progress-btn:hover { color: #c8c5c0; }
+    .kino-progress-btn.active { color: #dc2626; }
+    .kino-progress-btn.active::after { opacity: 1; }
+    .kino-progress-nav {
+      display: flex; align-items: center; gap: 24px; flex-shrink: 0;
+      padding-left: 24px; border-left: 1px solid rgba(255,255,255,0.08); margin-left: auto;
+    }
+    .kino-progress-nav a {
+      font-family: 'Bebas Neue', sans-serif; font-size: 14px; color: #8a8884;
+      letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: color 0.2s ease;
+    }
+    .kino-progress-nav a:hover { color: #dc2626; }
+  </style>
+
+  <script src="js/lightbox.js?v=3"></script>
+  <script src="js/interactions.js"></script>
+
+  <script>
+    // Hero background video: fade in after delay, fade out when ended
+    (function() {
+      var heroVid = document.getElementById('kinoHeroBgVideo');
+      var replayBtn = document.getElementById('kinoReplayBtn');
+      if (!heroVid) return;
+
+      heroVid.addEventListener('ended', function() {
+        heroVid.style.opacity = '0';
+        if (replayBtn) replayBtn.classList.add('visible');
+      });
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function() {
+          replayBtn.classList.remove('visible');
+          heroVid.currentTime = 0;
+          heroVid.play();
+          heroVid.style.opacity = '0.7';
+        });
+      }
+
+      setTimeout(function() {
+        heroVid.play();
+        heroVid.style.opacity = '0.7';
+      }, 2000);
+    })();
+
+    // Kino Progress bar logic
+    (function() {
+      var bar = document.getElementById('kinoProgressBar');
+      var fill = document.getElementById('kinoProgressFill');
+      var btns = document.querySelectorAll('.kino-progress-btn');
+      var hero = document.querySelector('.case-hero');
+      var sections = [];
+
+      btns.forEach(function(btn) {
+        var target = document.getElementById(btn.dataset.target);
+        if (target) sections.push({ el: target, btn: btn });
+        btn.addEventListener('click', function() {
+          var t = document.getElementById(btn.dataset.target);
+          if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      var nav = document.querySelector('.nav');
+
+      window.addEventListener('scroll', function() {
+        if (hero) {
+          var heroBottom = hero.getBoundingClientRect().bottom;
+          if (heroBottom < 0) {
+            bar.classList.add('visible');
+            if (nav) nav.style.opacity = '0';
+          } else {
+            bar.classList.remove('visible');
+            if (nav) nav.style.opacity = '1';
+          }
+        }
+
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        fill.style.width = Math.min(pct, 100) + '%';
+
+        var current = null;
+        var atBottom = (scrollTop + 5) >= docHeight;
+        if (atBottom) {
+          current = sections.length - 1;
+        } else {
+          for (var i = sections.length - 1; i >= 0; i--) {
+            var rect = sections[i].el.getBoundingClientRect();
+            if (rect.top <= 120) { current = i; break; }
+          }
+        }
+        btns.forEach(function(b) { b.classList.remove('active'); });
+        if (current !== null) {
+          sections[current].btn.classList.add('active');
+          var container = bar.querySelector('.kino-progress-sections');
+          var activeBtn = sections[current].btn;
+          var scrollLeft = activeBtn.offsetLeft - container.offsetWidth / 2 + activeBtn.offsetWidth / 2;
+          container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+        }
+      });
+    })();
+  </script>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4l-6 6h4v6h4v-6h4l-6-6z" fill="currentColor"/></svg>
+  </button>
+  <script>
+    (function(){
+      var btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function(){
+        var scrollTop = window.scrollY;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollTop / docHeight > 0.85) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+      });
+      btn.addEventListener('click', function(){
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+</body>
+</html>
