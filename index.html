@@ -6,50 +6,942 @@
   <title>Edward Kim — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+  <style>
+/* ===== RESET & TOKENS ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --k: #080808;
+  --k2: #0c0c0c;
+  --k3: #141414;
+  --w1: #f0ece4;
+  --w2: #c8c0b4;
+  --g1: #5a5754;
+  --g2: #1a1a1a;
+  --accent: #b8a89a;
+  --accent-bright: #c8b89a;
+  --line: rgba(240,236,228,0.08);
+  --line-soft: rgba(240,236,228,0.04);
+  --maxw: 82.5rem;
+  --gutter: 16px;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --display: 'Bebas Neue', 'Arial Black', sans-serif;
+  --nav-font: 'Barlow', sans-serif;
+  --mono: 'JetBrains Mono', 'DM Mono', ui-monospace, monospace;
+  --condensed: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+body {
+  background: var(--k);
+  color: var(--w1);
+  font-family: var(--sans);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* ===== TYPOGRAPHY SCALE ===== */
+.f-h0 { font-family: var(--display); font-size: clamp(3rem, 7vw, 5.4375rem); line-height: 0.96; letter-spacing: -0.015em; font-weight: 400; text-transform: uppercase; }
+.f-h1 { font-family: var(--display); font-size: clamp(2.25rem, 5vw, 4.75rem); line-height: 1; letter-spacing: -0.015em; font-weight: 400; text-transform: uppercase; }
+.f-h2 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.375rem); line-height: 1.05; letter-spacing: -0.01em; font-weight: 400; text-transform: uppercase; }
+.f-h3 { font-family: var(--nav-font); font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; font-weight: 500; }
+.f-h4 { font-family: var(--nav-font); font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; font-weight: 500; }
+.f-p  { font-family: var(--sans); font-size: 0.8125rem; line-height: 1.25rem; font-weight: 400; }
+.f-nav { font-family: var(--nav-font); font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ===== GRID LAYOUT ===== */
+.grid-layout {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+/* ===== CORNER-FRAMED BOXES ===== */
+.framed { position: relative; }
+.corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.corner::before, .corner::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+}
+.corner.tl { top: 0; left: 0; }
+.corner.tl::before { width: 10px; height: 1px; top: 0; left: 0; }
+.corner.tl::after  { width: 1px; height: 10px; top: 0; left: 0; }
+.corner.tr { top: 0; right: 0; }
+.corner.tr::before { width: 10px; height: 1px; top: 0; right: 0; }
+.corner.tr::after  { width: 1px; height: 10px; top: 0; right: 0; }
+.corner.bl { bottom: 0; left: 0; }
+.corner.bl::before { width: 10px; height: 1px; bottom: 0; left: 0; }
+.corner.bl::after  { width: 1px; height: 10px; bottom: 0; left: 0; }
+.corner.br { bottom: 0; right: 0; }
+.corner.br::before { width: 10px; height: 1px; bottom: 0; right: 0; }
+.corner.br::after  { width: 1px; height: 10px; bottom: 0; right: 0; }
+
+/* ===== HORIZONTAL RULES ===== */
+.rule {
+  border: none;
+  height: 1px;
+  background: var(--line);
+  width: 100%;
+  transform-origin: left;
+  animation: rule-draw 0.8s ease-out forwards;
+}
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ===== SCROLL REVEAL ===== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== FLOATING PILL NAV ===== */
+#topnav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+.pillbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(12,12,12,0.7);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(240,236,228,0.06);
+  border-radius: 100px;
+  padding: 6px 8px;
+  position: relative;
+  overflow: hidden;
+}
+.pillbar .glint {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184,168,154,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pillbar:hover .glint { opacity: 1; }
+.pillbar a {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--g1);
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+.pillbar a:hover { color: var(--w1); }
+.pillbar a.logo-link {
+  padding: 6px 12px 6px 8px;
+  color: var(--w1);
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  font-weight: 400;
+}
+.pillbar .term {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin-left: 4px;
+  background: rgba(240,236,228,0.04);
+  border: 1px solid rgba(240,236,228,0.06);
+  border-radius: 100px;
+  color: var(--g1);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+  white-space: nowrap;
+}
+.pillbar .term:hover { border-color: rgba(240,236,228,0.12); color: var(--w2); }
+.pillbar .term .led {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 4px #4ade80;
+}
+.pillbar .term .cur {
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 80px;
+  overflow: hidden;
+}
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: auto;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero .grid-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+.hero-headline {
+  padding: 32px;
+}
+.hero-headline h1 {
+  margin: 0;
+}
+.hero-headline h1 .accent { color: var(--accent-bright); }
+.hero-sub {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+}
+.hero-desc {
+  padding: 24px 32px;
+}
+.hero-desc p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--w2);
+  max-width: 520px;
+}
+.hero-stats-box {
+  display: flex;
+  gap: 32px;
+  padding: 20px 32px;
+}
+.stat { text-align: right; }
+.stat-number {
+  font-family: var(--display);
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--w1);
+}
+.stat-label {
+  font-family: var(--nav-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+/* ===== MARQUEE ===== */
+.marquee-section {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  height: 72px;
+  overflow: hidden;
+  position: relative;
+  background: var(--k);
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  height: 100%;
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+.marquee-item { height: 28px; opacity: 0.5; transition: opacity 0.3s; flex-shrink: 0; }
+.marquee-item:hover { opacity: 0.8; }
+.marquee-item img { height: 100%; width: auto; filter: grayscale(1) brightness(2) invert(0); }
+.marquee-item.marquee-small { height: 22px; }
+.marquee-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--g1);
+  flex-shrink: 0;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== FEATURED PROJECTS ===== */
+.featured {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.featured .head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.featured .head .sub {
+  padding: 16px 24px;
+  display: flex;
+  align-items: flex-end;
+}
+.featured .head .sub p {
+  color: var(--w2);
+}
+.featured .head h2 {
+  padding: 24px 32px;
+}
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.masonry .card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.masonry .card:nth-child(even) {
+  margin-top: 48px;
+}
+.masonry .card .shot {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  position: relative;
+  aspect-ratio: 16/10;
+  background: var(--k2);
+}
+.masonry .card .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+.masonry .card:hover .shot img {
+  transform: scale(1.03);
+}
+.masonry .card .shot-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--display);
+  font-size: 56px;
+  letter-spacing: 6px;
+  opacity: 0.9;
+}
+.masonry .card .meta {
+  padding: 16px 20px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+}
+.masonry .card .cats {
+  font-family: var(--nav-font);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 8px;
+}
+.masonry .card .meta h3 {
+  font-family: var(--nav-font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--w1);
+  margin-bottom: 8px;
+}
+.masonry .card .meta .desc {
+  color: var(--w2);
+  margin-bottom: 12px;
+}
+.masonry .card .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: color 0.25s, gap 0.25s;
+}
+.masonry .card .go:hover { color: var(--w1); gap: 12px; }
+.masonry .card .go svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ===== CAPABILITIES ===== */
+.caps {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.caps .label {
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+.caps .label h2 { color: var(--w1); }
+.caps .topline { margin-bottom: 48px; }
+.caps .big {
+  padding: 40px;
+  margin-bottom: 48px;
+}
+.caps .big p {
+  color: var(--w2);
+  margin-bottom: 8px;
+}
+.caps .big p:last-child { margin-bottom: 0; }
+.caps .cols {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.caps .cols .inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.cap {
+  padding: 24px;
+  border: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+.cap:hover { border-color: rgba(240,236,228,0.15); }
+.cap h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.cap h3 a { color: inherit; }
+.cap p {
+  color: var(--w2);
+  margin-bottom: 16px;
+}
+.cap .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cap .tags span {
+  display: inline-block;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--g1);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  align-items: start;
+}
+.about-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.about-image img {
+  width: 100%;
+  display: block;
+}
+.about-text {
+  padding: 32px;
+}
+.about-text h2 {
+  margin-bottom: 24px;
+  color: var(--accent-bright);
+}
+.about-text p {
+  color: var(--w2);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.about-text .about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 8px;
+  transition: gap 0.25s, color 0.25s;
+}
+.about-text .about-link:hover { gap: 12px; color: var(--w1); }
+.about-text .about-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+  padding-top: 40px;
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+.testimonials .label {
+  padding: 10px 20px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+.testimonials-track-wrap {
+  position: relative;
+}
+.testimonials-track-wrap::before,
+.testimonials-track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+.testimonials-track-wrap::before { left: 0; background: linear-gradient(to right, var(--k), transparent); }
+.testimonials-track-wrap::after { right: 0; background: linear-gradient(to left, var(--k), transparent); }
+.testimonials-track {
+  display: flex;
+  gap: 16px;
+  animation: testimonial-scroll 50s linear infinite;
+  width: max-content;
+}
+.testimonial-card {
+  flex-shrink: 0;
+  width: 340px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+.testimonial-card .quote {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--w2);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.testimonial-card .author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.testimonial-card .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.testimonial-card .name {
+  font-family: var(--nav-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--w1);
+}
+.testimonial-card .role {
+  font-size: 11px;
+  color: var(--g1);
+  margin-top: 2px;
+}
+@keyframes testimonial-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.contact-box {
+  padding: 48px;
+  border: 1px solid var(--line);
+  position: relative;
+  text-align: center;
+}
+.contact-box .diagonal-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--w1) 0,
+    var(--w1) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  pointer-events: none;
+}
+.contact-box h2 {
+  font-family: var(--nav-font);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--g1);
+  margin-bottom: 16px;
+  position: relative;
+}
+.contact-box .lead {
+  margin-bottom: 24px;
+  position: relative;
+}
+.contact-box .cta-wrap {
+  position: relative;
+}
+.contact-box .cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--nav-font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, gap 0.3s;
+}
+.contact-box .cta-btn:hover {
+  background: var(--accent);
+  color: var(--k);
+  gap: 16px;
+}
+.contact-box .cta-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* ===== FOOTER ===== */
+footer {
+  padding-bottom: 40px;
+}
+footer .rule { margin-bottom: 40px; }
+.footer-mark {
+  overflow: hidden;
+  margin-bottom: 48px;
+  opacity: 0.06;
+}
+.footer-mark svg {
+  width: 100%;
+  height: auto;
+  fill: var(--w1);
+}
+.footer-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-family: var(--nav-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--g1);
+  transition: color 0.25s;
+}
+.footer-links a:hover { color: var(--w1); }
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+.footer-social a {
+  color: var(--g1);
+  transition: color 0.25s;
+}
+.footer-social a:hover { color: var(--w1); }
+.footer-social svg { width: 18px; height: 18px; fill: currentColor; }
+.footer-copy {
+  font-size: 11px;
+  color: var(--g1);
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+.modal {
+  background: var(--k2);
+  border: 1px solid var(--line);
+  padding: 48px;
+  max-width: 520px;
+  width: 90%;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--g1);
+  font-size: 24px;
+  cursor: pointer;
+  transition: color 0.25s;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--w1); }
+.modal-title {
+  font-family: var(--display);
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+.modal-desc {
+  color: var(--w2);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group { margin-bottom: 16px; }
+.form-label {
+  display: block;
+  font-family: var(--nav-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 6px;
+}
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(240,236,228,0.04);
+  border: 1px solid var(--line);
+  color: var(--w1);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.25s;
+}
+.form-input:focus { border-color: var(--accent); }
+.form-input::placeholder { color: var(--g1); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.modal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: var(--accent);
+  border: none;
+  color: var(--k);
+  font-family: var(--nav-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, gap 0.25s;
+  margin-top: 8px;
+}
+.modal-btn:hover { background: var(--w1); gap: 14px; }
+.modal-btn img { height: 12px; filter: brightness(0); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--k2);
+  border: 1px solid var(--line);
+  color: var(--w1);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 12px 24px;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 40px;
+  height: 40px;
+  background: rgba(12,12,12,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  color: var(--g1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, color 0.25s, border-color 0.25s;
+  z-index: 999;
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+.back-to-top:hover { color: var(--w1); border-color: rgba(240,236,228,0.15); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .featured .head { grid-template-columns: 1fr; }
+  .caps .cols .inner { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero-sub { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --gutter: 16px; }
+  .pillbar a { padding: 6px 10px; font-size: 10px; }
+  .pillbar a.logo-link { font-size: 15px; padding: 6px 10px 6px 6px; }
+  .pillbar .term { display: none; }
+  .masonry { grid-template-columns: 1fr; }
+  .masonry .card:nth-child(even) { margin-top: 0; }
+  .hero { min-height: 80svh; padding-bottom: 48px; }
+  .hero-headline { padding: 20px; }
+  .hero-desc { padding: 16px 20px; }
+  .hero-stats-box { flex-direction: row; gap: 24px; padding: 16px 20px; }
+  .stat-number { font-size: 36px; }
+  .contact-box { padding: 32px 20px; }
+  .footer-bottom { flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { padding: 32px 20px; }
+}
+@media (max-width: 480px) {
+  .pillbar { gap: 0; padding: 4px 6px; }
+  .pillbar a { padding: 6px 8px; font-size: 9px; letter-spacing: 0.06em; }
+  .hero-stats-box { flex-wrap: wrap; }
+}
+  </style>
 </head>
 <body>
-  <a href="#work" class="skip-to-content">Skip to main content</a>
+  <a href="#work" class="sr-only" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;z-index:10000;padding:16px 24px;background:var(--accent);color:var(--k);font-family:var(--nav-font);font-weight:500;font-size:14px;text-decoration:none;border-radius:0 0 8px 0;" onfocus="this.style.position='fixed';this.style.left='0';this.style.top='0';this.style.width='auto';this.style.height='auto';" onblur="this.style.position='absolute';this.style.left='-9999px';this.style.width='1px';this.style.height='1px';">Skip to main content</a>
 
-  <!-- ===== NAV ===== -->
-  <nav class="nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="index.html" class="nav-logo" aria-label="Edward Kim — Home">
-        <img src="assets/home/logo.png" alt="Edward Kim logo">
-      </a>
-      <div class="nav-links">
-        <a href="#work" aria-label="View services">Projects</a>
-        <a href="#about" aria-label="About Edward Kim">About</a>
-        <a href="#contact" aria-label="Get in touch">Contact</a>
-        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener" aria-label="View resume">Resume</a>
-      </div>
+  <!-- ===== FLOATING PILL NAV ===== -->
+  <nav id="topnav" class="f-nav" aria-label="Main">
+    <div class="pillbar">
+      <div class="glint"></div>
+      <a href="index.html" class="logo-link" aria-label="Home">EK</a>
+      <a href="#work">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <button class="term" id="termstatus" aria-label="Status">
+        <span class="led"></span>
+        <span>edward@portfolio</span>
+        <span>online</span>
+        <span class="cur"></span>
+      </button>
     </div>
   </nav>
 
   <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div id="hero-gallery" class="hero-spline"></div>
-    <div class="hero-text">
-      <h1>
-        CRAFTING THE<br>
-        <span class="gold">Future</span> OF DIGITAL<br>
-        EXPERIENCES.
-      </h1>
-      <p>Designing thoughtful digital experiences for the future. I'm Edward, a product designer crafting intuitive<br>products at the intersection of UX, AI, and emerging technology.</p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-number" data-value="5+">5+</div>
-        <div class="stat-label">Years Experience</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" data-value="20+">20+</div>
-        <div class="stat-label">Projects Completed</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" data-value="3">3</div>
-        <div class="stat-label">Awards Won</div>
+  <section class="hero" id="top">
+    <div class="hero-canvas" id="hero-gallery"></div>
+    <div class="hero-content">
+      <div class="grid-layout">
+        <div class="hero-headline framed" data-reveal>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h1 class="f-h0">CRAFTING THE <span class="accent">FUTURE</span> OF DIGITAL EXPERIENCES</h1>
+        </div>
+        <div class="hero-sub">
+          <div class="hero-desc framed" data-reveal>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <p>Designing thoughtful digital experiences for the future. I'm Edward, a product designer crafting intuitive products at the intersection of UX, AI, and emerging technology.</p>
+          </div>
+          <div class="hero-stats-box framed" data-reveal>
+            <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div class="stat">
+              <div class="stat-number" data-value="5+">5+</div>
+              <div class="stat-label">Years Exp</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-value="20+">20+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number" data-value="3">3</div>
+              <div class="stat-label">Awards</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -57,7 +949,6 @@
   <!-- ===== MARQUEE ===== -->
   <section class="marquee-section">
     <div class="marquee-track">
-      <!-- First set -->
       <div class="marquee-item"><img src="assets/home/marquee-1.svg" alt="Brand 1"></div>
       <div class="marquee-dot"></div>
       <div class="marquee-item"><img src="assets/home/marquee-2.svg" alt="Brand 2"></div>
@@ -78,7 +969,7 @@
       <div class="marquee-dot"></div>
       <div class="marquee-item marquee-small"><img src="assets/home/kino-icon.svg" alt="KINO"></div>
       <div class="marquee-dot"></div>
-      <!-- Duplicate set for seamless loop -->
+      <!-- Duplicate for seamless loop -->
       <div class="marquee-item"><img src="assets/home/marquee-1.svg" alt="Brand 1"></div>
       <div class="marquee-dot"></div>
       <div class="marquee-item"><img src="assets/home/marquee-2.svg" alt="Brand 2"></div>
@@ -102,315 +993,283 @@
     </div>
   </section>
 
-  <!-- ===== SELECTED WORK ===== -->
-  <section class="selected-work" id="work">
-    <div class="section-label">Selected Projects</div>
-    <div class="work-grid">
-      <!-- Row 1 -->
-      <div class="work-row">
-        <div class="work-card">
-          <a href="screenkey.html" class="work-card-image">
-            <img src="assets/home/screenkey-thumb.png" alt="Screenkey">
-          </a>
-          <div class="project-info">
-            <div class="project-info-header">
-              <h3>Screenkey</h3>
-              <span>2025-2026</span>
-            </div>
-            <div class="project-info-tags">Product Design &middot; AI &middot; Full Process</div>
-          </div>
-        </div>
-        <div class="work-card offset">
-          <a href="kino.html" class="work-card-image">
-            <img src="assets/home/kino-thumb.png" alt="KINO">
-          </a>
-          <div class="project-info">
-            <div class="project-info-header">
-              <h3>KINO</h3>
-              <span>2024-2025</span>
-            </div>
-            <div class="project-info-tags">Product Design &middot; AI &middot; Full Process</div>
-          </div>
-        </div>
+  <!-- ===== FEATURED PROJECTS ===== -->
+  <div class="grid-layout featured" id="work">
+    <hr class="rule topline">
+    <div class="head">
+      <div class="framed" data-reveal>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <h2 class="f-h1">Selected Projects</h2>
       </div>
-      <!-- Row 2 -->
-      <div class="work-row">
-        <div class="work-card">
-          <a href="odk.html" class="work-card-image">
-            <img src="assets/home/odk-thumb.png" alt="Ondemand Korea">
-          </a>
-          <div class="project-info">
-            <div class="project-info-header">
-              <h3>Ondemand Korea</h3>
-              <span>2022-2023</span>
-            </div>
-            <div class="project-info-tags">Product Design &middot; Design System</div>
-          </div>
-        </div>
-        <div class="work-card offset">
-          <a href="informxr.html?v=2" class="work-card-image">
-            <img src="assets/home/informxr-thumb.png" alt="InformXR">
-          </a>
-          <div class="project-info">
-            <div class="project-info-header">
-              <h3>InformXR</h3>
-              <span>2024</span>
-            </div>
-            <div class="project-info-tags">Product Design &middot; Full Process</div>
-          </div>
-        </div>
+      <div class="framed sub" data-reveal>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <p class="f-h4">Five selected projects spanning product design, design systems, AI interfaces, and full-process case studies.</p>
       </div>
-      <!-- Row 3 -->
-      <div class="work-row">
-        <div class="work-card">
-          <a href="revel.html" class="work-card-image" style="background: linear-gradient(135deg, #0c1929 0%, #111827 50%, #0c1929 100%); display:flex; align-items:center; justify-content:center; aspect-ratio:16/10;">
-            <span style="font-family:'Bebas Neue',sans-serif; font-size:64px; letter-spacing:8px; color:#3b82f6; opacity:0.9;">REVEL</span>
-          </a>
-          <div class="project-info">
-            <div class="project-info-header">
-              <h3>Revel Fleet Manager</h3>
-              <span>2026</span>
-            </div>
-            <div class="project-info-tags">Product Design &middot; Internal Tools &middot; Design System</div>
-          </div>
+    </div>
+    <div class="masonry">
+      <article class="card" data-reveal>
+        <a class="shot" href="screenkey.html" aria-label="Screenkey">
+          <img src="assets/home/screenkey-thumb.png" alt="Screenkey">
+        </a>
+        <div class="meta framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats">Product Design · AI · Full Process</p>
+          <h3>Screenkey</h3>
+          <p class="desc f-p">An AI-powered keyboard accessibility tool — designed from zero to launch with a full UX process, research, and high-fidelity prototypes.</p>
+          <a class="go" href="screenkey.html"><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <a class="shot" href="kino.html" aria-label="KINO">
+          <img src="assets/home/kino-thumb.png" alt="KINO">
+        </a>
+        <div class="meta framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats">Product Design · AI · Full Process</p>
+          <h3>KINO</h3>
+          <p class="desc f-p">AI-powered streaming platform design — building intelligent content discovery and personalized user experiences.</p>
+          <a class="go" href="kino.html"><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <a class="shot" href="odk.html" aria-label="OnDemand Korea">
+          <img src="assets/home/odk-thumb.png" alt="OnDemand Korea">
+        </a>
+        <div class="meta framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats">Product Design · Design System</p>
+          <h3>Ondemand Korea</h3>
+          <p class="desc f-p">Redesigning the streaming experience for a Korean media platform — design system, component library, and cross-platform consistency.</p>
+          <a class="go" href="odk.html"><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <a class="shot" href="informxr.html?v=2" aria-label="InformXR">
+          <img src="assets/home/informxr-thumb.png" alt="InformXR">
+        </a>
+        <div class="meta framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats">Product Design · Full Process</p>
+          <h3>InformXR</h3>
+          <p class="desc f-p">Designing immersive analytics dashboards for XR headset management — bringing enterprise data into spatial computing.</p>
+          <a class="go" href="informxr.html?v=2"><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <a class="shot" href="revel.html" aria-label="Revel Fleet Manager" style="background: linear-gradient(135deg, #0c1929 0%, #111827 50%, #0c1929 100%);">
+          <span class="shot-placeholder" style="color:#3b82f6;">REVEL</span>
+        </a>
+        <div class="meta framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="cats">Product Design · Internal Tools · Design System</p>
+          <h3>Revel Fleet Manager</h3>
+          <p class="desc f-p">Fleet operations dashboard for electric moped management — real-time tracking, maintenance scheduling, and operational analytics.</p>
+          <a class="go" href="revel.html"><span>View project</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ===== CAPABILITIES ===== -->
+  <div class="grid-layout caps" id="services">
+    <div class="framed label" data-reveal>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <h2 class="f-h3">Capabilities</h2>
+    </div>
+    <hr class="rule topline">
+    <div class="big f-h1 framed" data-reveal>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p>Designing what's next.</p>
+      <p>Thoughtful, precise work that raises the bar.</p>
+    </div>
+    <div class="cols">
+      <div class="inner">
+        <div class="cap framed" data-reveal>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4">Product Design</h3>
+          <p class="f-h4" style="font-weight:400; color: var(--w2);">End-to-end digital product design from concept to launch, covering every phase of the design process.</p>
+          <div class="tags"><span>UX Strategy</span><span>UI Design</span><span>Prototyping</span><span>User Flows</span></div>
+        </div>
+        <div class="cap framed" data-reveal>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4">UX Research</h3>
+          <p class="f-h4" style="font-weight:400; color: var(--w2);">User interviews, usability testing, AI-powered research methodologies, and journey mapping.</p>
+          <div class="tags"><span>User Interviews</span><span>Usability Testing</span><span>Journey Maps</span></div>
+        </div>
+        <div class="cap framed" data-reveal>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4">Design Systems</h3>
+          <p class="f-h4" style="font-weight:400; color: var(--w2);">Scalable component libraries, design tokens, and documentation that keep products consistent at scale.</p>
+          <div class="tags"><span>Component Libraries</span><span>Design Tokens</span><span>Documentation</span></div>
+        </div>
+        <div class="cap framed" data-reveal>
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <h3 class="f-h4">AI Interfaces</h3>
+          <p class="f-h4" style="font-weight:400; color: var(--w2);">Thoughtful UX for LLM-powered products, conversational agents, and intelligent workflows.</p>
+          <div class="tags"><span>LLM Interfaces</span><span>Agent UX</span><span>Conversational Design</span></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
   <!-- ===== ABOUT ===== -->
-  <section class="about-section" id="about">
-    <div class="about-inner">
-      <div class="about-image">
+  <div class="grid-layout about" id="about">
+    <hr class="rule">
+    <div class="framed label" data-reveal style="padding:10px 20px; display:inline-block; margin: 24px 0 24px;">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <h2 class="f-h3">About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-image framed" data-reveal>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <img src="assets/home/profile.png" alt="Edward Kim">
       </div>
-      <div class="about-content">
-        <h2>a lifelong learner</h2>
-        <p>Edward is a highly skilled product designer at KINO, specializing in delivering user satisfaction using aesthetic skills and a focus on usability. With a background in graphic design, he has experience in design thinking, project management, and strong team and communication skills. He is a lifelong learner and stays on the cutting edge of the tech and design industries.</p>
-        <p>He is always striving to stay current in the technology and design landscapes, constantly seeking out new and emerging fields such as AI, and virtual and augmented reality. He is driven by his passion for learning and staying ahead of the curve, using his knowledge and skills to bring a unique and innovative approach to each project.</p>
-        <a href="#" class="about-link">
-          <span>Learn More</span>
-          <img src="assets/home/arrow.svg" alt="Arrow">
+      <div class="about-text framed" data-reveal>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <h2 class="f-h2">A Lifelong Learner</h2>
+        <p>Edward is a highly skilled product designer at KINO, specializing in delivering user satisfaction using aesthetic skills and a focus on usability. With a background in graphic design, he has experience in design thinking, project management, and strong team and communication skills.</p>
+        <p>He is always striving to stay current in the technology and design landscapes, constantly seeking out new and emerging fields such as AI, and virtual and augmented reality. He is driven by his passion for learning and staying ahead of the curve.</p>
+        <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener" class="about-link">
+          <span>View Resume</span>
+          <svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg>
         </a>
-        <div class="about-stats">
-          <div class="stat">
-            <div class="stat-number" data-value="5+">5+</div>
-            <div class="stat-label">Years Experience</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number" data-value="20+">20+</div>
-            <div class="stat-label">Projects Completed</div>
-          </div>
-          <div class="stat">
-            <div class="stat-number" data-value="3">3</div>
-            <div class="stat-label">Awards Won</div>
-          </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <div class="grid-layout testimonials">
+    <div class="framed label" data-reveal style="padding:10px 20px; display:inline-block; margin-bottom:24px;">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <h2 class="f-h3">Testimonials</h2>
+    </div>
+    <div class="testimonials-track-wrap">
+      <div class="testimonials-track">
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"He played a key role in bringing structure and clarity to our product by helping us build a cohesive UI patterns."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-1.png" alt="David Fannin"><div><div class="name">David Fannin</div><div class="role">CTO, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Ed was his ability to translate complex product ideas into clear and thoughtful user experiences."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-2.png" alt="Jeff Musser"><div><div class="name">Jeff Musser</div><div class="role">Director of Engineering, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward is a talented and collaborative designer, who takes notes well, iterates quickly, and is a pleasure to work with!"</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-3.png" alt="Daril Fannin"><div><div class="name">Daril Fannin</div><div class="role">CEO, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward consistently brought a thoughtful, forward-looking approach to his work, always exploring new and emerging technologies."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-4.png" alt="Adam Simpson"><div><div class="name">Adam Simpson</div><div class="role">Product Manager, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Great product designer with strong skills creating products for the media and entertainment industry."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-5.png" alt="Sergio Ruggero Nardi"><div><div class="name">Sergio Ruggero Nardi</div><div class="role">Roku Developer, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Throughout our collaboration, Edward was able to translate user's needs into visually appealing and intuitive designs."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-6.png" alt="Judy Wang"><div><div class="name">Judy Wang</div><div class="role">UX Design Manager, ODK Media</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward is one of the most if not the most skilled UX/UI designers I've worked with."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-7.png" alt="Devontrae Walls"><div><div class="name">Devontrae Walls</div><div class="role">UX Design Manager, ODK Media</div></div></div>
+        </div>
+        <!-- Duplicate for seamless scroll -->
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"He played a key role in bringing structure and clarity to our product by helping us build a cohesive UI patterns."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-1.png" alt="David Fannin"><div><div class="name">David Fannin</div><div class="role">CTO, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Ed was his ability to translate complex product ideas into clear and thoughtful user experiences."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-2.png" alt="Jeff Musser"><div><div class="name">Jeff Musser</div><div class="role">Director of Engineering, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward is a talented and collaborative designer, who takes notes well, iterates quickly, and is a pleasure to work with!"</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-3.png" alt="Daril Fannin"><div><div class="name">Daril Fannin</div><div class="role">CEO, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward consistently brought a thoughtful, forward-looking approach to his work, always exploring new and emerging technologies."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-4.png" alt="Adam Simpson"><div><div class="name">Adam Simpson</div><div class="role">Product Manager, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Great product designer with strong skills creating products for the media and entertainment industry."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-5.png" alt="Sergio Ruggero Nardi"><div><div class="name">Sergio Ruggero Nardi</div><div class="role">Roku Developer, KINO</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Throughout our collaboration, Edward was able to translate user's needs into visually appealing and intuitive designs."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-6.png" alt="Judy Wang"><div><div class="name">Judy Wang</div><div class="role">UX Design Manager, ODK Media</div></div></div>
+        </div>
+        <div class="testimonial-card framed">
+          <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+          <p class="quote">"Edward is one of the most if not the most skilled UX/UI designers I've worked with."</p>
+          <div class="author"><img class="avatar" src="assets/home/testimonial-7.png" alt="Devontrae Walls"><div><div class="name">Devontrae Walls</div><div class="role">UX Design Manager, ODK Media</div></div></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ===== SERVICES ===== -->
-  <section class="services-section" id="services">
-    <div class="section-label">What I Do</div>
-    <div class="services-list">
-      <div class="service-row">
-        <span class="service-number">01</span>
-        <span class="service-name">PRODUCT DESIGN</span>
-        <span class="service-desc">End-to-end digital product design from concept to launch</span>
-      </div>
-      <div class="service-row">
-        <span class="service-number">02</span>
-        <span class="service-name">UX RESEARCH</span>
-        <span class="service-desc">User interviews, usability testing, AI research, and journey mapping</span>
-      </div>
-      <div class="service-row">
-        <span class="service-number">03</span>
-        <span class="service-name">DESIGN SYSTEMS</span>
-        <span class="service-desc">Scalable component libraries and design tokens</span>
-      </div>
-      <div class="service-row">
-        <span class="service-number">04</span>
-        <span class="service-name">AI INTERFACES</span>
-        <span class="service-desc">Thoughtful UX for LLM-powered products and agents</span>
+  <!-- ===== CONTACT ===== -->
+  <div class="grid-layout contact" id="contact">
+    <hr class="rule" style="margin-bottom:48px;">
+    <div class="contact-box framed" data-reveal>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="diagonal-lines"></div>
+      <h2>Contact</h2>
+      <p class="lead f-h1">Let's create something together.</p>
+      <div class="cta-wrap">
+        <button class="cta-btn" onclick="openEmailModal(event)">
+          <span>Get in Touch</span>
+          <svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg>
+        </button>
       </div>
     </div>
-  </section>
-
-  <!-- ===== CONTACT / TESTIMONIALS ===== -->
-  <section class="contact-section" id="contact">
-    <div class="contact-inner">
-      <div class="contact-text">
-        <h2>LET'S CREATE<br>TOGETHER</h2>
-        <a href="#" class="contact-cta" onclick="openEmailModal(event)">
-          <span>GET IN TOUCH</span>
-          <img src="assets/home/arrow2.svg" alt="Arrow">
-        </a>
-      </div>
-      <div class="testimonials-container">
-        <div class="testimonials-fade-left"></div>
-        <div class="testimonials-fade-right"></div>
-        <div class="testimonials-track">
-          <!-- First set of testimonials -->
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"He played a key role in bringing structure and clarity to our product by helping us build a cohesive UI patterns."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-1.png" alt="David Fannin">
-              <div>
-                <div class="testimonial-name">David Fannin</div>
-                <div class="testimonial-role">CTO, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Ed was his ability to translate complex product ideas into clear and thoughtful user experiences."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-2.png" alt="Jeff Musser">
-              <div>
-                <div class="testimonial-name">Jeff Musser</div>
-                <div class="testimonial-role">Director of Engineering, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward is a talented and collaborative designer, who takes notes well, iterates quickly, and is a pleasure to work with!"</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-3.png" alt="Daril Fannin">
-              <div>
-                <div class="testimonial-name">Daril Fannin</div>
-                <div class="testimonial-role">CEO, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward consistently brought a thoughtful, forward-looking approach to his work, always exploring new and emerging technologies."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-4.png" alt="Adam Simpson">
-              <div>
-                <div class="testimonial-name">Adam Simpson</div>
-                <div class="testimonial-role">Product Manager, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Great product designer with strong skills creating products for the media and entertainment industry."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-5.png" alt="Sergio Ruggero Nardi">
-              <div>
-                <div class="testimonial-name">Sergio Ruggero Nardi</div>
-                <div class="testimonial-role">Roku Developer, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Throughout our collaboration, Edward was able to translate user's needs into visually appealing and intuitive designs."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-6.png" alt="Judy Wang">
-              <div>
-                <div class="testimonial-name">Judy Wang</div>
-                <div class="testimonial-role">UX Design Manager, ODK Media</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward is one of the most if not the most skilled UX/UI designers I've worked with."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-7.png" alt="Devontrae Walls">
-              <div>
-                <div class="testimonial-name">Devontrae Walls</div>
-                <div class="testimonial-role">UX Design Manager, ODK Media</div>
-              </div>
-            </div>
-          </div>
-          <!-- Duplicate set for seamless infinite scroll -->
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"He played a key role in bringing structure and clarity to our product by helping us build a cohesive UI patterns."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-1.png" alt="David Fannin">
-              <div>
-                <div class="testimonial-name">David Fannin</div>
-                <div class="testimonial-role">CTO, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Ed was his ability to translate complex product ideas into clear and thoughtful user experiences."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-2.png" alt="Jeff Musser">
-              <div>
-                <div class="testimonial-name">Jeff Musser</div>
-                <div class="testimonial-role">Director of Engineering, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward is a talented and collaborative designer, who takes notes well, iterates quickly, and is a pleasure to work with!"</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-3.png" alt="Daril Fannin">
-              <div>
-                <div class="testimonial-name">Daril Fannin</div>
-                <div class="testimonial-role">CEO, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward consistently brought a thoughtful, forward-looking approach to his work, always exploring new and emerging technologies."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-4.png" alt="Adam Simpson">
-              <div>
-                <div class="testimonial-name">Adam Simpson</div>
-                <div class="testimonial-role">Product Manager, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Great product designer with strong skills creating products for the media and entertainment industry."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-5.png" alt="Sergio Ruggero Nardi">
-              <div>
-                <div class="testimonial-name">Sergio Ruggero Nardi</div>
-                <div class="testimonial-role">Roku Developer, KINO</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Throughout our collaboration, Edward was able to translate user's needs into visually appealing and intuitive designs."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-6.png" alt="Judy Wang">
-              <div>
-                <div class="testimonial-name">Judy Wang</div>
-                <div class="testimonial-role">UX Design Manager, ODK Media</div>
-              </div>
-            </div>
-          </div>
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"Edward is one of the most if not the most skilled UX/UI designers I've worked with."</div>
-            <div class="testimonial-author">
-              <img class="testimonial-avatar" src="assets/home/testimonial-7.png" alt="Devontrae Walls">
-              <div>
-                <div class="testimonial-name">Devontrae Walls</div>
-                <div class="testimonial-role">UX Design Manager, ODK Media</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="footer-copyright">&copy; 2026 Edward. All rights reserved.</div>
-    <div class="footer-links">
-      <a href="index.html#services">Projects</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      <a href="https://www.linkedin.com/in/edward-kim-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <footer>
+    <div class="grid-layout">
+      <hr class="rule" style="margin: 48px 0 40px;">
+    </div>
+    <div class="grid-layout">
+      <div class="footer-mark">
+        <svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" aria-label="EDWARD KIM">
+          <text x="0" y="105" textLength="1200" lengthAdjust="spacingAndGlyphs" font-family="'Bebas Neue', 'Arial Black', sans-serif" font-weight="400" font-size="140" letter-spacing="-2">EDWARD KIM</text>
+        </svg>
+      </div>
+    </div>
+    <div class="grid-layout">
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <a href="#top">Home</a>
+          <a href="#work">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="assets/resume/Edward_Kim_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/in/edward-kim-/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 20 20"><path d="M4.3 2.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM2.8 7.5h3v9.9h-3V7.5Zm5.1 0h2.87v1.36h.04c.4-.73 1.38-1.5 2.83-1.5 3.03 0 3.59 1.9 3.59 4.38v5.66h-3v-5.02c0-1.2-.02-2.74-1.7-2.74-1.7 0-1.96 1.3-1.96 2.65v5.11h-3V7.5Z"/></svg>
+          </a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Edward Kim. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
-  <!-- IN PROGRESS TOAST -->
+  <!-- TOAST -->
   <div class="toast" id="toast">Case study in progress. Check back soon!</div>
 
   <!-- EMAIL MODAL -->
@@ -466,12 +1325,10 @@
       document.getElementById('emailModal').classList.remove('active');
       if (_previouslyFocused) _previouslyFocused.focus();
     }
-    // Escape key closes modal
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && document.getElementById('emailModal').classList.contains('active')) {
         closeEmailModal(e);
       }
-      // Focus trap within modal
       if (e.key === 'Tab' && document.getElementById('emailModal').classList.contains('active')) {
         var modal = document.getElementById('emailModal').querySelector('.modal');
         var focusable = modal.querySelectorAll('button, input, textarea, [tabindex]:not([tabindex="-1"])');
@@ -490,14 +1347,12 @@
       var originalText = btn.innerHTML;
       btn.innerHTML = 'Sending...';
       btn.disabled = true;
-
       var data = {
         name: document.getElementById('contact-name').value,
         email: document.getElementById('contact-email').value,
         _subject: document.getElementById('contact-subject').value || 'Portfolio — Project Inquiry',
         message: document.getElementById('contact-message').value
       };
-
       fetch('https://formsubmit.co/ajax/edkim0323@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -529,67 +1384,57 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/hero-gallery.js"></script>
-  <script src="js/lightbox.js"></script>
-  <script src="js/interactions.js?v=4"></script>
   <script>
-    /* Flip counter guarantee */
-    (function () {
-      function forceFlip() {
-        document.querySelectorAll('.stat-number').forEach(function (s) {
-          if (s._flipped) return;
-          var inners = s.querySelectorAll('.flip-inner');
-          if (!inners.length) return;
-          var rect = s.getBoundingClientRect();
-          if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
-          s._flipped = true;
-          s.classList.add('revealed');
-          inners.forEach(function (inner) {
-            var t = inner._target;
-            if (typeof t === 'number') {
-              inner.style.transform = 'translateY(-' + (t * 1.05) + 'em)';
-            }
-          });
-          var suf = s.querySelector('.flip-suffix');
-          if (suf) suf.style.opacity = '1';
+    /* Pill nav glint effect */
+    (function() {
+      var pill = document.querySelector('.pillbar');
+      var glint = document.querySelector('.pillbar .glint');
+      if (pill && glint) {
+        pill.addEventListener('mousemove', function(e) {
+          var rect = pill.getBoundingClientRect();
+          glint.style.left = (e.clientX - rect.left - 40) + 'px';
+          glint.style.top = (e.clientY - rect.top - 40) + 'px';
         });
       }
+    })();
 
-      /* Nuclear: if flip-inner transform is still 0 after delay, replace with plain text */
-      function nuclear() {
-        document.querySelectorAll('.stat-number[data-value]').forEach(function (s) {
-          var inners = s.querySelectorAll('.flip-inner');
-          var stuck = false;
-          if (!inners.length) { stuck = true; }
-          inners.forEach(function (inner) {
-            var tr = getComputedStyle(inner).transform;
-            /* matrix(1,0,0,1,0,0) or none means translateY is 0 = stuck at digit 0 */
-            if (!tr || tr === 'none' || tr === 'matrix(1, 0, 0, 1, 0, 0)') stuck = true;
-          });
-          if (stuck) {
-            s.innerHTML = s.getAttribute('data-value');
-            s.style.display = 'block';
-            s.style.opacity = '1';
-            s.classList.add('revealed');
-            s._flipped = true;
+    /* Scroll reveal */
+    (function() {
+      var els = document.querySelectorAll('[data-reveal]');
+      if (!els.length) return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
           }
         });
-      }
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function(el) { observer.observe(el); });
+    })();
 
-      /* Try flip animation at multiple timings */
-      requestAnimationFrame(forceFlip);
-      setTimeout(forceFlip, 50);
-      setTimeout(forceFlip, 200);
-      setTimeout(forceFlip, 500);
-      setTimeout(forceFlip, 1000);
-      /* Nuclear fallback — checks computed transform to detect stuck counters */
-      setTimeout(nuclear, 1500);
-      setTimeout(nuclear, 3000);
-      window.addEventListener('load', function () {
-        forceFlip();
-        setTimeout(forceFlip, 200);
-        setTimeout(nuclear, 1500);
-      });
-      window.addEventListener('scroll', forceFlip, { passive: true });
+    /* Pill nav hide on scroll down, show on scroll up */
+    (function() {
+      var nav = document.getElementById('topnav');
+      var lastY = 0;
+      var ticking = false;
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            var y = window.scrollY;
+            if (y > lastY && y > 200) {
+              nav.style.transform = 'translateX(-50%) translateY(-100px)';
+              nav.style.transition = 'transform 0.3s ease';
+            } else {
+              nav.style.transform = 'translateX(-50%) translateY(0)';
+              nav.style.transition = 'transform 0.3s ease';
+            }
+            lastY = y;
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
     })();
   </script>
 
