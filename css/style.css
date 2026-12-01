@@ -1251,6 +1251,20 @@ ul, ol { list-style: none; }
   border-radius: 8px;
   margin: 40px 0;
 }
+.case-image-full img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.case-image-caption {
+  display: block;
+  margin-top: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: #5a5754;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
 /* Final Design side-by-side grid */
 .final-design-grid {
   display: flex;
