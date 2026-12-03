@@ -121,6 +121,10 @@
       transition: color 0.2s ease;
     }
     .sk-progress-nav a:hover { color: #3b82f6; }
+    @media (max-width: 768px) {
+      .rv-grid-3 { grid-template-columns: 1fr !important; }
+      .rv-grid-2x3 { grid-template-columns: repeat(2, 1fr) !important; }
+    }
   </style>
 </head>
 <body class="revel">
@@ -312,11 +316,64 @@
       </div>
     </div>
 
-    <!-- Journey Map Slide -->
+    <!-- Journey Map -->
     <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;">Journey Map</div>
-      <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-        <img src="assets/revel/slides/slide-09.webp" alt="Journey Map — Updating Boxes Before a Test: 6 stages from Prep to Verify with pain points and opportunities" style="width: 100%; display: block;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Journey Map &mdash; Updating Boxes Before a Test</div>
+      <div class="rv-grid-2x3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Prep</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"What boxes are on this site?"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">No global view; must SSH into each box</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Fleet-wide inventory with live status</div>
+        </div>
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Find Boxes</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Which ones need this version?"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Host name is the only search field</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Filter by version, customer, state, site</div>
+        </div>
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Check State</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Is it online? Healthy?"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Online and offline boxes look the same</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Color-coded states with next action</div>
+        </div>
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">04</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Check Updates</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"What version is running?"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Version buried in box detail page</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Version column visible in table</div>
+        </div>
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">05</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Update</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Push the new image"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">One box at a time, no batch</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Bulk update with eligibility filter</div>
+        </div>
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">06</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Verify</div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Did it apply?"</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Re-check each box manually</div>
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Auto-verify with rollback on failure</div>
+        </div>
       </div>
     </div>
 
@@ -324,15 +381,61 @@
     <div style="margin-top: 64px;">
       <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Research Insights</div>
       <div style="display: flex; flex-direction: column; gap: 24px;">
-        <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-          <img src="assets/revel/slides/slide-10.webp" alt="Research Insight — Search Beyond the Host Name: Before and After comparison" style="width: 100%; display: block;">
+
+        <!-- Insight 1: Search -->
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</span>
+            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Search Beyond the Host Name</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Host name is the only search field &mdash; engineers grep or scroll a flat list to find a box.</p>
+            </div>
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">18 searchable fields with token-based filters: version, customer, state, site, CPU, RAM, disk and more.</p>
+            </div>
+          </div>
         </div>
-        <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-          <img src="assets/revel/slides/slide-11.webp" alt="Research Insight — Status You Can Read at a Glance: Before and After comparison" style="width: 100%; display: block;">
+
+        <!-- Insight 2: Status -->
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</span>
+            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Status You Can Read at a Glance</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Online and offline boxes looked the same in the list &mdash; no way to tell state at a glance.</p>
+            </div>
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">9 distinct device states, each with a color and a clear next action.</p>
+            </div>
+          </div>
         </div>
-        <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-          <img src="assets/revel/slides/slide-12.webp" alt="Research Insight — Fix It Yourself, Without Waiting on Revel: Before and After comparison" style="width: 100%; display: block;">
+
+        <!-- Insight 3: Self-Fix -->
+        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
+            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</span>
+            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Fix It Yourself, Without Waiting</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Errors with no explanation &mdash; engineers file a ticket and wait for Revel support.</p>
+            </div>
+            <div>
+              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
+              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">Error codes with guided self-fix steps; system re-checks automatically after the fix.</p>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -444,9 +547,52 @@
 
     <!-- Information Architecture -->
     <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;">Information Architecture</div>
-      <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-        <img src="assets/revel/slides/slide-17.webp" alt="Information Architecture — One Object Model: Customer to Site and Stand to Host, with linked objects" style="width: 100%; display: block;">
+      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Information Architecture &mdash; One Object Model</div>
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+        <!-- Hierarchy -->
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0;">
+          <!-- Customer -->
+          <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px;">
+            <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Customer</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">the company</div>
+          </div>
+          <div style="color: #5a5754; font-size: 18px; padding: 8px 0;">&darr;</div>
+          <!-- Site & Stand -->
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 480px;">
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; flex: 1; min-width: 140px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Site</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">physical location</div>
+            </div>
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; flex: 1; min-width: 140px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Stand</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">test stand at a site</div>
+            </div>
+          </div>
+          <div style="color: #5a5754; font-size: 18px; padding: 8px 0;">&darr;</div>
+          <!-- Host -->
+          <div style="background: #1a1a1a; border: 2px solid #3b82f6; border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px;">
+            <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Host</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">individual box / device</div>
+          </div>
+        </div>
+        <!-- Linked Objects -->
+        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);">
+          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; text-align: center;">Linked Objects</div>
+          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Repeater</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">relay traffic</div>
+            </div>
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Deployment</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">update job</div>
+            </div>
+            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Update</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">version pushed</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -468,9 +614,24 @@
 
     <!-- Internal Flow -->
     <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;">Internal Flow &mdash; The Deployment Page</div>
-      <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-        <img src="assets/revel/slides/slide-19.webp" alt="Internal Flow — The Deployment Page: Revel internal deployment workflow for managing updates" style="width: 100%; display: block;">
+      <h3 style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Internal Flow &mdash; The Deployment Page</h3>
+      <div style="display: flex; align-items: center; gap: 0; flex-wrap: wrap;">
+        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Deploy version<br><span style="color: #5a5754; font-size: 11px;">select target version</span></div>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Select boxes<br><span style="color: #5a5754; font-size: 11px;">filter eligible hosts</span></div>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Batch<br><span style="color: #5a5754; font-size: 11px;">group for rollout</span></div>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Monitor<br><span style="color: #5a5754; font-size: 11px;">track progress</span></div>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 2px solid #22c55e; border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Verify &check;<br><span style="color: #5a5754; font-size: 11px;">confirmed running</span></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0; margin-top: 12px; padding-left: 0;">
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; padding-right: 8px; white-space: nowrap;">or on failure</span>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 2px solid #ef4444; border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Fail<br><span style="color: #5a5754; font-size: 11px;">alert + logs</span></div>
+        <span style="color: #5a5754; padding: 0 8px; font-size: 18px;">&rarr;</span>
+        <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Recover<br><span style="color: #5a5754; font-size: 11px;">rollback or retry</span></div>
       </div>
     </div>
   </section>
@@ -737,52 +898,149 @@
     </div>
   </section>
 
-  <!-- ===== SYSTEM SIGNALS ===== -->
+  <!-- ===== 09 / SYSTEM SIGNALS ===== -->
   <section class="case-section" id="case-signals">
     <div class="case-section-header">
-      <span class="case-section-number">08b /</span>
+      <span class="case-section-number">09 /</span>
       <span class="case-section-name">System Signals</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Heartbeat, Repeater <span class="accent">and Logs</span></h2>
     <p class="case-body" style="margin-top: 24px;">Three signals the fleet manager reads to tell engineers what is wrong with a box, and why.</p>
-    <div style="margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-      <img src="assets/revel/slides/slide-25.webp" alt="System Signals — Heartbeat, Repeater and Logs: three signals that tell engineers what is wrong with a box" style="width: 100%; display: block;">
+    <div class="rv-grid-3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <!-- Heartbeat -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Heartbeat</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">An alive message sent at regular intervals</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(34,197,94,0.15); color: #22c55e; padding: 4px 10px; border-radius: 100px;">Online</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(234,179,8,0.15); color: #eab308; padding: 4px 10px; border-radius: 100px;">Late</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(239,68,68,0.15); color: #ef4444; padding: 4px 10px; border-radius: 100px;">Offline</span>
+        </div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">Is the box reachable?</div>
+      </div>
+      <!-- Repeater -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Repeater</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">Relays traffic between box and Fleet</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-bottom: 20px;">Root cause indicator &mdash; if repeater is down, all boxes behind it go offline.</div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">Is the network path working?</div>
+      </div>
+      <!-- Log -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Log</div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">Timestamped record of events</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">boot</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">connect</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">update</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">errors</span>
+        </div>
+        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">What happened and when?</div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== COLLABORATION ===== -->
+  <!-- ===== 10 / COLLABORATION ===== -->
   <section class="case-section" id="case-collaboration">
     <div class="case-section-header">
-      <span class="case-section-number">08c /</span>
+      <span class="case-section-number">10 /</span>
       <span class="case-section-name">Collaboration</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Who I <span class="accent">Worked With</span></h2>
     <p class="case-body" style="margin-top: 24px;">Design decisions were made with the people who build Fleet and the engineers who use it on test day.</p>
-    <div style="margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-      <img src="assets/revel/slides/slide-21.webp" alt="Collaboration — Who I Worked With: Product Designer, Product Manager, Platform Engineers, Forward-Deployed Engineers, Impulse Test Engineers" style="width: 100%; display: block;">
+    <div class="rv-grid-2x3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Product Designer <span style="font-size: 11px; background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 100px; margin-left: 4px; font-weight: 400;">me</span></div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Led research, IA and hi-fi design for Object Explorer.</div>
+      </div>
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Product Manager</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Prioritised the backlog and defined release scope.</div>
+      </div>
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Platform Engineers</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Built the APIs and backend that Object Explorer queries.</div>
+      </div>
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">04</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Forward-Deployed Engineers</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Installed and configured Fleet on customer sites.</div>
+      </div>
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">05</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Impulse Test Engineers</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">End users: ran propulsion tests and needed boxes ready.</div>
+      </div>
     </div>
   </section>
 
-  <!-- ===== FEEDBACK & ITERATION ===== -->
+  <!-- ===== 11 / FEEDBACK & ITERATION ===== -->
   <section class="case-section" id="case-feedback">
     <div class="case-section-header">
-      <span class="case-section-number">08d /</span>
+      <span class="case-section-number">11 /</span>
       <span class="case-section-name">Feedback &amp; Iteration</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Feedback <span class="accent">Round One</span></h2>
-    <p class="case-body" style="margin-top: 24px;">From my notes after reviewing the Deployment / System Health page with engineers. Crossed-out items in the notebook were done.</p>
-    <div style="margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-      <img src="assets/revel/slides/slide-23.webp" alt="Feedback Round One — Validation board showing Done (3), In Progress (1), and Open (8) items from engineer review" style="width: 100%; display: block;">
+    <p class="case-body" style="margin-top: 24px;">From my notes after reviewing the Deployment / System Health page with engineers.</p>
+    <div class="rv-grid-3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+      <!-- Done -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0;"></span>
+          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Done</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(4)</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Overall filters</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Card design and filter</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Search</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Expandable rows</div>
+        </div>
+      </div>
+      <!-- In Progress -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #eab308; flex-shrink: 0;"></span>
+          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">In Progress</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(2)</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Side navigation bar</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Batch update warnings</div>
+        </div>
+      </div>
+      <!-- Open -->
+      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #5a5754; flex-shrink: 0;"></span>
+          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Open</span>
+          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(6)</span>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Badge colors</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Details page</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Pagination</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Update unhealthy boxes</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Filter on backend</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Rename and customer name</div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ===== END-TO-END PRODUCTION SCREENS ===== -->
   <section class="case-section" id="case-production">
     <div class="case-section-header">
-      <span class="case-section-number">09 /</span>
+      <span class="case-section-number">12 /</span>
       <span class="case-section-name">Hi-Fidelity Design</span>
       <div class="case-section-line"></div>
     </div>
@@ -807,7 +1065,7 @@
   <!-- ===== 10 / OUTCOMES ===== -->
   <section class="case-section" id="case-outcomes">
     <div class="case-section-header">
-      <span class="case-section-number">10 /</span>
+      <span class="case-section-number">13 /</span>
       <span class="case-section-name">Outcomes</span>
       <div class="case-section-line"></div>
     </div>
@@ -867,11 +1125,11 @@
         <button data-target="case-explorer" class="sk-progress-btn">06 Explorer</button>
         <button data-target="case-states" class="sk-progress-btn">07 States</button>
         <button data-target="case-errors" class="sk-progress-btn">08 Self-Diagnosis</button>
-        <button data-target="case-signals" class="sk-progress-btn">Signals</button>
-        <button data-target="case-collaboration" class="sk-progress-btn">Collaboration</button>
-        <button data-target="case-feedback" class="sk-progress-btn">Feedback</button>
-        <button data-target="case-production" class="sk-progress-btn">09 Hi-Fi Design</button>
-        <button data-target="case-outcomes" class="sk-progress-btn">10 Outcomes</button>
+        <button data-target="case-signals" class="sk-progress-btn">09 Signals</button>
+        <button data-target="case-collaboration" class="sk-progress-btn">10 Collaboration</button>
+        <button data-target="case-feedback" class="sk-progress-btn">11 Feedback</button>
+        <button data-target="case-production" class="sk-progress-btn">12 Hi-Fi</button>
+        <button data-target="case-outcomes" class="sk-progress-btn">13 Outcomes</button>
       </div>
       <div class="sk-progress-nav">
         <a href="index.html">Projects</a>
