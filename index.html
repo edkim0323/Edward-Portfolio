@@ -13,7 +13,7 @@
   <a href="#work" class="skip-to-content">Skip to main content</a>
 
   <!-- ===== NAV ===== -->
-  <nav class="nav" aria-label="Main navigation">
+  <nav class="nav home-nav" aria-label="Main navigation">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo" aria-label="Edward Kim — Home">
         <img src="assets/home/logo.png" alt="Edward Kim logo">
@@ -29,7 +29,7 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <div id="hero-gallery" class="hero-spline"></div>
+    <div id="hero-gallery" class="hero-hall"></div>
     <div class="hero-text">
       <h1>
         CRAFTING THE<br>
@@ -105,82 +105,42 @@
   <!-- ===== SELECTED WORK ===== -->
   <section class="selected-work" id="work">
     <div class="section-label">Selected Projects</div>
-    <div class="work-grid-new">
-      <article class="work-card-new work-card-new--featured" style="--accent:#3b82f6">
-        <a href="revel.html" class="work-card-new__image" aria-label="View Revel Fleet Manager case study">
-          <img src="assets/home/revel-thumb.webp" alt="Revel Fleet Manager">
-        </a>
-        <div class="work-card-new__info">
-          <div class="work-card-new__header">
-            <span class="work-card-new__index">01</span>
-            <h3 class="work-card-new__title"><a href="revel.html"><img src="assets/revel/revel-title.png" alt="Revel Fleet Manager"></a></h3>
-          </div>
-          <div class="work-card-new__footer">
-            <div class="work-card-new__tags"><span>Product Design</span><span>Internal Tools</span><span>Design System</span></div>
-            <a href="revel.html" class="work-card-new__cta" aria-label="View case study"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
+    <div class="tile-grid">
+      <a href="revel.html" class="tile tile--main">
+        <img src="assets/home/revel-tile.webp" alt="Revel Fleet Manager">
+        <div class="tile-info">
+          <h3 class="tile-title tile-title--revel"><img src="assets/revel/revel-title.png" alt="Revel"></h3>
+          <p class="tile-meta">Product Design · Internal Tools · Design System</p>
         </div>
-      </article>
-      <article class="work-card-new" style="--accent:#a855f7">
-        <a href="screenkey.html" class="work-card-new__image" aria-label="View Screenkey case study">
-          <img src="assets/home/screenkey-thumb-clean.png?v=2" alt="Screenkey">
-        </a>
-        <div class="work-card-new__info">
-          <div class="work-card-new__header">
-            <span class="work-card-new__index">02</span>
-            <h3 class="work-card-new__title"><a href="screenkey.html"><img src="assets/screenkey/title.png" alt="Screenkey"></a></h3>
-          </div>
-          <div class="work-card-new__footer">
-            <div class="work-card-new__tags"><span>Product Design</span><span>AI</span><span>Full Process</span></div>
-            <a href="screenkey.html" class="work-card-new__cta" aria-label="View case study"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
+      </a>
+      <a href="screenkey.html" class="tile">
+        <img src="assets/home/screenkey-tile.webp" alt="Screenkey">
+        <div class="tile-info">
+          <h3 class="tile-title tile-title--screenkey"><img src="assets/screenkey/title.png" alt="Screenkey"></h3>
+          <p class="tile-meta">Product Design · AI · Mobile</p>
         </div>
-      </article>
-      <article class="work-card-new" style="--accent:#dc2626">
-        <a href="kino.html" class="work-card-new__image" aria-label="View KINO case study">
-          <img src="assets/home/kino-thumb-clean.png?v=3" alt="KINO">
-        </a>
-        <div class="work-card-new__info">
-          <div class="work-card-new__header">
-            <span class="work-card-new__index">03</span>
-            <h3 class="work-card-new__title"><a href="kino.html"><img src="assets/kino/kino-title.png" alt="KINO"></a></h3>
-          </div>
-          <div class="work-card-new__footer">
-            <div class="work-card-new__tags"><span>Product Design</span><span>AI</span><span>Full Process</span></div>
-            <a href="kino.html" class="work-card-new__cta" aria-label="View case study"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
+      </a>
+      <a href="kino.html" class="tile">
+        <img src="assets/home/kino-tile.webp" alt="KINO">
+        <div class="tile-info">
+          <h3 class="tile-title tile-title--kino"><img src="assets/kino/kino-title.png" alt="KINO"></h3>
+          <p class="tile-meta">UX Design · Video Editing</p>
         </div>
-      </article>
-      <article class="work-card-new" style="--accent:#4ade80">
-        <a href="odk.html" class="work-card-new__image" aria-label="View Ondemand Korea case study">
-          <img src="assets/home/odk-thumb-clean.png?v=2" alt="Ondemand Korea">
-        </a>
-        <div class="work-card-new__info">
-          <div class="work-card-new__header">
-            <span class="work-card-new__index">04</span>
-            <h3 class="work-card-new__title"><a href="odk.html"><img src="assets/home/odk-logo.png" alt="Ondemand Korea"></a></h3>
-          </div>
-          <div class="work-card-new__footer">
-            <div class="work-card-new__tags"><span>Product Design</span><span>Design System</span></div>
-            <a href="odk.html" class="work-card-new__cta" aria-label="View case study"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
+      </a>
+      <a href="odk.html" class="tile">
+        <img src="assets/home/odk-tile.webp" alt="Ondemand Korea">
+        <div class="tile-info">
+          <h3 class="tile-title tile-title--odk"><img src="assets/home/odk-logo.png" alt="Ondemand Korea"></h3>
+          <p class="tile-meta">Design Systems · Streaming</p>
         </div>
-      </article>
-      <article class="work-card-new" style="--accent:#06b6d4">
-        <a href="informxr.html?v=2" class="work-card-new__image" aria-label="View InformXR case study">
-          <img src="assets/home/informxr-thumb-clean.png?v=2" alt="InformXR">
-        </a>
-        <div class="work-card-new__info">
-          <div class="work-card-new__header">
-            <span class="work-card-new__index">05</span>
-            <h3 class="work-card-new__title"><a href="informxr.html?v=2"><img src="assets/informxr/informxr-logo.png" alt="InformXR"></a></h3>
-          </div>
-          <div class="work-card-new__footer">
-            <div class="work-card-new__tags"><span>Product Design</span><span>Full Process</span></div>
-            <a href="informxr.html?v=2" class="work-card-new__cta" aria-label="View case study"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
+      </a>
+      <a href="informxr.html" class="tile">
+        <img src="assets/home/informxr-tile.webp" alt="InformXR">
+        <div class="tile-info">
+          <h3 class="tile-title tile-title--informxr"><img src="assets/informxr/informxr-logo.png" alt="InformXR"></h3>
+          <p class="tile-meta">UX Design · Extended Reality</p>
         </div>
-      </article>
+      </a>
     </div>
   </section>
 
@@ -529,8 +489,17 @@
     }
   </script>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/hero-gallery.js"></script>
+  <script src="js/hero-hall.js"></script>
+  <script>
+    (function(){
+      var nav = document.querySelector('.home-nav');
+      if (!nav) return;
+      window.addEventListener('scroll', function(){
+        if (window.scrollY > 60) nav.classList.add('is-scrolled');
+        else nav.classList.remove('is-scrolled');
+      }, {passive:true});
+    })();
+  </script>
   <script src="js/lightbox.js"></script>
   <script src="js/interactions.js?v=4"></script>
   <script>
