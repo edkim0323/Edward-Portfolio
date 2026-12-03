@@ -8,6 +8,120 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=JetBrains+Mono:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=7">
+  <style>
+    .sk-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 101;
+      background: rgba(12,12,12,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0 60px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .sk-progress-bar.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .sk-progress-track {
+      height: 2px;
+      background: rgba(255,255,255,0.06);
+      width: 100%;
+    }
+    .sk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #3b82f6;
+      transition: width 0.15s ease;
+    }
+    .sk-progress-inner {
+      display: flex;
+      align-items: center;
+    }
+    .sk-progress-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      padding: 0;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      height: 100%;
+      overflow: hidden;
+    }
+    .sk-progress-logo img {
+      height: 20px !important;
+      width: auto !important;
+      max-width: 40px !important;
+      object-fit: contain;
+      opacity: 0.9;
+    }
+    .sk-progress-logo:hover img { opacity: 1; }
+    .sk-progress-sections {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      min-width: 0;
+    }
+    .sk-progress-sections::-webkit-scrollbar { display: none; }
+    .sk-progress-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #555;
+      padding: 12px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .sk-progress-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: #3b82f6;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .sk-progress-btn:hover { color: #c8c5c0; }
+    .sk-progress-btn.active { color: #3b82f6; }
+    .sk-progress-btn.active::after { opacity: 1; }
+    .sk-progress-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+      padding-left: 24px;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      margin-left: auto;
+    }
+    .sk-progress-nav a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14px;
+      color: #8a8884;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .sk-progress-nav a:hover { color: #3b82f6; }
+  </style>
 </head>
 <body class="revel">
   <a href="#case-overview" class="skip-to-content">Skip to main content</a>
