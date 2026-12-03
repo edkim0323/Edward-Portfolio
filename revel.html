@@ -121,6 +121,7 @@
       transition: color 0.2s ease;
     }
     .sk-progress-nav a:hover { color: #3b82f6; }
+
     /* ── Revel layout classes ── */
     .rv-problem-layout { display: flex; gap: 64px; align-items: flex-start; }
     .rv-problem-left { flex: 1; }
@@ -146,6 +147,138 @@
     .rv-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px; }
     .rv-label-red { font-family: 'DM Mono', monospace; font-size: 11px; color: #ef4444; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
 
+    /* Journey map cards */
+    .rv-journey-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+    .rv-card-num { font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px; }
+    .rv-card-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px; }
+    .rv-card-quote { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px; }
+    .rv-pain-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .rv-opp-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .rv-card-body { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; }
+    .rv-card-body-mb { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px; }
+
+    /* Insight cards */
+    .rv-insight-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
+    .rv-insight-title { font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500; }
+    .rv-before-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .rv-after-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .rv-before-text { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0; }
+    .rv-after-text { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0; }
+    .rv-insight-stack { display: flex; flex-direction: column; gap: 24px; }
+
+    /* Tables */
+    .rv-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px; }
+    .rv-table thead tr { border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .rv-table th { text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400; }
+    .rv-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-table tbody tr:last-child { border-bottom: none; }
+    .rv-table td { padding: 14px 16px; color: #c8c5c0; }
+    .rv-td-name { color: #fff; font-weight: 500; }
+    .rv-td-cat { color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .rv-td-accent { color: #3b82f6; }
+    .rv-td-muted { color: #9e9b97; }
+    .rv-td-code-red { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444; }
+    .rv-td-code-orange { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f97316; }
+    .rv-td-code-yellow { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #eab308; }
+    .rv-table-wrap { overflow-x: auto; }
+
+    /* Deploy cards */
+    .rv-deploy-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+    .rv-deploy-heading { font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin: 0 0 8px; }
+    .rv-deploy-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin: 0 0 24px; }
+    .rv-deploy-list { list-style: none; padding: 0; margin: 0; }
+    .rv-deploy-list li { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    /* Architecture diagram */
+    .rv-arch-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .rv-arch-box { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px; }
+    .rv-arch-box-primary { background: #1a1a1a; border: 2px solid #3b82f6; border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px; }
+    .rv-arch-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 480px; }
+    .rv-arch-row-item { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; flex: 1; min-width: 140px; }
+    .rv-arch-arrow { color: #5a5754; font-size: 18px; padding: 8px 0; }
+    .rv-arch-name { font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500; }
+    .rv-arch-desc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; }
+    .rv-arch-linked-section { margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .rv-arch-linked-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; text-align: center; }
+    .rv-arch-linked-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .rv-arch-linked { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px; }
+    .rv-arch-linked-name { font-family: 'Inter', sans-serif; font-size: 13px; color: #fff; }
+
+    /* Token anatomy */
+    .rv-token-label { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+    .rv-token-row { display: flex; align-items: center; gap: 2px; margin-bottom: 24px; }
+    .rv-token-field { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; border-radius: 6px 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff; }
+    .rv-token-op { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5a5754; }
+    .rv-token-val { background: #3b82f6; padding: 10px 16px; border-radius: 0 6px 6px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff; }
+    .rv-token-labels { display: flex; gap: 48px; font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Explorer image */
+    .rv-explorer-img { margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+    .rv-explorer-img img { width: 100%; display: block; }
+
+    /* Field items */
+    .rv-field-item { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .rv-field-name { font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0; }
+    .rv-field-syntax { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6; }
+
+    /* Device states */
+    .rv-state-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .rv-state-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .rv-state-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .rv-state-desc { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px; }
+    .rv-state-action { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0; }
+
+    /* System signals */
+    .rv-signal-title { font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px; }
+    .rv-signal-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px; }
+    .rv-signal-body { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-bottom: 20px; }
+    .rv-signal-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .rv-signal-tells { font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .rv-signal-answer { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; }
+    .rv-badge-green { font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(34,197,94,0.15); color: #22c55e; padding: 4px 10px; border-radius: 100px; }
+    .rv-badge-yellow { font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(234,179,8,0.15); color: #eab308; padding: 4px 10px; border-radius: 100px; }
+    .rv-badge-red { font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(239,68,68,0.15); color: #ef4444; padding: 4px 10px; border-radius: 100px; }
+    .rv-badge-muted { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px; }
+
+    /* Collaboration */
+    .rv-collab-num { font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px; }
+    .rv-collab-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px; }
+    .rv-collab-desc { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px; }
+    .rv-me-badge { font-size: 11px; background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 100px; margin-left: 4px; font-weight: 400; }
+
+    /* Feedback kanban */
+    .rv-kanban-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .rv-kanban-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
+    .rv-kanban-title { font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500; }
+    .rv-kanban-count { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; }
+    .rv-kanban-items { display: flex; flex-direction: column; }
+    .rv-kanban-item { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .rv-kanban-done { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754; }
+
+    /* Video container */
+    .rv-video-wrap { border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px; margin-top: 64px; }
+    .rv-video { max-width: 100%; height: auto; display: block; border-radius: 12px; }
+
+    /* Problem card border */
+    .rv-problem-border { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
+
+    /* Spacers */
+    .rv-mt-24 { margin-top: 24px; }
+    .rv-mt-32 { margin-top: 32px; }
+    .rv-mt-48 { margin-top: 48px; }
+    .rv-mt-64 { margin-top: 64px; }
+
+    /* Heading size override */
+    .rv-heading-sm { font-size: 32px; }
+
+    /* Research list padding */
+    .rv-research-list { padding: 0 16px; }
+
+    /* No border on last item */
+    .rv-no-border { border-bottom: none; }
+    .rv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rv-grid-2x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
     @media (max-width: 768px) {
       .rv-grid-3 { grid-template-columns: 1fr !important; }
       .rv-grid-2x3 { grid-template-columns: repeat(2, 1fr) !important; }
@@ -160,6 +293,10 @@
       .sk-progress-nav { display: none; }
       .rv-blockquote { padding: 20px 24px; }
       .rv-blockquote p { font-size: 16px; }
+      .rv-arch-row { flex-direction: column; align-items: center; }
+      .rv-arch-linked-row { flex-direction: column; align-items: center; }
+      .rv-arch-linked { max-width: 100%; }
+      .rv-token-labels { gap: 24px; }
     }
     @media (max-width: 480px) {
       .rv-fields-grid { grid-template-columns: 1fr; }
@@ -278,28 +415,28 @@
         </blockquote>
       </div>
       <div class="rv-problem-right">
-        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+        <div class="problem-card rv-problem-border">
           <div class="problem-card-header">
             <span class="problem-card-title">Search Stops at Host Name</span>
             <span class="problem-card-number">01</span>
           </div>
           <p class="problem-card-desc">No filtering by customer, version, state, CPU, RAM or disk. Column names weren't searchable.</p>
         </div>
-        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+        <div class="problem-card rv-problem-border">
           <div class="problem-card-header">
             <span class="problem-card-title">Status Blindness</span>
             <span class="problem-card-number">02</span>
           </div>
           <p class="problem-card-desc">Online, offline and unresponsive looked the same, and an update in progress had no visible status.</p>
         </div>
-        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+        <div class="problem-card rv-problem-border">
           <div class="problem-card-header">
             <span class="problem-card-title">Update Dead Ends</span>
             <span class="problem-card-number">03</span>
           </div>
           <p class="problem-card-desc">No bulk update, no downgrade, and failed updates couldn't be re-downloaded.</p>
         </div>
-        <div class="problem-card" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px;">
+        <div class="problem-card rv-problem-border">
           <div class="problem-card-header">
             <span class="problem-card-title">Waiting on Revel</span>
             <span class="problem-card-number">04</span>
@@ -318,8 +455,8 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Three Inputs, <span class="accent">One Gap</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Three inputs pointed at the same gap: engineers could see their boxes, but couldn't act on them.</p>
-    <div style="margin-top: 32px; padding: 0 16px;">
+    <p class="case-body rv-mt-24">Three inputs pointed at the same gap: engineers could see their boxes, but couldn't act on them.</p>
+    <div class="rv-mt-32 rv-research-list">
       <div class="research-item">
         <span class="research-item-num">01</span>
         <div class="research-item-content">
@@ -348,7 +485,7 @@
           <div class="research-item-desc">Mapped how Impulse engineers prep and update boxes before a test.</div>
         </div>
       </div>
-      <div class="research-item" style="border-bottom: none;">
+      <div class="research-item rv-no-border">
         <span class="research-item-num">05</span>
         <div class="research-item-content">
           <div class="research-item-title">Architecture</div>
@@ -358,121 +495,121 @@
     </div>
 
     <!-- Journey Map -->
-    <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Journey Map &mdash; Updating Boxes Before a Test</div>
-      <div class="rv-grid-2x3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Prep</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"What boxes are on this site?"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">No global view; must SSH into each box</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Fleet-wide inventory with live status</div>
+    <div class="rv-mt-64">
+      <div class="rv-label">Journey Map &mdash; Updating Boxes Before a Test</div>
+      <div class="rv-grid-2x3">
+        <div class="rv-journey-card">
+          <div class="rv-card-num">01</div>
+          <div class="rv-card-title">Prep</div>
+          <div class="rv-card-quote">"What boxes are on this site?"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">No global view; must SSH into each box</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Fleet-wide inventory with live status</div>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Find Boxes</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Which ones need this version?"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Host name is the only search field</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Filter by version, customer, state, site</div>
+        <div class="rv-journey-card">
+          <div class="rv-card-num">02</div>
+          <div class="rv-card-title">Find Boxes</div>
+          <div class="rv-card-quote">"Which ones need this version?"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">Host name is the only search field</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Filter by version, customer, state, site</div>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Check State</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Is it online? Healthy?"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Online and offline boxes look the same</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Color-coded states with next action</div>
+        <div class="rv-journey-card">
+          <div class="rv-card-num">03</div>
+          <div class="rv-card-title">Check State</div>
+          <div class="rv-card-quote">"Is it online? Healthy?"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">Online and offline boxes look the same</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Color-coded states with next action</div>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">04</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Check Updates</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"What version is running?"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Version buried in box detail page</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Version column visible in table</div>
+        <div class="rv-journey-card">
+          <div class="rv-card-num">04</div>
+          <div class="rv-card-title">Check Updates</div>
+          <div class="rv-card-quote">"What version is running?"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">Version buried in box detail page</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Version column visible in table</div>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">05</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Update</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Push the new image"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">One box at a time, no batch</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Bulk update with eligibility filter</div>
+        <div class="rv-journey-card">
+          <div class="rv-card-num">05</div>
+          <div class="rv-card-title">Update</div>
+          <div class="rv-card-quote">"Push the new image"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">One box at a time, no batch</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Bulk update with eligibility filter</div>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px;">
-          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">06</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Verify</div>
-          <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px;">"Did it apply?"</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Pain</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px;">Re-check each box manually</div>
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Opportunity</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97;">Auto-verify with rollback on failure</div>
+        <div class="rv-journey-card">
+          <div class="rv-card-num">06</div>
+          <div class="rv-card-title">Verify</div>
+          <div class="rv-card-quote">"Did it apply?"</div>
+          <div class="rv-pain-label">Pain</div>
+          <div class="rv-card-body-mb">Re-check each box manually</div>
+          <div class="rv-opp-label">Opportunity</div>
+          <div class="rv-card-body">Auto-verify with rollback on failure</div>
         </div>
       </div>
     </div>
 
     <!-- Research Insights -->
-    <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Research Insights</div>
-      <div style="display: flex; flex-direction: column; gap: 24px;">
+    <div class="rv-mt-64">
+      <div class="rv-label">Research Insights</div>
+      <div class="rv-insight-stack">
 
         <!-- Insight 1: Search -->
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
-          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
-            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</span>
-            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Search Beyond the Host Name</span>
+        <div class="rv-dark-card">
+          <div class="rv-insight-header">
+            <span class="rv-card-num">01</span>
+            <span class="rv-insight-title">Search Beyond the Host Name</span>
           </div>
           <div class="rv-insight-grid">
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Host name is the only search field &mdash; engineers grep or scroll a flat list to find a box.</p>
+              <div class="rv-before-label">Before</div>
+              <p class="rv-before-text">Host name is the only search field &mdash; engineers grep or scroll a flat list to find a box.</p>
             </div>
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">18 searchable fields with token-based filters: version, customer, state, site, CPU, RAM, disk and more.</p>
+              <div class="rv-after-label">After</div>
+              <p class="rv-after-text">18 searchable fields with token-based filters: version, customer, state, site, CPU, RAM, disk and more.</p>
             </div>
           </div>
         </div>
 
         <!-- Insight 2: Status -->
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
-          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
-            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</span>
-            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Status You Can Read at a Glance</span>
+        <div class="rv-dark-card">
+          <div class="rv-insight-header">
+            <span class="rv-card-num">02</span>
+            <span class="rv-insight-title">Status You Can Read at a Glance</span>
           </div>
           <div class="rv-insight-grid">
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Online and offline boxes looked the same in the list &mdash; no way to tell state at a glance.</p>
+              <div class="rv-before-label">Before</div>
+              <p class="rv-before-text">Online and offline boxes looked the same in the list &mdash; no way to tell state at a glance.</p>
             </div>
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">9 distinct device states, each with a color and a clear next action.</p>
+              <div class="rv-after-label">After</div>
+              <p class="rv-after-text">9 distinct device states, each with a color and a clear next action.</p>
             </div>
           </div>
         </div>
 
         <!-- Insight 3: Self-Fix -->
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
-          <div style="display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px;">
-            <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</span>
-            <span style="font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500;">Fix It Yourself, Without Waiting</span>
+        <div class="rv-dark-card">
+          <div class="rv-insight-header">
+            <span class="rv-card-num">03</span>
+            <span class="rv-insight-title">Fix It Yourself, Without Waiting</span>
           </div>
           <div class="rv-insight-grid">
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">Before</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0;">Errors with no explanation &mdash; engineers file a ticket and wait for Revel support.</p>
+              <div class="rv-before-label">Before</div>
+              <p class="rv-before-text">Errors with no explanation &mdash; engineers file a ticket and wait for Revel support.</p>
             </div>
             <div>
-              <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">After</div>
-              <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0;">Error codes with guided self-fix steps; system re-checks automatically after the fix.</p>
+              <div class="rv-after-label">After</div>
+              <p class="rv-after-text">Error codes with guided self-fix steps; system re-checks automatically after the fix.</p>
             </div>
           </div>
         </div>
@@ -489,65 +626,65 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">16 Tools, <span class="accent">One Gap</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Rocket and space tools command one vehicle well. Robotics and network tools lead on fleet patterns. None combined both for hardware test.</p>
-    <div style="margin-top: 48px; overflow-x: auto;">
-      <table style="width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px;">
+    <p class="case-body rv-mt-24">Rocket and space tools command one vehicle well. Robotics and network tools lead on fleet patterns. None combined both for hardware test.</p>
+    <div class="rv-table-wrap rv-mt-48">
+      <table class="rv-table">
         <thead>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.15);">
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Product</th>
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Category</th>
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Strongest At</th>
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Borrow</th>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Strongest At</th>
+            <th>Borrow</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">UniFi</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Network devices</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Sites &rarr; devices &rarr; bulk firmware updates; 24h topology history</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">One place to update everything</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">InOrbit</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Robot fleets</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Rule-based incidents, Robot Lock, incident replay</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">Control lock during a hot fire</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">Viam</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Robotics platform</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Versioned config fragments, staged rollout, OTA packages</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">Staged rollout and rollback</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">Formant</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Robot fleets</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Metadata groups; actions on fleet segments</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">Act on a segment, not one box</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">OpenC3 COSMOS</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Command &amp; telemetry</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Link state per target; limits stay visible after recovery</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">&ldquo;Recovered, not acknowledged&rdquo;</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">Major Tom</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Satellite ops</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Command queue with per-command status</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">Per-box update queue</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">Palantir Object Explorer</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Data exploration</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Global search with typed and link filters</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">One global filter across pages</td>
+          <tr>
+            <td class="rv-td-name">UniFi</td>
+            <td class="rv-td-cat">Network devices</td>
+            <td>Sites &rarr; devices &rarr; bulk firmware updates; 24h topology history</td>
+            <td class="rv-td-accent">One place to update everything</td>
           </tr>
           <tr>
-            <td style="padding: 14px 16px; color: #fff; font-weight: 500;">GitLab</td>
-            <td style="padding: 14px 16px; color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px;">Dev platform</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Field &middot; operator &middot; value filter tokens</td>
-            <td style="padding: 14px 16px; color: #3b82f6;">Token search syntax</td>
+            <td class="rv-td-name">InOrbit</td>
+            <td class="rv-td-cat">Robot fleets</td>
+            <td>Rule-based incidents, Robot Lock, incident replay</td>
+            <td class="rv-td-accent">Control lock during a hot fire</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">Viam</td>
+            <td class="rv-td-cat">Robotics platform</td>
+            <td>Versioned config fragments, staged rollout, OTA packages</td>
+            <td class="rv-td-accent">Staged rollout and rollback</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">Formant</td>
+            <td class="rv-td-cat">Robot fleets</td>
+            <td>Metadata groups; actions on fleet segments</td>
+            <td class="rv-td-accent">Act on a segment, not one box</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">OpenC3 COSMOS</td>
+            <td class="rv-td-cat">Command &amp; telemetry</td>
+            <td>Link state per target; limits stay visible after recovery</td>
+            <td class="rv-td-accent">&ldquo;Recovered, not acknowledged&rdquo;</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">Major Tom</td>
+            <td class="rv-td-cat">Satellite ops</td>
+            <td>Command queue with per-command status</td>
+            <td class="rv-td-accent">Per-box update queue</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">Palantir Object Explorer</td>
+            <td class="rv-td-cat">Data exploration</td>
+            <td>Global search with typed and link filters</td>
+            <td class="rv-td-accent">One global filter across pages</td>
+          </tr>
+          <tr>
+            <td class="rv-td-name">GitLab</td>
+            <td class="rv-td-cat">Dev platform</td>
+            <td>Field &middot; operator &middot; value filter tokens</td>
+            <td class="rv-td-accent">Token search syntax</td>
           </tr>
         </tbody>
       </table>
@@ -562,75 +699,75 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Two Deployment Models, <span class="accent">One Fleet Manager</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Fleet had to work the same whether a customer was online or physically cut off from the internet.</p>
+    <p class="case-body rv-mt-24">Fleet had to work the same whether a customer was online or physically cut off from the internet.</p>
     <div class="rv-deploy-grid">
       <div class="rv-dark-card">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;">Online &middot; Multi-Tenant</div>
-        <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin: 0 0 8px;">Customers with internet access</h3>
-        <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin: 0 0 24px;">Proxy box on site &rarr; central Revel Fleet</p>
-        <ul style="list-style: none; padding: 0; margin: 0;">
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; Central Fleet reads the customer's latest inventory from main</li>
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; Revel engineers see every customer in one place</li>
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; Updates pulled from the central OCI store</li>
+        <div class="rv-deploy-label">Online &middot; Multi-Tenant</div>
+        <h3 class="rv-deploy-heading">Customers with internet access</h3>
+        <p class="rv-deploy-sub">Proxy box on site &rarr; central Revel Fleet</p>
+        <ul class="rv-deploy-list">
+          <li>&bull; Central Fleet reads the customer's latest inventory from main</li>
+          <li>&bull; Revel engineers see every customer in one place</li>
+          <li>&bull; Updates pulled from the central OCI store</li>
         </ul>
       </div>
       <div class="rv-dark-card">
         <div class="rv-label-red">Air-Gapped &middot; On-Prem</div>
-        <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin: 0 0 8px;">Military, government, critical infrastructure</h3>
-        <p style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin: 0 0 24px;">Dedicated on-prem Fleet, a full copy on site</p>
-        <ul style="list-style: none; padding: 0; margin: 0;">
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; Network is physically cut off; a proxy won't work</li>
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; On-prem Fleet reads its active inventory revision</li>
-          <li style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06);">&bull; Search, self-diagnosis and logs must work offline</li>
+        <h3 class="rv-deploy-heading">Military, government, critical infrastructure</h3>
+        <p class="rv-deploy-sub">Dedicated on-prem Fleet, a full copy on site</p>
+        <ul class="rv-deploy-list">
+          <li>&bull; Network is physically cut off; a proxy won't work</li>
+          <li>&bull; On-prem Fleet reads its active inventory revision</li>
+          <li>&bull; Search, self-diagnosis and logs must work offline</li>
         </ul>
       </div>
     </div>
 
     <!-- Information Architecture -->
-    <div style="margin-top: 64px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 24px;">Information Architecture &mdash; One Object Model</div>
-      <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
+    <div class="rv-mt-64">
+      <div class="rv-label">Information Architecture &mdash; One Object Model</div>
+      <div class="rv-dark-card">
         <!-- Hierarchy -->
-        <div style="display: flex; flex-direction: column; align-items: center; gap: 0;">
+        <div class="rv-arch-col">
           <!-- Customer -->
-          <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px;">
-            <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Customer</div>
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">the company</div>
+          <div class="rv-arch-box">
+            <div class="rv-arch-name">Customer</div>
+            <div class="rv-arch-desc">the company</div>
           </div>
-          <div style="color: #5a5754; font-size: 18px; padding: 8px 0;">&darr;</div>
+          <div class="rv-arch-arrow">&darr;</div>
           <!-- Site & Stand -->
-          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; max-width: 480px;">
-            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; flex: 1; min-width: 140px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Site</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">physical location</div>
+          <div class="rv-arch-row">
+            <div class="rv-arch-row-item">
+              <div class="rv-arch-name">Site</div>
+              <div class="rv-arch-desc">physical location</div>
             </div>
-            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 32px; text-align: center; flex: 1; min-width: 140px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Stand</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">test stand at a site</div>
+            <div class="rv-arch-row-item">
+              <div class="rv-arch-name">Stand</div>
+              <div class="rv-arch-desc">test stand at a site</div>
             </div>
           </div>
-          <div style="color: #5a5754; font-size: 18px; padding: 8px 0;">&darr;</div>
+          <div class="rv-arch-arrow">&darr;</div>
           <!-- Host -->
-          <div style="background: #1a1a1a; border: 2px solid #3b82f6; border-radius: 8px; padding: 16px 32px; text-align: center; width: 100%; max-width: 320px;">
-            <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Host</div>
-            <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">individual box / device</div>
+          <div class="rv-arch-box-primary">
+            <div class="rv-arch-name">Host</div>
+            <div class="rv-arch-desc">individual box / device</div>
           </div>
         </div>
         <!-- Linked Objects -->
-        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.06);">
-          <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; text-align: center;">Linked Objects</div>
-          <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Repeater</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">relay traffic</div>
+        <div class="rv-arch-linked-section">
+          <div class="rv-arch-linked-label">Linked Objects</div>
+          <div class="rv-arch-linked-row">
+            <div class="rv-arch-linked">
+              <div class="rv-arch-linked-name">Repeater</div>
+              <div class="rv-arch-desc">relay traffic</div>
             </div>
-            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Deployment</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">update job</div>
+            <div class="rv-arch-linked">
+              <div class="rv-arch-linked-name">Deployment</div>
+              <div class="rv-arch-desc">update job</div>
             </div>
-            <div style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 20px; text-align: center; flex: 1; min-width: 120px; max-width: 180px;">
-              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: #fff;">Update</div>
-              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754;">version pushed</div>
+            <div class="rv-arch-linked">
+              <div class="rv-arch-linked-name">Update</div>
+              <div class="rv-arch-desc">version pushed</div>
             </div>
           </div>
         </div>
@@ -638,7 +775,7 @@
     </div>
 
     <!-- Client Flow -->
-    <div style="margin-top: 64px;">
+    <div class="rv-mt-64">
       <div class="rv-label">Client Flow</div>
       <div class="rv-flow-steps">
         <div class="rv-flow-step">
@@ -670,7 +807,7 @@
     </div>
 
     <!-- Internal Flow -->
-    <div style="margin-top: 64px;">
+    <div class="rv-mt-64">
       <div class="rv-label">Internal Flow &mdash; The Deployment Page</div>
       <div class="rv-flow-steps">
         <div class="rv-flow-step">
@@ -723,22 +860,22 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Field &middot; Operator &middot; <span class="accent">Value</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry's Object Explorer and GitLab's filtered search.</p>
+    <p class="case-body rv-mt-24">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry's Object Explorer and GitLab's filtered search.</p>
 
     <!-- Object Explorer UI Screenshot -->
-    <div style="margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);">
-      <img src="assets/revel/slides/slide-27.webp" alt="Object Explorer — One global bar to search and filter every object in Fleet, with filter tokens and bulk actions" style="width: 100%; display: block;">
+    <div class="rv-explorer-img">
+      <img src="assets/revel/slides/slide-27.webp" alt="Object Explorer — One global bar to search and filter every object in Fleet, with filter tokens and bulk actions">
     </div>
 
     <!-- Token Anatomy -->
-    <div style="margin-top: 48px; background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px;">
-      <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px;">Token Anatomy</div>
-      <div style="display: flex; align-items: center; gap: 2px; margin-bottom: 24px;">
-        <span style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 10px 16px; border-radius: 6px 0 0 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff;">state</span>
-        <span style="background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5a5754;">is</span>
-        <span style="background: #3b82f6; padding: 10px 16px; border-radius: 0 6px 6px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff;">failed, offline</span>
+    <div class="rv-dark-card rv-mt-48">
+      <div class="rv-token-label">Token Anatomy</div>
+      <div class="rv-token-row">
+        <span class="rv-token-field">state</span>
+        <span class="rv-token-op">is</span>
+        <span class="rv-token-val">failed, offline</span>
       </div>
-      <div style="display: flex; gap: 48px; font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px;">
+      <div class="rv-token-labels">
         <span>Field</span>
         <span>Operator</span>
         <span>Value</span>
@@ -746,7 +883,7 @@
     </div>
 
     <!-- Features -->
-    <div style="margin-top: 32px; padding: 0 16px;">
+    <div class="rv-mt-32 rv-research-list">
       <div class="research-item">
         <span class="research-item-num">01</span>
         <div class="research-item-content">
@@ -782,7 +919,7 @@
           <div class="research-item-desc">Chips for most people; a query you can type and copy for power users.</div>
         </div>
       </div>
-      <div class="research-item" style="border-bottom: none;">
+      <div class="research-item rv-no-border">
         <span class="research-item-num">06</span>
         <div class="research-item-content">
           <div class="research-item-title">Save and Reuse</div>
@@ -791,52 +928,50 @@
       </div>
     </div>
 
-
     <!-- 1 → 18 Fields -->
-    <div style="margin-top: 48px;">
-      <h3 class="case-heading" style="font-size: 32px;">1 Field &rarr; <span class="accent">18</span></h3>
-      <p class="case-body" style="margin-top: 16px;">Before, engineers could only search by host name. Object Explorer expands searchable fields to 18.</p>
+    <div class="rv-mt-48">
+      <h3 class="case-heading rv-heading-sm">1 Field &rarr; <span class="accent">18</span></h3>
+      <p class="case-body rv-mt-24">Before, engineers could only search by host name. Object Explorer expands searchable fields to 18.</p>
       <div class="rv-fields-grid">
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Host name</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">host:pt-ctrl*</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Host name</span>
+          <span class="rv-field-syntax">host:pt-ctrl*</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Customer name</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">customer:&quot;client-a&quot;</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Customer name</span>
+          <span class="rv-field-syntax">customer:&quot;client-a&quot;</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Version</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">version:&lt;2.4.0</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Version</span>
+          <span class="rv-field-syntax">version:&lt;2.4.0</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Connection state</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">state:offline</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Connection state</span>
+          <span class="rv-field-syntax">state:offline</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">CPU usage</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">cpu:&gt;80%</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">CPU usage</span>
+          <span class="rv-field-syntax">cpu:&gt;80%</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">RAM usage</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">ram:critical</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">RAM usage</span>
+          <span class="rv-field-syntax">ram:critical</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Disk usage</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">disk_free:&lt;20G</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Disk usage</span>
+          <span class="rv-field-syntax">disk_free:&lt;20G</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Update available</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">has:update</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Update available</span>
+          <span class="rv-field-syntax">has:update</span>
         </div>
-        <div style="background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0;">Error code</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;">error:UPD-03</span>
+        <div class="rv-field-item">
+          <span class="rv-field-name">Error code</span>
+          <span class="rv-field-syntax">error:UPD-03</span>
         </div>
       </div>
     </div>
   </section>
-
 
   <!-- ===== 07 / DEVICE STATES ===== -->
   <section class="case-section" id="case-states">
@@ -846,79 +981,79 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">One Vocabulary <span class="accent">For Every Box</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Color is saved for states that need action, following high-performance HMI practice. Every state says what you can do next.</p>
+    <p class="case-body rv-mt-24">Color is saved for states that need action, following high-performance HMI practice. Every state says what you can do next.</p>
     <div class="rv-states-grid">
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #22c55e;">Online</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #22c55e;"></span>
+          <span class="rv-state-name" style="color: #22c55e;">Online</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Heartbeat and data on time</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Update if eligible</p>
+        <p class="rv-state-desc">Heartbeat and data on time</p>
+        <p class="rv-state-action">&rarr; Update if eligible</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #f97316;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f97316;">Unresponsive</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #f97316;"></span>
+          <span class="rv-state-name" style="color: #f97316;">Unresponsive</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Alive, but no data past the timeout</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Restart agent</p>
+        <p class="rv-state-desc">Alive, but no data past the timeout</p>
+        <p class="rv-state-action">&rarr; Restart agent</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444;">Offline</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #ef4444;"></span>
+          <span class="rv-state-name" style="color: #ef4444;">Offline</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">No heartbeat; box or link is down</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Check power and cable</p>
+        <p class="rv-state-desc">No heartbeat; box or link is down</p>
+        <p class="rv-state-action">&rarr; Check power and cable</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #5a5754;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9e9b97;">Pending</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #5a5754;"></span>
+          <span class="rv-state-name" style="color: #9e9b97;">Pending</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Waiting for the agent to pick it up</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Cancel (internal)</p>
+        <p class="rv-state-desc">Waiting for the agent to pick it up</p>
+        <p class="rv-state-action">&rarr; Cancel (internal)</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #3b82f6;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3b82f6;">Updating</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #3b82f6;"></span>
+          <span class="rv-state-name" style="color: #3b82f6;">Updating</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Download &rarr; install &rarr; verify, with %</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; View progress</p>
+        <p class="rv-state-desc">Download &rarr; install &rarr; verify, with %</p>
+        <p class="rv-state-action">&rarr; View progress</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #22c55e;">Update available</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #22c55e;"></span>
+          <span class="rv-state-name" style="color: #22c55e;">Update available</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Older than the latest artifact</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Update now or schedule</p>
+        <p class="rv-state-desc">Older than the latest artifact</p>
+        <p class="rv-state-action">&rarr; Update now or schedule</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444;">Failed</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #ef4444;"></span>
+          <span class="rv-state-name" style="color: #ef4444;">Failed</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Update didn't finish; step and reason</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Re-download, retry, roll back</p>
+        <p class="rv-state-desc">Update didn't finish; step and reason</p>
+        <p class="rv-state-action">&rarr; Re-download, retry, roll back</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #f97316;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f97316;">Rejected</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #f97316;"></span>
+          <span class="rv-state-name" style="color: #f97316;">Rejected</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">Inventory is incompatible</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Pick a compatible version</p>
+        <p class="rv-state-desc">Inventory is incompatible</p>
+        <p class="rv-state-action">&rarr; Pick a compatible version</p>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
-          <span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308;"></span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #eab308;">Locked</span>
+        <div class="rv-state-header">
+          <span class="rv-state-dot" style="background: #eab308;"></span>
+          <span class="rv-state-name" style="color: #eab308;">Locked</span>
         </div>
-        <p style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px;">A running sequence holds control</p>
-        <p style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0;">&rarr; Wait; updates blocked</p>
+        <p class="rv-state-desc">A running sequence holds control</p>
+        <p class="rv-state-action">&rarr; Wait; updates blocked</p>
       </div>
     </div>
   </section>
@@ -931,46 +1066,46 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Errors Clients <span class="accent">Can Fix Themselves</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Each error names the cause in plain words, offers one fix, re-checks automatically, and only then suggests calling Revel.</p>
-    <div style="margin-top: 48px; overflow-x: auto;">
-      <table style="width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 14px;">
+    <p class="case-body rv-mt-24">Each error names the cause in plain words, offers one fix, re-checks automatically, and only then suggests calling Revel.</p>
+    <div class="rv-table-wrap rv-mt-48">
+      <table class="rv-table">
         <thead>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.15);">
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Code</th>
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">What They See</th>
-            <th style="text-align: left; padding: 12px 16px; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 400;">Fix It Yourself</th>
+          <tr>
+            <th>Code</th>
+            <th>What They See</th>
+            <th>Fix It Yourself</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444;">NET-01</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Offline, no network link</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Check power, reset cable, then Re-check</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f97316;">SVC-02</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Alive, no data for 2m</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Restart agent, then reboot</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444;">UPD-03</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Update download failed</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Re-download; clear old packages if disk is low</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444;">UPD-04</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Failed at verify</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Roll back to the previous version</td>
-          </tr>
-          <tr style="border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #eab308;">CLK-05</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">Clock drift, timestamps behind</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Re-sync clock</td>
+          <tr>
+            <td class="rv-td-code-red">NET-01</td>
+            <td>Offline, no network link</td>
+            <td class="rv-td-muted">Check power, reset cable, then Re-check</td>
           </tr>
           <tr>
-            <td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #eab308;">LCK-09</td>
-            <td style="padding: 14px 16px; color: #c8c5c0;">In use by a sequence</td>
-            <td style="padding: 14px 16px; color: #9e9b97;">Wait for the sequence to end</td>
+            <td class="rv-td-code-orange">SVC-02</td>
+            <td>Alive, no data for 2m</td>
+            <td class="rv-td-muted">Restart agent, then reboot</td>
+          </tr>
+          <tr>
+            <td class="rv-td-code-red">UPD-03</td>
+            <td>Update download failed</td>
+            <td class="rv-td-muted">Re-download; clear old packages if disk is low</td>
+          </tr>
+          <tr>
+            <td class="rv-td-code-red">UPD-04</td>
+            <td>Failed at verify</td>
+            <td class="rv-td-muted">Roll back to the previous version</td>
+          </tr>
+          <tr>
+            <td class="rv-td-code-yellow">CLK-05</td>
+            <td>Clock drift, timestamps behind</td>
+            <td class="rv-td-muted">Re-sync clock</td>
+          </tr>
+          <tr>
+            <td class="rv-td-code-yellow">LCK-09</td>
+            <td>In use by a sequence</td>
+            <td class="rv-td-muted">Wait for the sequence to end</td>
           </tr>
         </tbody>
       </table>
@@ -985,40 +1120,40 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Heartbeat, Repeater <span class="accent">and Logs</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Three signals the fleet manager reads to tell engineers what is wrong with a box, and why.</p>
-    <div class="rv-grid-3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+    <p class="case-body rv-mt-24">Three signals the fleet manager reads to tell engineers what is wrong with a box, and why.</p>
+    <div class="rv-grid-3 rv-mt-48">
       <!-- Heartbeat -->
       <div class="rv-dark-card">
-        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Heartbeat</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">An alive message sent at regular intervals</div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(34,197,94,0.15); color: #22c55e; padding: 4px 10px; border-radius: 100px;">Online</span>
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(234,179,8,0.15); color: #eab308; padding: 4px 10px; border-radius: 100px;">Late</span>
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; background: rgba(239,68,68,0.15); color: #ef4444; padding: 4px 10px; border-radius: 100px;">Offline</span>
+        <div class="rv-signal-title">Heartbeat</div>
+        <div class="rv-signal-sub">An alive message sent at regular intervals</div>
+        <div class="rv-signal-badges">
+          <span class="rv-badge-green">Online</span>
+          <span class="rv-badge-yellow">Late</span>
+          <span class="rv-badge-red">Offline</span>
         </div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">Is the box reachable?</div>
+        <div class="rv-signal-tells">Tells You</div>
+        <div class="rv-signal-answer">Is the box reachable?</div>
       </div>
       <!-- Repeater -->
       <div class="rv-dark-card">
-        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Repeater</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">Relays traffic between box and Fleet</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-bottom: 20px;">Root cause indicator &mdash; if repeater is down, all boxes behind it go offline.</div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">Is the network path working?</div>
+        <div class="rv-signal-title">Repeater</div>
+        <div class="rv-signal-sub">Relays traffic between box and Fleet</div>
+        <div class="rv-signal-body">Root cause indicator &mdash; if repeater is down, all boxes behind it go offline.</div>
+        <div class="rv-signal-tells">Tells You</div>
+        <div class="rv-signal-answer">Is the network path working?</div>
       </div>
       <!-- Log -->
       <div class="rv-dark-card">
-        <div style="font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px;">Log</div>
-        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-bottom: 20px;">Timestamped record of events</div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">boot</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">connect</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">update</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #9e9b97; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 100px;">errors</span>
+        <div class="rv-signal-title">Log</div>
+        <div class="rv-signal-sub">Timestamped record of events</div>
+        <div class="rv-signal-badges">
+          <span class="rv-badge-muted">boot</span>
+          <span class="rv-badge-muted">connect</span>
+          <span class="rv-badge-muted">update</span>
+          <span class="rv-badge-muted">errors</span>
         </div>
-        <div style="font-family: 'DM Mono', monospace; font-size: 10px; color: #3b82f6; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Tells You</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0;">What happened and when?</div>
+        <div class="rv-signal-tells">Tells You</div>
+        <div class="rv-signal-answer">What happened and when?</div>
       </div>
     </div>
   </section>
@@ -1031,32 +1166,32 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Who I <span class="accent">Worked With</span></h2>
-    <p class="case-body" style="margin-top: 24px;">Design decisions were made with the people who build Fleet and the engineers who use it on test day.</p>
-    <div class="rv-grid-2x3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+    <p class="case-body rv-mt-24">Design decisions were made with the people who build Fleet and the engineers who use it on test day.</p>
+    <div class="rv-grid-2x3 rv-mt-48">
       <div class="rv-dark-card-sm">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">01</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Product Designer <span style="font-size: 11px; background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 100px; margin-left: 4px; font-weight: 400;">me</span></div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Led research, IA and hi-fi design for Object Explorer.</div>
+        <div class="rv-collab-num">01</div>
+        <div class="rv-collab-title">Product Designer <span class="rv-me-badge">me</span></div>
+        <div class="rv-collab-desc">Led research, IA and hi-fi design for Object Explorer.</div>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">02</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Product Manager</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Prioritised the backlog and defined release scope.</div>
+        <div class="rv-collab-num">02</div>
+        <div class="rv-collab-title">Product Manager</div>
+        <div class="rv-collab-desc">Prioritised the backlog and defined release scope.</div>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">03</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Platform Engineers</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Built the APIs and backend that Object Explorer queries.</div>
+        <div class="rv-collab-num">03</div>
+        <div class="rv-collab-title">Platform Engineers</div>
+        <div class="rv-collab-desc">Built the APIs and backend that Object Explorer queries.</div>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">04</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Forward-Deployed Engineers</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">Installed and configured Fleet on customer sites.</div>
+        <div class="rv-collab-num">04</div>
+        <div class="rv-collab-title">Forward-Deployed Engineers</div>
+        <div class="rv-collab-desc">Installed and configured Fleet on customer sites.</div>
       </div>
       <div class="rv-dark-card-sm">
-        <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px;">05</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px;">Impulse Test Engineers</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-top: 8px;">End users: ran propulsion tests and needed boxes ready.</div>
+        <div class="rv-collab-num">05</div>
+        <div class="rv-collab-title">Impulse Test Engineers</div>
+        <div class="rv-collab-desc">End users: ran propulsion tests and needed boxes ready.</div>
       </div>
     </div>
   </section>
@@ -1069,48 +1204,48 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Feedback <span class="accent">Round One</span></h2>
-    <p class="case-body" style="margin-top: 24px;">From my notes after reviewing the Deployment / System Health page with engineers.</p>
-    <div class="rv-grid-3" style="margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+    <p class="case-body rv-mt-24">From my notes after reviewing the Deployment / System Health page with engineers.</p>
+    <div class="rv-grid-3 rv-mt-48">
       <!-- Done -->
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0;"></span>
-          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Done</span>
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(4)</span>
+        <div class="rv-kanban-header">
+          <span class="rv-kanban-dot" style="background: #22c55e;"></span>
+          <span class="rv-kanban-title">Done</span>
+          <span class="rv-kanban-count">(4)</span>
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Overall filters</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Card design and filter</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Search</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754;">Expandable rows</div>
+        <div class="rv-kanban-items">
+          <div class="rv-kanban-done">Overall filters</div>
+          <div class="rv-kanban-done">Card design and filter</div>
+          <div class="rv-kanban-done">Search</div>
+          <div class="rv-kanban-done">Expandable rows</div>
         </div>
       </div>
       <!-- In Progress -->
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #eab308; flex-shrink: 0;"></span>
-          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">In Progress</span>
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(2)</span>
+        <div class="rv-kanban-header">
+          <span class="rv-kanban-dot" style="background: #eab308;"></span>
+          <span class="rv-kanban-title">In Progress</span>
+          <span class="rv-kanban-count">(2)</span>
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Side navigation bar</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Batch update warnings</div>
+        <div class="rv-kanban-items">
+          <div class="rv-kanban-item">Side navigation bar</div>
+          <div class="rv-kanban-item">Batch update warnings</div>
         </div>
       </div>
       <!-- Open -->
       <div class="rv-dark-card-sm">
-        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
-          <span style="width: 8px; height: 8px; border-radius: 50%; background: #5a5754; flex-shrink: 0;"></span>
-          <span style="font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500;">Open</span>
-          <span style="font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754;">(6)</span>
+        <div class="rv-kanban-header">
+          <span class="rv-kanban-dot" style="background: #5a5754;"></span>
+          <span class="rv-kanban-title">Open</span>
+          <span class="rv-kanban-count">(6)</span>
         </div>
-        <div style="display: flex; flex-direction: column;">
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Badge colors</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Details page</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Pagination</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Update unhealthy boxes</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Filter on backend</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06);">Rename and customer name</div>
+        <div class="rv-kanban-items">
+          <div class="rv-kanban-item">Badge colors</div>
+          <div class="rv-kanban-item">Details page</div>
+          <div class="rv-kanban-item">Pagination</div>
+          <div class="rv-kanban-item">Update unhealthy boxes</div>
+          <div class="rv-kanban-item">Filter on backend</div>
+          <div class="rv-kanban-item">Rename and customer name</div>
         </div>
       </div>
     </div>
@@ -1124,16 +1259,14 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">End-to-End Production <span class="accent">Screens</span></h2>
-    <div style="margin-top: 64px;">
-      <div style="border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px;">
-        <video autoplay muted loop playsinline style="max-width: 100%; height: auto; display: block; border-radius: 12px;">
-          <source src="assets/revel/revel-flows.mp4" type="video/mp4">
-        </video>
-      </div>
+    <div class="rv-video-wrap">
+      <video autoplay muted loop playsinline class="rv-video">
+        <source src="assets/revel/revel-flows.mp4" type="video/mp4">
+      </video>
     </div>
   </section>
 
-  <!-- ===== 10 / OUTCOMES ===== -->
+  <!-- ===== 13 / OUTCOMES ===== -->
   <section class="case-section" id="case-outcomes">
     <div class="case-section-header">
       <span class="case-section-number">13 /</span>
