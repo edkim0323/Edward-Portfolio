@@ -6,6 +6,15 @@
 (function () {
   'use strict';
 
+  /* ---------- 0. NAV SCROLL: transparent → solid on scroll ---------- */
+  var homeNav = document.querySelector('.home-nav');
+  if (homeNav) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 60) homeNav.classList.add('is-scrolled');
+      else homeNav.classList.remove('is-scrolled');
+    }, { passive: true });
+  }
+
   /* ---------- 1. NUMBER FLIP / COUNTER ANIMATION ---------- */
 
   function createFlipCounter(el) {
