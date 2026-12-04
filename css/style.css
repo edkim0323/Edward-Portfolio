@@ -2507,15 +2507,22 @@ ul, ol { list-style: none; }
 .kino-loop-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0;
+  gap: 16px;
 }
 .kino-loop-card {
   border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
   padding: 36px 32px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.2s, background 0.2s;
+}
+.kino-loop-card:hover {
+  border-color: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
 }
 .kino-loop-card-inner {
   flex: 1;
@@ -2523,9 +2530,9 @@ ul, ol { list-style: none; }
 .kino-loop-card-num {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700;
-  font-size: 48px;
+  font-size: 56px;
   line-height: 1;
-  color: #333;
+  color: rgba(220,38,38,0.15);
   flex-shrink: 0;
   text-align: right;
 }
