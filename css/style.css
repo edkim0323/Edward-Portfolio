@@ -3897,6 +3897,6 @@ ul, ol { list-style: none; }
 .revel .research-item-num { color: #3b82f6; }
 
 /* Case study hero runs up behind the nav */
-.nav + .case-hero { margin-top: -104px; height: 100vh; }
+.nav + .case-hero { margin-top: -104px; height: 100vh; z-index: 0; }
 .nav + .case-hero .case-hero-content { top: 484px; }
 @media (max-width: 1200px) { .nav + .case-hero { height: auto; min-height: 100vh; } }
