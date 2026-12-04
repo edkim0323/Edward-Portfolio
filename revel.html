@@ -132,11 +132,18 @@
     .rv-states-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
     .rv-flow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 0; }
     .rv-flow-step { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; position: relative; }
-    .rv-flow-step-num { font-family: 'DM Mono', monospace; font-size: 11px; color: #3b82f6; letter-spacing: 1.5px; margin-bottom: 8px; }
-    .rv-flow-step-title { font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500; margin-bottom: 4px; }
-    .rv-flow-step-desc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; }
+    .rv-flow-step-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 600; margin-bottom: 8px; }
+    .rv-flow-step-desc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; line-height: 1.6; }
     .rv-flow-step.success { border-color: #22c55e; }
     .rv-flow-step.fail { border-color: #ef4444; }
+    .rv-flow-row { display: flex; align-items: stretch; gap: 0; }
+    .rv-flow-row .rv-flow-step { flex: 1; }
+    .rv-flow-arrow { display: flex; align-items: center; justify-content: center; color: #5a5754; font-size: 18px; padding: 0 12px; flex-shrink: 0; }
+    .rv-flow-fail-branch { display: flex; flex-direction: column; align-items: flex-end; margin-top: 0; padding-right: 10%; }
+    .rv-flow-fail-line { width: 2px; height: 32px; background: rgba(255,255,255,0.1); margin-right: 120px; }
+    .rv-flow-fail-cards { display: flex; align-items: stretch; gap: 0; }
+    .rv-flow-fail-cards .rv-flow-step { min-width: 200px; }
+    .rv-flow-back-note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-top: 16px; }
     .rv-flow-fail-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
     .rv-flow-fail-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 8px; grid-column: 1 / -1; }
     .rv-blockquote { margin-top: 48px; padding: 24px 32px; border-left: 3px solid #3b82f6; background: rgba(99,102,241,0.06); border-radius: 0 12px 12px 0; }
@@ -279,6 +286,24 @@
     .rv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .rv-grid-2x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
+    /* Journey steps */
+    .rv-journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .rv-journey-step { background: transparent; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 15px; color: #c8c5c0; display: flex; align-items: center; gap: 12px; }
+    .rv-journey-step-num { font-family: 'DM Mono', monospace; font-size: 13px; color: #5a5754; }
+    .rv-emotion-graph { width: 100%; height: auto; max-height: 200px; }
+    .rv-journey-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+
+    /* Before/After comparison cards */
+    .rv-ba-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 48px; }
+    .rv-ba-col { display: flex; flex-direction: column; gap: 0; }
+    .rv-ba-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-bottom: 12px; }
+    .rv-ba-card-after { border-color: rgba(59,130,246,0.3); color: #c8c5c0; }
+    .rv-ba-note { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a5754; margin-top: 8px; }
+    .rv-ba-linked { border: 1px dashed rgba(59,130,246,0.3); border-radius: 8px; padding: 20px; }
+    .rv-ba-linked-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 600; margin-bottom: 8px; }
+    .rv-ba-linked-desc { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; }
+    .rv-ba-arrow { color: #3b82f6; font-size: 16px; display: flex; align-items: center; padding: 0 8px; }
+
     /* Research insight sections */
     .rv-ri-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
     .rv-ri-ps-label { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
@@ -347,26 +372,33 @@
       .rv-fields-grid { grid-template-columns: repeat(2, 1fr); }
       .rv-states-grid { grid-template-columns: repeat(2, 1fr); }
       .rv-flow-steps { grid-template-columns: 1fr; }
+      .rv-flow-row { flex-direction: column; }
+      .rv-flow-arrow { transform: rotate(90deg); padding: 8px 0; }
+      .rv-flow-fail-branch { align-items: center; padding-right: 0; }
+      .rv-flow-fail-line { margin-right: 0; }
+      .rv-flow-fail-cards { flex-direction: column; }
+      .rv-flow-fail-cards .rv-flow-arrow { transform: rotate(90deg); }
       .rv-flow-fail-row { grid-template-columns: 1fr; }
       .sk-progress-bar { padding: 0 16px; }
       .sk-progress-nav { display: none; }
       .rv-blockquote { padding: 20px 24px; }
       .rv-blockquote p { font-size: 16px; }
-      .rv-arch-row { flex-direction: column; align-items: center; }
-      .rv-arch-linked-row { flex-direction: column; align-items: center; }
-      .rv-arch-linked { max-width: 100%; }
-      .rv-token-labels { gap: 24px; }
       .rv-ri-columns { grid-template-columns: 1fr; }
       .rv-mock-stats { grid-template-columns: repeat(2, 1fr); }
       .rv-mock-tbl-head, .rv-mock-tbl-row { grid-template-columns: 2fr 1fr; }
       .rv-mock-tbl-head span:nth-child(n+3), .rv-mock-tbl-row span:nth-child(n+3) { display: none; }
       .rv-mock-detail-row { grid-template-columns: 2fr 1fr 1fr; }
       .rv-mock-detail-row span:nth-child(n+4) { display: none; }
+      .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
+      .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
+      .rv-ba-cards { grid-template-columns: 1fr; }
     }
     @media (max-width: 480px) {
       .rv-fields-grid { grid-template-columns: 1fr; }
       .rv-states-grid { grid-template-columns: 1fr; }
       .rv-grid-2x3 { grid-template-columns: 1fr !important; }
+      .rv-journey-steps { grid-template-columns: repeat(2, 1fr); }
+      .rv-journey-grid-6 { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -519,166 +551,140 @@
       <span class="case-section-name">Research Process</span>
       <div class="case-section-line"></div>
     </div>
-    <h2 class="case-heading">Three Inputs, <span class="accent">One Gap</span></h2>
-    <p class="case-body rv-mt-24">Three inputs pointed at the same gap: engineers could see their boxes, but couldn't act on them.</p>
-    <div class="rv-mt-32 rv-research-list">
-      <div class="research-item">
-        <span class="research-item-num">01</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Engineer Feedback</div>
-          <div class="research-item-desc">Propulsion test engineers at Impulse Space, Revel's main customer.</div>
-        </div>
+    <div class="rv-problem-layout">
+      <div class="rv-problem-left">
+        <h2 class="case-heading">Three Inputs, <span class="accent">One Gap</span></h2>
+        <p class="case-body rv-mt-24">Three inputs pointed at the same gap: engineers could see their boxes, but couldn&rsquo;t act on them.</p>
       </div>
-      <div class="research-item">
-        <span class="research-item-num">02</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Competitive Analysis</div>
-          <div class="research-item-desc">16 fleet tools across rocket ops, robotics, drones and UniFi.</div>
-        </div>
-      </div>
-      <div class="research-item">
-        <span class="research-item-num">03</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Field Notes</div>
-          <div class="research-item-desc">Deployment models, box states and design-system notes from the Revel notebook.</div>
-        </div>
-      </div>
-      <div class="research-item">
-        <span class="research-item-num">04</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Journey Mapping</div>
-          <div class="research-item-desc">Mapped how Impulse engineers prep and update boxes before a test.</div>
-        </div>
-      </div>
-      <div class="research-item rv-no-border">
-        <span class="research-item-num">05</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Architecture</div>
-          <div class="research-item-desc">Object model and Object Explorer: one global search and filter.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Journey Map -->
-    <div class="rv-mt-64">
-      <div class="rv-label">Journey Map &mdash; Updating Boxes Before a Test</div>
-      <div class="rv-grid-2x3">
-        <div class="rv-journey-card">
-          <div class="rv-card-num">01</div>
-          <div class="rv-card-title">Prep</div>
-          <div class="rv-card-quote">"What boxes are on this site?"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">No global view; must SSH into each box</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Fleet-wide inventory with live status</div>
-        </div>
-        <div class="rv-journey-card">
-          <div class="rv-card-num">02</div>
-          <div class="rv-card-title">Find Boxes</div>
-          <div class="rv-card-quote">"Which ones need this version?"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">Host name is the only search field</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Filter by version, customer, state, site</div>
-        </div>
-        <div class="rv-journey-card">
-          <div class="rv-card-num">03</div>
-          <div class="rv-card-title">Check State</div>
-          <div class="rv-card-quote">"Is it online? Healthy?"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">Online and offline boxes look the same</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Color-coded states with next action</div>
-        </div>
-        <div class="rv-journey-card">
-          <div class="rv-card-num">04</div>
-          <div class="rv-card-title">Check Updates</div>
-          <div class="rv-card-quote">"What version is running?"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">Version buried in box detail page</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Version column visible in table</div>
-        </div>
-        <div class="rv-journey-card">
-          <div class="rv-card-num">05</div>
-          <div class="rv-card-title">Update</div>
-          <div class="rv-card-quote">"Push the new image"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">One box at a time, no batch</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Bulk update with eligibility filter</div>
-        </div>
-        <div class="rv-journey-card">
-          <div class="rv-card-num">06</div>
-          <div class="rv-card-title">Verify</div>
-          <div class="rv-card-quote">"Did it apply?"</div>
-          <div class="rv-pain-label">Pain</div>
-          <div class="rv-card-body-mb">Re-check each box manually</div>
-          <div class="rv-opp-label">Opportunity</div>
-          <div class="rv-card-body">Auto-verify with rollback on failure</div>
+      <div class="rv-problem-right">
+        <div class="rv-research-list">
+          <div class="research-item">
+            <span class="research-item-num">01</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Engineer Feedback</div>
+              <div class="research-item-desc">Propulsion test engineers at Impulse Space, Revel&rsquo;s main customer.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">02</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Competitive Analysis</div>
+              <div class="research-item-desc">16 fleet tools across rocket ops, robotics, drones and UniFi.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">03</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Field Notes</div>
+              <div class="research-item-desc">Deployment models, box states and design-system notes from the Revel notebook.</div>
+            </div>
+          </div>
+          <div class="research-item">
+            <span class="research-item-num">04</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Journey Mapping</div>
+              <div class="research-item-desc">Mapped how Impulse engineers prep and update boxes before a test.</div>
+            </div>
+          </div>
+          <div class="research-item rv-no-border">
+            <span class="research-item-num">05</span>
+            <div class="research-item-content">
+              <div class="research-item-title">Architecture</div>
+              <div class="research-item-desc">Object model and Object Explorer: one global search and filter.</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Research Insights -->
+    <!-- Journey Steps -->
     <div class="rv-mt-64">
-      <div class="rv-label">Research Insights</div>
-      <div class="rv-insight-stack">
+      <div class="rv-journey-steps">
+        <div class="rv-journey-step"><span class="rv-journey-step-num">1</span> Prep</div>
+        <div class="rv-journey-step"><span class="rv-journey-step-num">2</span> Find boxes</div>
+        <div class="rv-journey-step"><span class="rv-journey-step-num">3</span> Check state</div>
+        <div class="rv-journey-step"><span class="rv-journey-step-num">4</span> Check updates</div>
+        <div class="rv-journey-step"><span class="rv-journey-step-num">5</span> Update</div>
+        <div class="rv-journey-step"><span class="rv-journey-step-num">6</span> Verify</div>
+      </div>
+    </div>
 
-        <!-- Insight 1: Search -->
-        <div class="rv-dark-card">
-          <div class="rv-insight-header">
-            <span class="rv-card-num">01</span>
-            <span class="rv-insight-title">Search Beyond the Host Name</span>
-          </div>
-          <div class="rv-insight-grid">
-            <div>
-              <div class="rv-before-label">Before</div>
-              <p class="rv-before-text">Host name is the only search field &mdash; engineers grep or scroll a flat list to find a box.</p>
-            </div>
-            <div>
-              <div class="rv-after-label">After</div>
-              <p class="rv-after-text">18 searchable fields with token-based filters: version, customer, state, site, CPU, RAM, disk and more.</p>
-            </div>
-          </div>
+    <!-- Emotion Line Graph -->
+    <div class="rv-mt-48">
+      <svg class="rv-emotion-graph" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid meet">
+        <polyline points="40,50 200,160 400,100 600,100 800,100 960,30" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+        <circle cx="40" cy="50" r="6" fill="#eab308"/>
+        <text x="40" y="35" fill="#eab308" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Neutral</text>
+        <circle cx="200" cy="160" r="6" fill="#ef4444"/>
+        <text x="200" y="185" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Frustrated</text>
+        <circle cx="400" cy="100" r="6" fill="#ef4444"/>
+        <text x="400" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
+        <circle cx="600" cy="100" r="6" fill="#ef4444"/>
+        <text x="600" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
+        <circle cx="800" cy="100" r="6" fill="#ef4444"/>
+        <text x="800" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
+        <circle cx="960" cy="30" r="6" fill="#22c55e"/>
+        <text x="960" y="18" fill="#22c55e" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Confident</text>
+      </svg>
+    </div>
+
+    <!-- Pain Row -->
+    <div class="rv-mt-48">
+      <div class="rv-journey-grid-6">
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">No summary of stand health</p>
         </div>
-
-        <!-- Insight 2: Status -->
-        <div class="rv-dark-card">
-          <div class="rv-insight-header">
-            <span class="rv-card-num">02</span>
-            <span class="rv-insight-title">Status You Can Read at a Glance</span>
-          </div>
-          <div class="rv-insight-grid">
-            <div>
-              <div class="rv-before-label">Before</div>
-              <p class="rv-before-text">Online and offline boxes looked the same in the list &mdash; no way to tell state at a glance.</p>
-            </div>
-            <div>
-              <div class="rv-after-label">After</div>
-              <p class="rv-after-text">9 distinct device states, each with a color and a clear next action.</p>
-            </div>
-          </div>
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">Search only by host name</p>
         </div>
-
-        <!-- Insight 3: Self-Fix -->
-        <div class="rv-dark-card">
-          <div class="rv-insight-header">
-            <span class="rv-card-num">03</span>
-            <span class="rv-insight-title">Fix It Yourself, Without Waiting</span>
-          </div>
-          <div class="rv-insight-grid">
-            <div>
-              <div class="rv-before-label">Before</div>
-              <p class="rv-before-text">Errors with no explanation &mdash; engineers file a ticket and wait for Revel support.</p>
-            </div>
-            <div>
-              <div class="rv-after-label">After</div>
-              <p class="rv-after-text">Error codes with guided self-fix steps; system re-checks automatically after the fix.</p>
-            </div>
-          </div>
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">Offline vs stuck look alike</p>
         </div>
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">Can&rsquo;t see what can update</p>
+        </div>
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">One update at a time; no bulk update</p>
+        </div>
+        <div>
+          <div class="rv-pain-label">Pain</div>
+          <p class="rv-card-body">No record of what changed</p>
+        </div>
+      </div>
+    </div>
 
+    <!-- Opportunity Row -->
+    <div class="rv-mt-32">
+      <div class="rv-journey-grid-6">
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Status counts at the top</p>
+        </div>
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Search any column; tokens</p>
+        </div>
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Heartbeat-based states</p>
+        </div>
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Current &rarr; latest + eligibility</p>
+        </div>
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Bulk, staged, rollback</p>
+        </div>
+        <div>
+          <div class="rv-opp-label">Opportunity</div>
+          <p class="rv-card-body">Summary + audit log</p>
+        </div>
       </div>
     </div>
   </section>
@@ -949,152 +955,67 @@
     <p class="case-body rv-mt-24">Fleet had to work the same whether a customer was online or physically cut off from the internet.</p>
     <div class="rv-deploy-grid">
       <div class="rv-dark-card">
-        <div class="rv-deploy-label">Online &middot; Multi-Tenant</div>
         <h3 class="rv-deploy-heading">Customers with internet access</h3>
         <p class="rv-deploy-sub">Proxy box on site &rarr; central Revel Fleet</p>
         <ul class="rv-deploy-list">
-          <li>&bull; Central Fleet reads the customer's latest inventory from main</li>
+          <li>&bull; Central Fleet reads the customer&rsquo;s latest inventory from main</li>
           <li>&bull; Revel engineers see every customer in one place</li>
           <li>&bull; Updates pulled from the central OCI store</li>
         </ul>
       </div>
       <div class="rv-dark-card">
-        <div class="rv-label-red">Air-Gapped &middot; On-Prem</div>
         <h3 class="rv-deploy-heading">Military, government, critical infrastructure</h3>
         <p class="rv-deploy-sub">Dedicated on-prem Fleet, a full copy on site</p>
         <ul class="rv-deploy-list">
-          <li>&bull; Network is physically cut off; a proxy won't work</li>
+          <li>&bull; Network is physically cut off; a proxy won&rsquo;t work</li>
           <li>&bull; On-prem Fleet reads its active inventory revision</li>
           <li>&bull; Search, self-diagnosis and logs must work offline</li>
         </ul>
       </div>
     </div>
 
-    <!-- Information Architecture -->
+    <!-- Flow Diagram -->
     <div class="rv-mt-64">
-      <div class="rv-label">Information Architecture &mdash; One Object Model</div>
-      <div class="rv-dark-card">
-        <!-- Hierarchy -->
-        <div class="rv-arch-col">
-          <!-- Customer -->
-          <div class="rv-arch-box">
-            <div class="rv-arch-name">Customer</div>
-            <div class="rv-arch-desc">the company</div>
-          </div>
-          <div class="rv-arch-arrow">&darr;</div>
-          <!-- Site & Stand -->
-          <div class="rv-arch-row">
-            <div class="rv-arch-row-item">
-              <div class="rv-arch-name">Site</div>
-              <div class="rv-arch-desc">physical location</div>
-            </div>
-            <div class="rv-arch-row-item">
-              <div class="rv-arch-name">Stand</div>
-              <div class="rv-arch-desc">test stand at a site</div>
-            </div>
-          </div>
-          <div class="rv-arch-arrow">&darr;</div>
-          <!-- Host -->
-          <div class="rv-arch-box-primary">
-            <div class="rv-arch-name">Host</div>
-            <div class="rv-arch-desc">individual box / device</div>
-          </div>
-        </div>
-        <!-- Linked Objects -->
-        <div class="rv-arch-linked-section">
-          <div class="rv-arch-linked-label">Linked Objects</div>
-          <div class="rv-arch-linked-row">
-            <div class="rv-arch-linked">
-              <div class="rv-arch-linked-name">Repeater</div>
-              <div class="rv-arch-desc">relay traffic</div>
-            </div>
-            <div class="rv-arch-linked">
-              <div class="rv-arch-linked-name">Deployment</div>
-              <div class="rv-arch-desc">update job</div>
-            </div>
-            <div class="rv-arch-linked">
-              <div class="rv-arch-linked-name">Update</div>
-              <div class="rv-arch-desc">version pushed</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Client Flow -->
-    <div class="rv-mt-64">
-      <div class="rv-label">Client Flow</div>
-      <div class="rv-flow-steps">
+      <div class="rv-flow-row">
         <div class="rv-flow-step">
-          <div class="rv-flow-step-num">01</div>
-          <div class="rv-flow-step-title">Fleet Dashboard</div>
-          <div class="rv-flow-step-desc">Status counts, global search</div>
+          <div class="rv-flow-step-title">Fleet dashboard</div>
+          <div class="rv-flow-step-desc">status counts<br>global search</div>
         </div>
+        <div class="rv-flow-arrow">&rarr;</div>
         <div class="rv-flow-step">
-          <div class="rv-flow-step-num">02</div>
-          <div class="rv-flow-step-title">Box Drawer</div>
-          <div class="rv-flow-step-desc">State, disk, version, logs</div>
+          <div class="rv-flow-step-title">Box drawer</div>
+          <div class="rv-flow-step-desc">state &middot; disk &middot; version &middot; logs</div>
         </div>
+        <div class="rv-flow-arrow">&rarr;</div>
         <div class="rv-flow-step">
-          <div class="rv-flow-step-num">03</div>
-          <div class="rv-flow-step-title">Start Update</div>
-          <div class="rv-flow-step-desc">One box or all eligible</div>
+          <div class="rv-flow-step-title">Start update</div>
+          <div class="rv-flow-step-desc">one box or<br>all eligible</div>
         </div>
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">04</div>
-          <div class="rv-flow-step-title">Track Status</div>
-          <div class="rv-flow-step-desc">Pending &rarr; Running &rarr; Verify</div>
+        <div class="rv-flow-arrow">&rarr;</div>
+        <div class="rv-flow-step" id="rv-track-status">
+          <div class="rv-flow-step-title">Track status</div>
+          <div class="rv-flow-step-desc">Pending &rarr; Running<br>&rarr; Verify</div>
         </div>
+        <div class="rv-flow-arrow">&rarr;</div>
         <div class="rv-flow-step success">
-          <div class="rv-flow-step-num">05</div>
           <div class="rv-flow-step-title">Updated &check;</div>
-          <div class="rv-flow-step-desc">Back to fleet</div>
+          <div class="rv-flow-step-desc">back to fleet</div>
         </div>
       </div>
-    </div>
-
-    <!-- Internal Flow -->
-    <div class="rv-mt-64">
-      <div class="rv-label">Internal Flow &mdash; The Deployment Page</div>
-      <div class="rv-flow-steps">
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">01</div>
-          <div class="rv-flow-step-title">Deploy Version</div>
-          <div class="rv-flow-step-desc">Select target version</div>
+      <div class="rv-flow-fail-branch">
+        <div class="rv-flow-fail-line"></div>
+        <div class="rv-flow-fail-cards">
+          <div class="rv-flow-step">
+            <div class="rv-flow-step-title">Recover</div>
+            <div class="rv-flow-step-desc">Re-download &middot; Retry<br>Roll back</div>
+          </div>
+          <div class="rv-flow-arrow">&larr;</div>
+          <div class="rv-flow-step fail">
+            <div class="rv-flow-step-title">Failed</div>
+            <div class="rv-flow-step-desc">UPD-03 &middot; step + reason</div>
+          </div>
         </div>
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">02</div>
-          <div class="rv-flow-step-title">Select Boxes</div>
-          <div class="rv-flow-step-desc">Filter eligible hosts</div>
-        </div>
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">03</div>
-          <div class="rv-flow-step-title">Batch</div>
-          <div class="rv-flow-step-desc">Group for rollout</div>
-        </div>
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">04</div>
-          <div class="rv-flow-step-title">Monitor</div>
-          <div class="rv-flow-step-desc">Track progress</div>
-        </div>
-        <div class="rv-flow-step success">
-          <div class="rv-flow-step-num">05</div>
-          <div class="rv-flow-step-title">Verify &check;</div>
-          <div class="rv-flow-step-desc">Confirmed running</div>
-        </div>
-      </div>
-      <div class="rv-flow-fail-row">
-        <div class="rv-flow-fail-label">or on failure &darr;</div>
-        <div class="rv-flow-step fail">
-          <div class="rv-flow-step-num">&times;</div>
-          <div class="rv-flow-step-title">Fail</div>
-          <div class="rv-flow-step-desc">Alert + logs</div>
-        </div>
-        <div class="rv-flow-step">
-          <div class="rv-flow-step-num">&circlearrowleft;</div>
-          <div class="rv-flow-step-title">Recover</div>
-          <div class="rv-flow-step-desc">Rollback or retry</div>
-        </div>
+        <p class="rv-flow-back-note">then back to Track status</p>
       </div>
     </div>
   </section>
@@ -1107,70 +1028,41 @@
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">Field &middot; Operator &middot; <span class="accent">Value</span></h2>
-    <p class="case-body rv-mt-24">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry's Object Explorer and GitLab's filtered search.</p>
+    <p class="case-body rv-mt-24">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry&rsquo;s Object Explorer and GitLab&rsquo;s filtered search.</p>
 
-    <!-- Object Explorer UI Screenshot -->
-    <div class="rv-explorer-img">
-      <img src="assets/revel/slides/slide-27.webp" alt="Object Explorer — One global bar to search and filter every object in Fleet, with filter tokens and bulk actions">
-    </div>
-
-    <!-- Token Anatomy -->
-    <div class="rv-dark-card rv-mt-48">
-      <div class="rv-token-label">Token Anatomy</div>
-      <div class="rv-token-row">
-        <span class="rv-token-field">state</span>
-        <span class="rv-token-op">is</span>
-        <span class="rv-token-val">failed, offline</span>
+    <!-- Fleet Mockup -->
+    <div class="rv-ri-mockup rv-mt-48">
+      <div class="rv-mock-header">
+        <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
+        <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
       </div>
-      <div class="rv-token-labels">
-        <span>Field</span>
-        <span>Operator</span>
-        <span>Value</span>
+      <div class="rv-mock-filter-bar">
+        <span class="rv-mock-search-icon">&#9906;</span>
+        <span class="rv-mock-chip">Filter &middot; 1</span>
+        <span class="rv-mock-search-text">Search&hellip;</span>
       </div>
     </div>
 
-    <!-- Features -->
-    <div class="rv-mt-32 rv-research-list">
-      <div class="research-item">
-        <span class="research-item-num">01</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Operators</div>
-          <div class="research-item-desc">is, is not, &lt;, &gt;, any of. Click AND/OR between tokens to flip it.</div>
-        </div>
+    <!-- Before / After Comparison -->
+    <div class="rv-ba-cards">
+      <div class="rv-ba-col">
+        <div class="rv-before-label rv-mt-48">Before</div>
+        <div class="rv-ba-card">Fleet page &middot; host name only</div>
+        <div class="rv-ba-card">Deployment page &middot; own filter</div>
+        <div class="rv-ba-card">Audit log &middot; separate search</div>
+        <p class="rv-ba-note">Filters reset when switching pages</p>
       </div>
-      <div class="research-item">
-        <span class="research-item-num">02</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Link Filters</div>
-          <div class="research-item-desc">Follow relationships: &ldquo;hosts behind an offline repeater&rdquo;.</div>
-        </div>
+      <div class="rv-ba-col">
+        <div class="rv-after-label rv-mt-48">After</div>
+        <div class="rv-ba-card rv-ba-card-after">Fleet &middot; shows hosts <span class="rv-ba-arrow">&rarr;</span></div>
+        <div class="rv-ba-card rv-ba-card-after">Deployments &middot; shows deployments <span class="rv-ba-arrow">&rarr;</span></div>
+        <div class="rv-ba-card rv-ba-card-after">Audit log &middot; shows events <span class="rv-ba-arrow">&rarr;</span></div>
+        <p class="rv-ba-note" style="color:#9e9b97">10 fields in the live prototype: host, customer, state, status, version, error code, CPU, RAM, storage and last seen</p>
       </div>
-      <div class="research-item">
-        <span class="research-item-num">03</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Bare Values</div>
-          <div class="research-item-desc">Type &ldquo;UPD-03&rdquo; and it suggests error code is UPD-03.</div>
-        </div>
-      </div>
-      <div class="research-item">
-        <span class="research-item-num">04</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Scope First</div>
-          <div class="research-item-desc">Clients see their own boxes; Revel internal sees every customer.</div>
-        </div>
-      </div>
-      <div class="research-item">
-        <span class="research-item-num">05</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Simple &harr; Advanced</div>
-          <div class="research-item-desc">Chips for most people; a query you can type and copy for power users.</div>
-        </div>
-      </div>
-      <div class="research-item rv-no-border">
-        <span class="research-item-num">06</span>
-        <div class="research-item-content">
-          <div class="research-item-title">Save and Reuse</div>
-          <div class="research-item-desc">Saved explorations keep filters; lists keep a fixed set of boxes.</div>
+      <div class="rv-ba-col" style="display:flex;align-items:center;justify-content:center;">
+        <div class="rv-ba-linked">
+          <div class="rv-ba-linked-title">Same filter,<br>applied to linked objects</div>
+          <p class="rv-ba-linked-desc">Save as an exploration or a list; share by URL.</p>
         </div>
       </div>
     </div>
@@ -1442,7 +1334,7 @@
     <p class="case-body">Object Explorer turned a list of host names into a fleet engineers can act on before a test, online or air-gapped.</p>
     <div class="impact-grid-v2">
       <div class="impact-stat-v2">
-        <div class="stat-number">1&rarr;18</div>
+        <div class="stat-number">18</div>
         <div class="stat-label">Search Fields</div>
         <div class="stat-desc">From host name only to customer, version, state, CPU, RAM, disk and more.</div>
       </div>
