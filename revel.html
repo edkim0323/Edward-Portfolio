@@ -254,13 +254,13 @@
     .rv-me-badge { font-size: 11px; background: #3b82f6; color: #fff; padding: 2px 8px; border-radius: 100px; margin-left: 4px; font-weight: 400; }
 
     /* Feedback kanban */
-    .rv-kanban-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .rv-kanban { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px; }
+    .rv-kanban-col-line { height: 2px; border-radius: 1px; margin-bottom: 16px; }
+    .rv-kanban-col-header { font-family: 'DM Mono', monospace; font-size: 12px; color: #fff; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+    .rv-kanban-cards { display: flex; flex-direction: column; gap: 12px; }
+    .rv-kanban-cards-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rv-kanban-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; display: flex; align-items: center; gap: 10px; }
     .rv-kanban-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
-    .rv-kanban-title { font-family: 'Inter', sans-serif; font-size: 14px; color: #fff; font-weight: 500; }
-    .rv-kanban-count { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; }
-    .rv-kanban-items { display: flex; flex-direction: column; }
-    .rv-kanban-item { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); }
-    .rv-kanban-done { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); text-decoration: line-through; text-decoration-color: #5a5754; }
 
     /* Video container */
     .rv-video-wrap { border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px; margin-top: 64px; }
@@ -392,6 +392,8 @@
       .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
       .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
       .rv-ba-cards { grid-template-columns: 1fr; }
+      .rv-kanban { grid-template-columns: 1fr; }
+      .rv-kanban-cards-2col { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 480px) {
       .rv-fields-grid { grid-template-columns: 1fr; }
@@ -1262,47 +1264,38 @@
     </div>
     <h2 class="case-heading">Feedback <span class="accent">Round One</span></h2>
     <p class="case-body rv-mt-24">From my notes after reviewing the Deployment / System Health page with engineers.</p>
-    <div class="rv-grid-3 rv-mt-48">
+    <div class="rv-kanban rv-mt-48">
       <!-- Done -->
-      <div class="rv-dark-card-sm">
-        <div class="rv-kanban-header">
-          <span class="rv-kanban-dot" style="background: #22c55e;"></span>
-          <span class="rv-kanban-title">Done</span>
-          <span class="rv-kanban-count">(4)</span>
-        </div>
-        <div class="rv-kanban-items">
-          <div class="rv-kanban-done">Overall filters</div>
-          <div class="rv-kanban-done">Card design and filter</div>
-          <div class="rv-kanban-done">Search</div>
-          <div class="rv-kanban-done">Expandable rows</div>
+      <div class="rv-kanban-col">
+        <div class="rv-kanban-col-line" style="background:#3b82f6;"></div>
+        <div class="rv-kanban-col-header">Done &middot; 4</div>
+        <div class="rv-kanban-cards">
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#22c55e;"></span> Overall filters</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#22c55e;"></span> Card design and filter</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#22c55e;"></span> Search</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#22c55e;"></span> Expandable rows</div>
         </div>
       </div>
       <!-- In Progress -->
-      <div class="rv-dark-card-sm">
-        <div class="rv-kanban-header">
-          <span class="rv-kanban-dot" style="background: #eab308;"></span>
-          <span class="rv-kanban-title">In Progress</span>
-          <span class="rv-kanban-count">(2)</span>
-        </div>
-        <div class="rv-kanban-items">
-          <div class="rv-kanban-item">Side navigation bar</div>
-          <div class="rv-kanban-item">Batch update warnings</div>
+      <div class="rv-kanban-col">
+        <div class="rv-kanban-col-line" style="background:#3b82f6;"></div>
+        <div class="rv-kanban-col-header">In Progress &middot; 2</div>
+        <div class="rv-kanban-cards">
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#3b82f6;"></span> Side navigation bar</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#3b82f6;"></span> Batch update: do we need warnings?</div>
         </div>
       </div>
       <!-- Open -->
-      <div class="rv-dark-card-sm">
-        <div class="rv-kanban-header">
-          <span class="rv-kanban-dot" style="background: #5a5754;"></span>
-          <span class="rv-kanban-title">Open</span>
-          <span class="rv-kanban-count">(6)</span>
-        </div>
-        <div class="rv-kanban-items">
-          <div class="rv-kanban-item">Badge colors</div>
-          <div class="rv-kanban-item">Details page</div>
-          <div class="rv-kanban-item">Pagination</div>
-          <div class="rv-kanban-item">Update unhealthy boxes</div>
-          <div class="rv-kanban-item">Filter on backend</div>
-          <div class="rv-kanban-item">Rename and customer name</div>
+      <div class="rv-kanban-col">
+        <div class="rv-kanban-col-line" style="background:#eab308;"></div>
+        <div class="rv-kanban-col-header" style="color:#eab308;">Open &middot; 6</div>
+        <div class="rv-kanban-cards rv-kanban-cards-2col">
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Badge colors</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Details page</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Pagination: how does it work?</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Update unhealthy boxes?</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Filter on the backend</div>
+          <div class="rv-kanban-card"><span class="rv-kanban-dot" style="background:#eab308;"></span> Rename and customer name</div>
         </div>
       </div>
     </div>
