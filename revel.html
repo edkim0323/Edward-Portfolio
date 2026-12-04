@@ -279,6 +279,65 @@
     .rv-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .rv-grid-2x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
+    /* Research insight sections */
+    .rv-ri-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .rv-ri-ps-label { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .rv-ri-ps-text { font-family: 'Inter', sans-serif; font-size: 16px; color: #9e9b97; line-height: 1.6; margin: 0; }
+
+    /* Before/after mockups */
+    .rv-ri-mockup { background: #111; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
+    .rv-mock-nav { display: flex; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; font-size: 13px; }
+    .rv-mock-nav span { color: #5a5754; }
+    .rv-mock-nav span:first-child { color: #fff; font-weight: 500; }
+    .rv-mock-search-bar { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-mock-search-icon { color: #5a5754; font-size: 14px; font-family: 'Inter', sans-serif; }
+    .rv-mock-search-text { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a5754; flex: 1; }
+    .rv-mock-no-filter { font-family: 'DM Mono', monospace; font-size: 10px; color: #3a3835; }
+    .rv-mock-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .rv-mock-row-name { color: #c8c5c0; }
+    .rv-mock-row-dim { color: #3a3835; }
+    .rv-mock-row-status { font-size: 12px; }
+    .rv-mock-row-ver { font-size: 12px; color: #5a5754; }
+
+    /* After mockup - fleet table */
+    .rv-mock-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-mock-logo { font-family: 'Inter', sans-serif; font-size: 12px; color: #fff; font-weight: 600; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+    .rv-mock-logo span { color: #5a5754; font-weight: 400; }
+    .rv-mock-actions { display: flex; gap: 6px; }
+    .rv-mock-btn { font-family: 'DM Mono', monospace; font-size: 10px; padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); color: #9e9b97; display: inline-block; }
+    .rv-mock-btn-blue { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .rv-mock-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.04); }
+    .rv-mock-stat { background: #111; padding: 10px 16px; }
+    .rv-mock-stat-num { font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 600; }
+    .rv-mock-stat-num span { font-size: 11px; color: #5a5754; font-weight: 400; }
+    .rv-mock-stat-sub { font-family: 'DM Mono', monospace; font-size: 9px; color: #3a3835; margin-top: 2px; }
+    .rv-mock-filter-bar { display: flex; align-items: center; gap: 8px; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-mock-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; background: rgba(59,130,246,0.15); color: #3b82f6; font-family: 'DM Mono', monospace; font-size: 10px; }
+    .rv-mock-tbl-head { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 0; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'DM Mono', monospace; font-size: 9px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; }
+    .rv-mock-tbl-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 0; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'Inter', sans-serif; font-size: 11px; color: #9e9b97; align-items: center; }
+    .rv-mock-tbl-row span:first-child { color: #c8c5c0; }
+    .rv-mock-green { color: #22c55e; }
+    .rv-mock-red { color: #ef4444; }
+    .rv-mock-orange { color: #f97316; }
+    .rv-mock-blue { color: #3b82f6; }
+
+    /* Error dialog mockup */
+    .rv-mock-dialog-wrap { position: relative; min-height: 320px; }
+    .rv-mock-dialog { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); background: #e5e5e5; border-radius: 12px; padding: 24px; width: 220px; text-align: left; z-index: 2; }
+    .rv-mock-dialog h4 { font-family: 'Inter', sans-serif; font-size: 15px; color: #111; font-weight: 600; margin: 0 0 8px; }
+    .rv-mock-dialog p { font-family: 'Inter', sans-serif; font-size: 12px; color: #555; line-height: 1.4; margin: 0 0 16px; }
+    .rv-mock-dialog-btn { display: block; width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font-family: 'Inter', sans-serif; font-size: 13px; color: #111; text-align: center; }
+
+    /* Detail panel mockup */
+    .rv-mock-detail-tabs { display: flex; gap: 12px; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; font-size: 11px; }
+    .rv-mock-detail-tabs span { color: #5a5754; padding-bottom: 6px; }
+    .rv-mock-detail-tabs .active { color: #3b82f6; border-bottom: 2px solid #3b82f6; }
+    .rv-mock-detail-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 0; padding: 6px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'Inter', sans-serif; font-size: 10px; color: #9e9b97; }
+    .rv-mock-meter-row { padding: 6px 20px; }
+    .rv-mock-meter-label { font-family: 'DM Mono', monospace; font-size: 9px; color: #5a5754; margin-bottom: 4px; }
+    .rv-mock-meter { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+    .rv-mock-meter-fill { height: 100%; border-radius: 2px; }
+
     @media (max-width: 768px) {
       .rv-grid-3 { grid-template-columns: 1fr !important; }
       .rv-grid-2x3 { grid-template-columns: repeat(2, 1fr) !important; }
@@ -297,6 +356,12 @@
       .rv-arch-linked-row { flex-direction: column; align-items: center; }
       .rv-arch-linked { max-width: 100%; }
       .rv-token-labels { gap: 24px; }
+      .rv-ri-columns { grid-template-columns: 1fr; }
+      .rv-mock-stats { grid-template-columns: repeat(2, 1fr); }
+      .rv-mock-tbl-head, .rv-mock-tbl-row { grid-template-columns: 2fr 1fr; }
+      .rv-mock-tbl-head span:nth-child(n+3), .rv-mock-tbl-row span:nth-child(n+3) { display: none; }
+      .rv-mock-detail-row { grid-template-columns: 2fr 1fr 1fr; }
+      .rv-mock-detail-row span:nth-child(n+4) { display: none; }
     }
     @media (max-width: 480px) {
       .rv-fields-grid { grid-template-columns: 1fr; }
@@ -691,10 +756,192 @@
     </div>
   </section>
 
-  <!-- ===== 05 / ARCHITECTURE & FLOWS ===== -->
-  <section class="case-section" id="case-architecture">
+  <!-- ===== 05 / RESEARCH INSIGHT: SEARCH ===== -->
+  <section class="case-section" id="case-ri-search">
     <div class="case-section-header">
       <span class="case-section-number">05 /</span>
+      <span class="case-section-name">Research Insight</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Search Beyond <span class="accent">The Host Name</span></h2>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <!-- BEFORE mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
+        <div class="rv-mock-search-bar">
+          <span class="rv-mock-search-icon">&#9906;</span>
+          <span class="rv-mock-search-text">Search host name&hellip; pt-ctrl</span>
+          <span class="rv-mock-no-filter">No filters</span>
+        </div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-01</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-02</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-03</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-04</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-05</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-06</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
+      </div>
+      <!-- AFTER mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-header">
+          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
+          <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
+        </div>
+        <div class="rv-mock-filter-bar">
+          <span class="rv-mock-search-icon">&#9906;</span>
+          <span class="rv-mock-chip">Filter &middot; 3</span>
+          <span class="rv-mock-search-text">Search&hellip;</span>
+        </div>
+        <div class="rv-mock-stats">
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">14 <span>/ 20 online</span></div><div class="rv-mock-stat-sub">System health</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">3 <span>updates</span></div><div class="rv-mock-stat-sub">In flight</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">6 <span>boxes</span></div><div class="rv-mock-stat-sub">Active devices</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">7 <span>/ 25</span></div><div class="rv-mock-stat-sub">Deployments</div></div>
+        </div>
+        <div class="rv-mock-tbl-head"><span>Host</span><span>Customer</span><span>State</span><span>Version</span></div>
+        <div class="rv-mock-tbl-row"><span>pt-ctrl-03</span><span>Impulse</span><span class="rv-mock-green">&bull; Online</span><span>2.3.1</span></div>
+        <div class="rv-mock-tbl-row"><span>flow-mtr-04</span><span>Impulse</span><span class="rv-mock-green">&bull; Online</span><span>2.3.1</span></div>
+        <div class="rv-mock-tbl-row"><span>repeater-01</span><span>Impulse</span><span class="rv-mock-red">&bull; Offline</span><span>2.4.0</span></div>
+        <div class="rv-mock-tbl-row"><span>valve-ctrl-02</span><span>Astro Mech</span><span class="rv-mock-red">&bull; Offline</span><span>2.2.9</span></div>
+        <div class="rv-mock-tbl-row"><span>tc-reader-02</span><span>Axis Kinetics</span><span class="rv-mock-orange">&bull; Unresponsive</span><span>2.4.0</span></div>
+      </div>
+    </div>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <div>
+        <div class="rv-ri-ps-label">Problem</div>
+        <p class="rv-ri-ps-text">Search matched host names only. Engineers couldn&rsquo;t filter by customer, version, state, CPU, RAM or disk, and column names weren&rsquo;t searchable, so finding the boxes on one stand meant scrolling and comparing by eye.</p>
+      </div>
+      <div>
+        <div class="rv-ri-ps-label">Solution</div>
+        <p class="rv-ri-ps-text">One search treats every column as a field: host, customer, version, state, CPU, RAM, disk and more. Tokens like state:offline or cpu:&gt;80% become editable chips with live counts and saved views.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 / RESEARCH INSIGHT: STATUS ===== -->
+  <section class="case-section" id="case-ri-status">
+    <div class="case-section-header">
+      <span class="case-section-number">06 /</span>
+      <span class="case-section-name">Research Insight</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Status You Can <span class="accent">Read At A Glance</span></h2>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <!-- BEFORE mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-03</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">flow-mtr-04</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">tc-reader-07</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">valve-ctrl-02</span><span class="rv-mock-row-status" style="color:#9e9b97">Disconnected</span><span class="rv-mock-row-ver">2.2.9</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">daq-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">igniter-ctrl-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
+        <div class="rv-mock-row"><span class="rv-mock-row-name">repeater-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
+      </div>
+      <!-- AFTER mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-header">
+          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
+          <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
+        </div>
+        <div class="rv-mock-stats">
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">7 <span>/ 25 on latest</span></div><div class="rv-mock-stat-sub">Deployments</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">14 <span>/ 20 online</span></div><div class="rv-mock-stat-sub">System health</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">3 <span>updates</span></div><div class="rv-mock-stat-sub">In flight</div></div>
+          <div class="rv-mock-stat"><div class="rv-mock-stat-num">6 <span>boxes</span></div><div class="rv-mock-stat-sub">Active devices</div></div>
+        </div>
+        <div class="rv-mock-tbl-head"><span>Host</span><span>Customer</span><span>State</span><span>Version</span></div>
+        <div class="rv-mock-tbl-row"><span>pt-ctrl-03</span><span>Impulse</span><span class="rv-mock-green">&bull; Online</span><span>2.3.1</span></div>
+        <div class="rv-mock-tbl-row"><span>flow-mtr-04</span><span>Impulse</span><span class="rv-mock-red">&bull; Offline</span><span>2.3.1</span></div>
+        <div class="rv-mock-tbl-row"><span>tc-reader-07</span><span>Impulse</span><span class="rv-mock-red">&bull; Offline</span><span>2.4.0</span></div>
+        <div class="rv-mock-tbl-row"><span>valve-ctrl-02</span><span>Astro Mech</span><span class="rv-mock-red">&bull; Offline</span><span>2.2.9</span></div>
+        <div class="rv-mock-tbl-row"><span>tc-reader-02</span><span>Axis Kinetics</span><span class="rv-mock-orange">&bull; Unresponsive</span><span>2.4.0</span></div>
+        <div class="rv-mock-tbl-row"><span>daq-01</span><span>Astro Mech</span><span class="rv-mock-green">&bull; Online</span><span>2.3.1</span></div>
+        <div class="rv-mock-tbl-row"><span>igniter-ctrl-01</span><span>Astro Mech</span><span class="rv-mock-green">&bull; Online</span><span>2.4.0</span></div>
+      </div>
+    </div>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <div>
+        <div class="rv-ri-ps-label">Problem</div>
+        <p class="rv-ri-ps-text">Online, offline and unresponsive looked the same, and an update in progress had no visible status. Engineers opened each box to check, or started a test on a box that was still updating.</p>
+      </div>
+      <div>
+        <div class="rv-ri-ps-label">Solution</div>
+        <p class="rv-ri-ps-text">Clear states driven by the box&rsquo;s heartbeat: Online, Unresponsive, Offline, Pending, Updating with step and %, Failed with a reason, and Blocked while a sequence runs. Counts sit at the top of the fleet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 / RESEARCH INSIGHT: SELF-FIX ===== -->
+  <section class="case-section" id="case-ri-fix">
+    <div class="case-section-header">
+      <span class="case-section-number">07 /</span>
+      <span class="case-section-name">Research Insight</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Fix It Yourself, <span class="accent">Without Waiting On Revel</span></h2>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <!-- BEFORE mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
+        <div class="rv-mock-dialog-wrap">
+          <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-03</span><span class="rv-mock-red">Error</span></div>
+          <div class="rv-mock-row"><span class="rv-mock-row-name">flow-mtr-04</span><span class="rv-mock-red">Error</span></div>
+          <div class="rv-mock-row"><span class="rv-mock-row-name">daq-01</span><span class="rv-mock-row-dim">&mdash;</span></div>
+          <div class="rv-mock-dialog">
+            <h4>Update failed</h4>
+            <p>Something went wrong.<br>Contact Revel support.</p>
+            <div class="rv-mock-dialog-btn">OK</div>
+          </div>
+        </div>
+      </div>
+      <!-- AFTER mockup -->
+      <div class="rv-ri-mockup">
+        <div class="rv-mock-header">
+          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet &rsaquo; pt-ctrl-03</span></div>
+          <div class="rv-mock-actions"><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
+        </div>
+        <div class="rv-mock-detail-tabs">
+          <span>Status</span>
+          <span class="active">Updates</span>
+          <span>Audit Log</span>
+        </div>
+        <div style="padding:8px 20px;"><span class="rv-mock-chip">All updates &middot; 8</span></div>
+        <div class="rv-mock-detail-row" style="font-size:9px;color:#5a5754;text-transform:uppercase;letter-spacing:1px;font-family:'DM Mono',monospace;border-bottom:1px solid rgba(255,255,255,0.08)"><span>Started</span><span>Type</span><span>Version</span><span>Result</span><span>Error code</span></div>
+        <div class="rv-mock-detail-row"><span>11/28/2025</span><span>Version</span><span>2.3.1 &rarr; 2.4.0</span><span class="rv-mock-red">Failed</span><span class="rv-mock-red">UPD-03</span></div>
+        <div class="rv-mock-detail-row"><span>11/20/2025</span><span>Config</span><span>&mdash;</span><span class="rv-mock-green">Completed</span><span>&mdash;</span></div>
+        <div class="rv-mock-detail-row"><span>11/15/2025</span><span>Agent</span><span>1.9.1 &rarr; 1.9.2</span><span class="rv-mock-green">Verified</span><span>&mdash;</span></div>
+        <div class="rv-mock-meter-row">
+          <div class="rv-mock-meter-label">CPU &nbsp; 42%</div>
+          <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:42%;background:#22c55e"></div></div>
+          <div class="rv-mock-meter-label">RAM &nbsp; 63%</div>
+          <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:63%;background:#eab308"></div></div>
+          <div class="rv-mock-meter-label">Storage &nbsp; 87%</div>
+          <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:87%;background:#ef4444"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv-ri-columns rv-mt-48">
+      <div>
+        <div class="rv-ri-ps-label">Problem</div>
+        <p class="rv-ri-ps-text">Errors said something was wrong but not why. Clients waited on a Revel FDE, and one broken box held up updates for the whole stand. Air-gapped sites couldn&rsquo;t reach Revel at all.</p>
+      </div>
+      <div>
+        <div class="rv-ri-ps-label">Solution</div>
+        <p class="rv-ri-ps-text">Every error shows a code, the likely cause and one fix in the side drawer, then re-checks itself. Bulk updates skip broken boxes instead of stopping, and escalation sends logs automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 08 / ARCHITECTURE & FLOWS ===== -->
+  <section class="case-section" id="case-architecture">
+    <div class="case-section-header">
+      <span class="case-section-number">08 /</span>
       <span class="case-section-name">Architecture &amp; Flows</span>
       <div class="case-section-line"></div>
     </div>
@@ -852,10 +1099,10 @@
     </div>
   </section>
 
-  <!-- ===== 06 / OBJECT EXPLORER ===== -->
+  <!-- ===== 09 / OBJECT EXPLORER ===== -->
   <section class="case-section" id="case-explorer">
     <div class="case-section-header">
-      <span class="case-section-number">06 /</span>
+      <span class="case-section-number">09 /</span>
       <span class="case-section-name">Object Explorer</span>
       <div class="case-section-line"></div>
     </div>
@@ -973,10 +1220,10 @@
     </div>
   </section>
 
-  <!-- ===== 07 / DEVICE STATES ===== -->
+  <!-- ===== 10 / DEVICE STATES ===== -->
   <section class="case-section" id="case-states">
     <div class="case-section-header">
-      <span class="case-section-number">07 /</span>
+      <span class="case-section-number">10 /</span>
       <span class="case-section-name">Device States</span>
       <div class="case-section-line"></div>
     </div>
@@ -1058,10 +1305,10 @@
     </div>
   </section>
 
-  <!-- ===== 08 / SELF-DIAGNOSIS ===== -->
+  <!-- ===== 11 / SELF-DIAGNOSIS ===== -->
   <section class="case-section" id="case-errors">
     <div class="case-section-header">
-      <span class="case-section-number">08 /</span>
+      <span class="case-section-number">11 /</span>
       <span class="case-section-name">Self-Diagnosis</span>
       <div class="case-section-line"></div>
     </div>
@@ -1112,94 +1359,12 @@
     </div>
   </section>
 
-  <!-- ===== 09 / SYSTEM SIGNALS ===== -->
-  <section class="case-section" id="case-signals">
-    <div class="case-section-header">
-      <span class="case-section-number">09 /</span>
-      <span class="case-section-name">System Signals</span>
-      <div class="case-section-line"></div>
-    </div>
-    <h2 class="case-heading">Heartbeat, Repeater <span class="accent">and Logs</span></h2>
-    <p class="case-body rv-mt-24">Three signals the fleet manager reads to tell engineers what is wrong with a box, and why.</p>
-    <div class="rv-grid-3 rv-mt-48">
-      <!-- Heartbeat -->
-      <div class="rv-dark-card">
-        <div class="rv-signal-title">Heartbeat</div>
-        <div class="rv-signal-sub">An alive message sent at regular intervals</div>
-        <div class="rv-signal-badges">
-          <span class="rv-badge-green">Online</span>
-          <span class="rv-badge-yellow">Late</span>
-          <span class="rv-badge-red">Offline</span>
-        </div>
-        <div class="rv-signal-tells">Tells You</div>
-        <div class="rv-signal-answer">Is the box reachable?</div>
-      </div>
-      <!-- Repeater -->
-      <div class="rv-dark-card">
-        <div class="rv-signal-title">Repeater</div>
-        <div class="rv-signal-sub">Relays traffic between box and Fleet</div>
-        <div class="rv-signal-body">Root cause indicator &mdash; if repeater is down, all boxes behind it go offline.</div>
-        <div class="rv-signal-tells">Tells You</div>
-        <div class="rv-signal-answer">Is the network path working?</div>
-      </div>
-      <!-- Log -->
-      <div class="rv-dark-card">
-        <div class="rv-signal-title">Log</div>
-        <div class="rv-signal-sub">Timestamped record of events</div>
-        <div class="rv-signal-badges">
-          <span class="rv-badge-muted">boot</span>
-          <span class="rv-badge-muted">connect</span>
-          <span class="rv-badge-muted">update</span>
-          <span class="rv-badge-muted">errors</span>
-        </div>
-        <div class="rv-signal-tells">Tells You</div>
-        <div class="rv-signal-answer">What happened and when?</div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== 10 / COLLABORATION ===== -->
-  <section class="case-section" id="case-collaboration">
-    <div class="case-section-header">
-      <span class="case-section-number">10 /</span>
-      <span class="case-section-name">Collaboration</span>
-      <div class="case-section-line"></div>
-    </div>
-    <h2 class="case-heading">Who I <span class="accent">Worked With</span></h2>
-    <p class="case-body rv-mt-24">Design decisions were made with the people who build Fleet and the engineers who use it on test day.</p>
-    <div class="rv-grid-2x3 rv-mt-48">
-      <div class="rv-dark-card-sm">
-        <div class="rv-collab-num">01</div>
-        <div class="rv-collab-title">Product Designer <span class="rv-me-badge">me</span></div>
-        <div class="rv-collab-desc">Led research, IA and hi-fi design for Object Explorer.</div>
-      </div>
-      <div class="rv-dark-card-sm">
-        <div class="rv-collab-num">02</div>
-        <div class="rv-collab-title">Product Manager</div>
-        <div class="rv-collab-desc">Prioritised the backlog and defined release scope.</div>
-      </div>
-      <div class="rv-dark-card-sm">
-        <div class="rv-collab-num">03</div>
-        <div class="rv-collab-title">Platform Engineers</div>
-        <div class="rv-collab-desc">Built the APIs and backend that Object Explorer queries.</div>
-      </div>
-      <div class="rv-dark-card-sm">
-        <div class="rv-collab-num">04</div>
-        <div class="rv-collab-title">Forward-Deployed Engineers</div>
-        <div class="rv-collab-desc">Installed and configured Fleet on customer sites.</div>
-      </div>
-      <div class="rv-dark-card-sm">
-        <div class="rv-collab-num">05</div>
-        <div class="rv-collab-title">Impulse Test Engineers</div>
-        <div class="rv-collab-desc">End users: ran propulsion tests and needed boxes ready.</div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===== 11 / FEEDBACK & ITERATION ===== -->
+  <!-- ===== 12 / FEEDBACK & ITERATION ===== -->
   <section class="case-section" id="case-feedback">
     <div class="case-section-header">
-      <span class="case-section-number">11 /</span>
+      <span class="case-section-number">12 /</span>
       <span class="case-section-name">Feedback &amp; Iteration</span>
       <div class="case-section-line"></div>
     </div>
@@ -1254,7 +1419,7 @@
   <!-- ===== END-TO-END PRODUCTION SCREENS ===== -->
   <section class="case-section" id="case-production">
     <div class="case-section-header">
-      <span class="case-section-number">12 /</span>
+      <span class="case-section-number">13 /</span>
       <span class="case-section-name">Hi-Fidelity Design</span>
       <div class="case-section-line"></div>
     </div>
@@ -1269,7 +1434,7 @@
   <!-- ===== 13 / OUTCOMES ===== -->
   <section class="case-section" id="case-outcomes">
     <div class="case-section-header">
-      <span class="case-section-number">13 /</span>
+      <span class="case-section-number">14 /</span>
       <span class="case-section-name">Outcomes</span>
       <div class="case-section-line"></div>
     </div>
@@ -1325,15 +1490,16 @@
         <button data-target="case-problem" class="sk-progress-btn">02 Problem</button>
         <button data-target="case-research" class="sk-progress-btn">03 Research</button>
         <button data-target="case-competitive" class="sk-progress-btn">04 Competitors</button>
-        <button data-target="case-architecture" class="sk-progress-btn">05 Architecture</button>
-        <button data-target="case-explorer" class="sk-progress-btn">06 Explorer</button>
-        <button data-target="case-states" class="sk-progress-btn">07 States</button>
-        <button data-target="case-errors" class="sk-progress-btn">08 Self-Diagnosis</button>
-        <button data-target="case-signals" class="sk-progress-btn">09 Signals</button>
-        <button data-target="case-collaboration" class="sk-progress-btn">10 Collaboration</button>
-        <button data-target="case-feedback" class="sk-progress-btn">11 Feedback</button>
-        <button data-target="case-production" class="sk-progress-btn">12 Hi-Fi</button>
-        <button data-target="case-outcomes" class="sk-progress-btn">13 Outcomes</button>
+        <button data-target="case-ri-search" class="sk-progress-btn">05 Search</button>
+        <button data-target="case-ri-status" class="sk-progress-btn">06 Status</button>
+        <button data-target="case-ri-fix" class="sk-progress-btn">07 Self-Fix</button>
+        <button data-target="case-architecture" class="sk-progress-btn">08 Architecture</button>
+        <button data-target="case-explorer" class="sk-progress-btn">09 Explorer</button>
+        <button data-target="case-states" class="sk-progress-btn">10 States</button>
+        <button data-target="case-errors" class="sk-progress-btn">11 Self-Diagnosis</button>
+        <button data-target="case-feedback" class="sk-progress-btn">12 Feedback</button>
+        <button data-target="case-production" class="sk-progress-btn">13 Hi-Fi</button>
+        <button data-target="case-outcomes" class="sk-progress-btn">14 Outcomes</button>
       </div>
       <div class="sk-progress-nav">
         <a href="index.html">Projects</a>
