@@ -3896,7 +3896,7 @@ ul, ol { list-style: none; }
 /* Revel: brand-blue accents (research list numbers) */
 .revel .research-item-num { color: #3b82f6; }
 
-/* Case study hero runs up behind the transparent nav */
-.home-nav + .case-hero { margin-top: -104px; height: 924px; }
-.home-nav + .case-hero .case-hero-content { top: 484px; }
-@media (max-width: 1200px) { .home-nav + .case-hero { height: auto; min-height: 924px; } }
+/* Case study hero runs up behind the nav */
+.nav + .case-hero { margin-top: -104px; height: 100vh; }
+.nav + .case-hero .case-hero-content { top: 484px; }
+@media (max-width: 1200px) { .nav + .case-hero { height: auto; min-height: 100vh; } }
