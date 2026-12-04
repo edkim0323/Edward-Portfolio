@@ -2852,14 +2852,14 @@ ul, ol { list-style: none; }
               radial-gradient(ellipse at 0% 100%, rgba(59,130,246,0.05) 0%, transparent 50%),
               linear-gradient(to bottom, rgba(12,12,12,0.25) 0%, rgba(12,12,12,0.45) 60%, rgba(12,12,12,0.85) 100%);
 }
-.revel .case-label-line { background: #3b82f6; }
-.revel .case-label-text { color: #3b82f6; }
+.revel .case-label-line { background: #7f9ef3; }
+.revel .case-label-text { color: #7f9ef3; }
 .revel .case-subtitle { color: #c8c5c0; }
 .revel .case-meta-label { color: var(--grey-34); }
 .revel .case-section-number { color: var(--grey-34); }
-.revel .case-section-name { color: #3b82f6; }
+.revel .case-section-name { color: #7f9ef3; }
 .revel .case-section-line { background: var(--grey-34); }
-.revel .case-heading .accent { color: #3b82f6; }
+.revel .case-heading .accent { color: #7f9ef3; }
 .revel .case-detail-label { color: var(--grey-34); }
 .revel .case-tag { color: var(--grey-34); border-color: var(--grey-34); }
 .revel .problem-card-desc { color: #c8c5c0; }
@@ -2867,18 +2867,18 @@ ul, ol { list-style: none; }
   background: linear-gradient(90deg, var(--grey-5) 0%, transparent 100%);
 }
 .revel .sk-progress-fill,
-.revel .rv-progress-fill { background: #3b82f6; }
+.revel .rv-progress-fill { background: #7f9ef3; }
 .revel .sk-progress-btn.active,
-.revel .rv-progress-btn.active { color: #3b82f6; }
+.revel .rv-progress-btn.active { color: #7f9ef3; }
 .revel .sk-progress-btn.active::after,
-.revel .rv-progress-btn.active::after { background: #3b82f6; }
+.revel .rv-progress-btn.active::after { background: #7f9ef3; }
 .revel .sk-progress-nav a:hover,
-.revel .rv-progress-nav a:hover { color: #3b82f6; }
-.revel .key-insight { border-left-color: #3b82f6; }
-.revel .key-insight-label { color: #3b82f6; }
-.revel .comp-table th { color: #3b82f6; }
-.revel .comp-badge { background: rgba(59,130,246,0.12); border-color: #3b82f6; color: #3b82f6; }
-.revel .impact-stat-v2 .stat-number { color: #3b82f6; }
+.revel .rv-progress-nav a:hover { color: #7f9ef3; }
+.revel .key-insight { border-left-color: #7f9ef3; }
+.revel .key-insight-label { color: #7f9ef3; }
+.revel .comp-table th { color: #7f9ef3; }
+.revel .comp-badge { background: rgba(127,158,243,0.12); border-color: #7f9ef3; color: #7f9ef3; }
+.revel .impact-stat-v2 .stat-number { color: #7f9ef3; }
 
 /* ===== BACK TO TOP BUTTON ===== */
 .back-to-top {
@@ -3894,7 +3894,7 @@ ul, ol { list-style: none; }
 @media (max-width: 900px) { .rv-proto-pair { grid-template-columns: 1fr; } }
 
 /* Revel: brand-blue accents (research list numbers) */
-.revel .research-item-num { color: #3b82f6; }
+.revel .research-item-num { color: #7f9ef3; }
 
 /* Case study hero runs up behind the nav */
 .nav + .case-hero { margin-top: -104px; height: 100vh; z-index: 0; }
