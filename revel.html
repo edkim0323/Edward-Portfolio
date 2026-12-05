@@ -895,79 +895,9 @@
     </div>
     <h2 class="case-heading">Status You Can <span class="accent">Read At A Glance</span></h2>
 
-    <div class="rv-ri-columns rv-mt-48">
-      <!-- BEFORE mockup -->
-      <div class="rv-ri-mockup">
-        <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-03</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">flow-mtr-04</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">tc-reader-07</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">valve-ctrl-02</span><span class="rv-mock-row-status" style="color:#9e9b97">Disconnected</span><span class="rv-mock-row-ver">2.2.9</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">daq-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.3.1</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">igniter-ctrl-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
-        <div class="rv-mock-row"><span class="rv-mock-row-name">repeater-01</span><span class="rv-mock-row-status" style="color:#9e9b97">Connected</span><span class="rv-mock-row-ver">2.4.0</span></div>
-      </div>
-      <!-- AFTER mockup -->
-      <div class="rv-ri-mockup">
-        <div class="rv-mock-header">
-          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
-          <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
-        </div>
-        <div class="rv-mock-filter-bar">
-          <span class="rv-mock-search-icon">&#9906;</span>
-          <span class="rv-mock-chip">Filter &middot; 3</span>
-          <span class="rv-mock-search-text">Search&hellip;</span>
-        </div>
-        <div class="rv-fleet-stats">
-          <div class="rv-fleet-stat">
-            <div class="rv-fleet-stat-label">Deployment</div>
-            <div class="rv-fleet-stat-num">7 <span>/ 25 on latest</span></div>
-            <div class="rv-fleet-stat-sub">8 Available &nbsp;3 In Progress &nbsp;2 Failed</div>
-          </div>
-          <div class="rv-fleet-stat">
-            <div class="rv-fleet-stat-label">System Health</div>
-            <div class="rv-fleet-stat-num">14 <span>/ 20 online</span></div>
-            <div class="rv-fleet-stat-sub"><span style="color:#22c55e">&bull;</span> 14 Online &nbsp;<span style="color:#eab308">&bull;</span> 2 Unresponsive &nbsp;<span style="color:#ef4444">&bull;</span> 4 Offline</div>
-          </div>
-          <div class="rv-fleet-stat">
-            <div class="rv-fleet-stat-label">In Flight</div>
-            <div class="rv-fleet-stat-num">3 <span>updates</span></div>
-            <div class="rv-fleet-stat-sub">1 Installing &nbsp;1 Pending &nbsp;1 Waiting</div>
-          </div>
-          <div class="rv-fleet-stat">
-            <div class="rv-fleet-stat-label">Needs Attention</div>
-            <div class="rv-fleet-stat-num">6 <span>boxes</span></div>
-            <div class="rv-fleet-stat-sub">3 High CPU &nbsp;1 High RAM &nbsp;2 High Storage</div>
-          </div>
-        </div>
-        <div class="rv-fleet-tbl-wrap">
-          <table class="rv-fleet-tbl">
-            <thead><tr><th></th><th>Host</th><th>Customer</th><th>State</th><th>Last seen</th><th>Uptime</th><th>CPU</th><th>RAM</th><th>Storage</th><th>Error code</th><th>Update status</th><th>Version</th><th></th></tr></thead>
-            <tbody>
-              <tr><td></td><td class="rv-fleet-host">pt-ctrl-03</td><td>Impulse</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>2s ago</td><td>3d 4h</td><td>42%</td><td>61%</td><td class="rv-fleet-warn">92%</td><td>UPD-03</td><td>Failed &middot; download</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">flow-mtr-04</td><td>Impulse</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>12d 2h</td><td>38%</td><td>55%</td><td class="rv-fleet-warn">71%</td><td>UPD-04</td><td>Failed &middot; verify</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">repeater-01</td><td>Impulse</td><td><span class="rv-fleet-red">&bull; Offline</span></td><td>3h ago</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>NET-01</td><td>Unavailable &middot; offline</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">tc-reader-07</td><td>Impulse</td><td><span class="rv-fleet-red">&bull; Offline</span></td><td>3h ago</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>NET-01</td><td>Behind repeater-01</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">valve-ctrl-02</td><td>Impulse</td><td><span class="rv-fleet-red">&bull; Offline</span></td><td>3h ago</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>NET-01</td><td>Behind repeater-01</td><td>2.2.9 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">nav-ctrl-02</td><td>Astro Mechanica</td><td><span class="rv-fleet-red">&bull; Offline</span></td><td>26m ago</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>NET-01</td><td>Unavailable &middot; offline</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">tc-reader-02</td><td>Aalo Atomics</td><td><span class="rv-fleet-orange">&bull; Unresponsive</span></td><td>2m ago</td><td>41d 6h</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>SVC-02</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">daq-07</td><td>Aalo Atomics</td><td><span class="rv-fleet-orange">&bull; Unresponsive</span></td><td>4m ago</td><td>5d 3h</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>SVC-02</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">igniter-ctrl-01</td><td>Astro Mechanica</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>6d 11h</td><td>23%</td><td>30%</td><td>35%</td><td>LCK-09</td><td>Blocked &middot; hot_fire</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">daq-01</td><td>Radiant</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>21d 3h</td><td class="rv-fleet-warn">84%</td><td>48%</td><td>40%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">imu-11</td><td>Astro Mechanica</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>2d 9h</td><td>31%</td><td>44%</td><td>52%</td><td>&mdash;</td><td>Installing &middot; 18%</td><td>2.3.1 &rarr; 2.4.0*</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">rx-temp-05</td><td>Radiant</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>18d 7h</td><td>27%</td><td>39%</td><td>44%</td><td>&mdash;</td><td>Downloading &middot; 35%</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">rx-flow-02</td><td>Radiant</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>2s ago</td><td>9d 1h</td><td class="rv-fleet-warn">76%</td><td>58%</td><td>61%</td><td>&mdash;</td><td>Pending &middot; queued</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">htr-ctrl-03</td><td>Aalo Atomics</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>14d 5h</td><td>45%</td><td class="rv-fleet-warn">92%</td><td>57%</td><td>&mdash;</td><td>Pending &middot; queued</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">valve-ctrl-05</td><td>Impulse</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>5d 22h</td><td>33%</td><td>41%</td><td class="rv-fleet-warn">88%</td><td>&mdash;</td><td>Update available</td><td>2.3.1 &rarr; 2.4.0*</td><td class="td-link">Update</td></tr>
-              <tr><td></td><td class="rv-fleet-host">pump-ctrl-01</td><td>Aalo Atomics</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>3d 2h</td><td>17%</td><td>28%</td><td>20%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">gp-proxy-01</td><td>Radiant</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>42d 6h</td><td>12%</td><td>28%</td><td>13%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">thrust-daq-02</td><td>Impulse</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>7d 8h</td><td>44%</td><td>51%</td><td>47%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">lox-temp-01</td><td>Impulse</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>27d 1h</td><td>10%</td><td>33%</td><td>36%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-              <tr><td></td><td class="rv-fleet-host">combustor-daq-01</td><td>Astro Mechanica</td><td><span class="rv-fleet-green">&bull; Online</span></td><td>1s ago</td><td>11d 4h</td><td>18%</td><td>47%</td><td>49%</td><td>&mdash;</td><td>Up to date</td><td>latest&middot;2.4.0</td><td></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <div class="rv-ri-columns rv-ri-images rv-mt-48">
+      <img class="rv-ri-img" src="assets/revel/status-before.png" alt="Before: device list showing only Connected or Disconnected and a version">
+      <img class="rv-ri-img" src="assets/revel/status-after.png" alt="After: fleet dashboard with Online, Unresponsive and Offline states and update status">
     </div>
 
     <div class="rv-ri-columns rv-mt-48">
