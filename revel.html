@@ -348,13 +348,14 @@
     .rv-explorer-bar-ico { font-size: 11px; color: #9e9b97; }
     .rv-explorer-bar-placeholder { font-size: 11px; color: #6b6966; }
     .rv-explorer-bar-btn { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 3px; background: #2a2a2a; border: 1px solid rgba(255,255,255,0.14); font-size: 11px; color: #e8e6e3; }
-    .rv-ba-cards { display: grid; grid-template-columns: 487fr 125fr 485fr 70fr 330fr; gap: 0; margin-top: 56px; }
+    .rv-ba-cards { display: grid; grid-template-columns: 1fr 96px 1fr 64px 0.66fr; gap: 0; margin-top: 44px; padding: 0 28px; }
     .rv-ba-col { display: flex; flex-direction: column; gap: 0; grid-column: 1; }
     .rv-ba-col-after { grid-column: 3; }
     .rv-ba-card { position: relative; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; padding: 0 20px; height: 64px; display: flex; align-items: center; font-family: 'Inter', sans-serif; font-size: 18px; color: #9e9b97; margin-bottom: 18px; }
     .rv-ba-card-after { border-color: #5b7cf0; color: #e8e6e3; }
-    .rv-ba-card-after::after { content: ''; position: absolute; left: 100%; top: 50%; width: 68px; height: 1px; background: #5b7cf0; }
-    .rv-ba-card-after::before { content: ''; position: absolute; left: calc(100% + 60px); top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid #5b7cf0; }
+    .rv-ba-card-after::after { content: ''; position: absolute; left: 100%; top: 50%; width: 62px; height: 1px; background: #5b7cf0; }
+    .rv-ba-card-after::before { content: ''; position: absolute; left: calc(100% + 56px); top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid #5b7cf0; }
+    .rv-ba-card, .rv-ba-linked-title, .rv-ba-linked-desc { overflow-wrap: anywhere; }
     .rv-ba-note { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e9b97; margin: 6px 0 0; line-height: 1.5; }
     .rv-ba-linked { grid-column: 5; align-self: start; margin-top: 38px; height: 228px; background: #1a1a1a; border-radius: 2px; padding: 30px 22px; }
     .rv-ba-linked-title { font-family: 'Inter', sans-serif; font-size: 22px; color: #fff; font-weight: 700; line-height: 1.25; margin-bottom: 40px; }
@@ -462,6 +463,16 @@
     .rv-device-update-tbl td { font-size: 8px; color: #9e9b97; padding: 3px 6px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'Inter', sans-serif; }
     .rv-device-update-tbl .td-link { font-size: 7px; color: #3b82f6; }
 
+    @media (max-width: 1200px) {
+      .rv-ba-cards { grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 32px; padding: 0 24px; }
+      .rv-ba-col { grid-column: 1; }
+      .rv-ba-col-after { grid-column: 2; }
+      .rv-ba-card-after::before, .rv-ba-card-after::after { display: none; }
+      .rv-ba-card { font-size: 16px; height: 58px; }
+      .rv-ba-linked { grid-column: 1 / -1; margin-top: 0; height: auto; display: flex; align-items: center; gap: 32px; padding: 24px 28px; }
+      .rv-ba-linked-title { margin-bottom: 0; flex: 0 0 auto; }
+      .rv-ba-linked-desc br { display: none; }
+    }
     @media (max-width: 768px) {
       .rv-grid-3 { grid-template-columns: 1fr !important; }
       .rv-grid-2x3 { grid-template-columns: repeat(2, 1fr) !important; }
@@ -486,11 +497,9 @@
       .rv-mock-detail-row span:nth-child(n+4) { display: none; }
       .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
       .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
-      .rv-ba-cards { grid-template-columns: 1fr; padding: 0 16px; margin-top: 32px; }
+      .rv-ba-cards { grid-template-columns: 1fr; padding: 0 16px; margin-top: 32px; row-gap: 24px; }
       .rv-ba-col, .rv-ba-col-after, .rv-ba-linked { grid-column: auto; }
-      .rv-ba-card-after::before, .rv-ba-card-after::after { display: none; }
-      .rv-ba-col-after { margin-top: 24px; }
-      .rv-ba-linked { margin-top: 24px; height: auto; }
+      .rv-ba-linked { flex-direction: column; align-items: flex-start; gap: 12px; }
       .rv-kanban { grid-template-columns: 1fr; }
       .rv-kanban-cards-2col { grid-template-columns: 1fr 1fr; }
       .rv-hifi-stats { grid-template-columns: repeat(2, 1fr); }
@@ -1067,7 +1076,7 @@
         </div>
         <div class="rv-ba-linked">
           <div class="rv-ba-linked-title">Same filter,<br>applied to linked objects</div>
-          <p class="rv-ba-linked-desc">Save as an exploration or a list;<br>share by URL.</p>
+          <p class="rv-ba-linked-desc">Save as an exploration or a list; <br>share by URL.</p>
         </div>
       </div>
     </div>
