@@ -216,35 +216,6 @@
     .rv-token-op { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5a5754; }
     .rv-token-val { background: #3b82f6; padding: 10px 16px; border-radius: 0 6px 6px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #fff; }
     .rv-token-labels { display: flex; gap: 48px; font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; }
-    .rv-explorer-intro { display: grid; grid-template-columns: 1fr 520px; gap: 64px; align-items: start; }
-    .rv-token-card { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 24px 28px 26px; margin-top: 8px; }
-    .rv-token-legend { display: flex; gap: 22px; margin-bottom: 22px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b6966; }
-    .rv-token-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; box-sizing: border-box; }
-    .rv-token-legend .lf::before { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.35); }
-    .rv-token-legend .lo::before { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.15); }
-    .rv-token-legend .lv::before { background: #3b82f6; }
-    .rv-token-example { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .rv-token-example + .rv-token-example { margin-top: 14px; }
-    .rv-token-example .rv-token-row { margin-bottom: 0; }
-    .rv-token-caption { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6b6966; text-align: right; white-space: nowrap; }
-    .rv-fields-layout { display: grid; grid-template-columns: 380px 1fr; gap: 64px; align-items: start; }
-    .rv-fields-layout .rv-fields-grid { margin-top: 0; }
-    .rv-fields-stat { display: flex; align-items: baseline; gap: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 112px; line-height: 0.9; letter-spacing: 1px; color: #f4f1ec; }
-    .rv-fields-stat-dim { color: #4a4845; }
-    .rv-fields-stat-arrow { font-family: 'Inter', sans-serif; font-size: 44px; color: #5a5754; }
-    .rv-fields-stat-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #7f9ef3; margin-top: 14px; }
-    @media (max-width: 1200px) {
-      .rv-explorer-intro { grid-template-columns: 1fr; gap: 40px; }
-      .rv-token-card { max-width: 560px; }
-      .rv-fields-layout { grid-template-columns: 1fr; gap: 40px; }
-      .rv-fields-layout .rv-fields-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .rv-token-example { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .rv-token-caption { text-align: left; white-space: normal; }
-      .rv-fields-stat { font-size: 88px; }
-      .rv-fields-layout .rv-fields-grid { grid-template-columns: 1fr; }
-    }
 
     /* Explorer image */
     .rv-explorer-img { margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
@@ -1049,27 +1020,8 @@
       <span class="case-section-name">Object Explorer</span>
       <div class="case-section-line"></div>
     </div>
-    <div class="rv-explorer-intro">
-      <div>
-        <h2 class="case-heading">Field &middot; Operator &middot; <span class="accent">Value</span></h2>
-        <p class="case-body rv-mt-24">Every column is a field you can search or filter. Type a field, an operator and a value and it becomes an editable chip with a live count. Patterns borrowed from Palantir Foundry&rsquo;s Object Explorer and GitLab&rsquo;s filtered search.</p>
-      </div>
-      <div class="rv-token-card" aria-label="Anatomy of a search token">
-        <div class="rv-token-legend"><span class="lf">Field</span><span class="lo">Operator</span><span class="lv">Value</span></div>
-        <div class="rv-token-example">
-          <div class="rv-token-row"><span class="rv-token-field">state</span><span class="rv-token-op">:</span><span class="rv-token-val">offline</span></div>
-          <span class="rv-token-caption">boxes with no heartbeat</span>
-        </div>
-        <div class="rv-token-example">
-          <div class="rv-token-row"><span class="rv-token-field">cpu</span><span class="rv-token-op">&gt;</span><span class="rv-token-val">80%</span></div>
-          <span class="rv-token-caption">running hot right now</span>
-        </div>
-        <div class="rv-token-example">
-          <div class="rv-token-row"><span class="rv-token-field">customer</span><span class="rv-token-op">:</span><span class="rv-token-val">&quot;impulse&quot;</span></div>
-          <span class="rv-token-caption">one stand, every box</span>
-        </div>
-      </div>
-    </div>
+    <h2 class="case-heading">Field &middot; Operator &middot; <span class="accent">Value</span></h2>
+    <p class="case-body rv-mt-24">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry&rsquo;s Object Explorer and GitLab&rsquo;s filtered search.</p>
 
     <!-- Fleet Mockup + Before / After Comparison -->
     <div class="rv-explorer-wrap rv-mt-48">
@@ -1117,12 +1069,9 @@
     </div>
 
     <!-- 1 → 18 Fields -->
-    <div class="rv-fields-layout rv-mt-80">
-      <div class="rv-fields-side">
-        <div class="rv-fields-stat" aria-label="From 1 searchable field to 18"><span class="rv-fields-stat-dim">1</span><span class="rv-fields-stat-arrow">&rarr;</span><span class="accent">18</span></div>
-        <div class="rv-fields-stat-label">Searchable fields</div>
-        <p class="case-body rv-mt-24">Before, engineers could only search by host name. Object Explorer treats every column as a field, so the same search finds boxes by customer, version, state, resource use or error code.</p>
-      </div>
+    <div class="rv-mt-80">
+      <h3 class="case-heading rv-heading-sm">1 Field &rarr; <span class="accent">18</span></h3>
+      <p class="case-body rv-mt-24">Before, engineers could only search by host name. Object Explorer expands searchable fields to 18.</p>
       <div class="rv-fields-grid">
         <div class="rv-field-item">
           <span class="rv-field-name">Host name</span>
