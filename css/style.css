@@ -3906,14 +3906,3 @@ ul, ol { list-style: none; }
 .nav + .case-hero { margin-top: -104px; height: 100vh; z-index: 0; }
 .nav + .case-hero .case-hero-content { top: 484px; }
 @media (max-width: 1200px) { .nav + .case-hero { height: auto; min-height: 100vh; } }
-
-/* Screenkey Hi-Fi: web + mobile demos side by side */
-.sk-hifi-grid { margin-top: 64px; display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: stretch; }
-.sk-hifi-item { display: flex; flex-direction: column; min-width: 0; }
-.sk-hifi-frame { flex: 1; min-height: 0; border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.sk-hifi-frame video { max-width: 100%; max-height: 640px; width: auto; height: auto; display: block; border-radius: 12px; object-fit: contain; }
-.sk-hifi-label { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: #f5f2ed; margin: 24px 0 0; }
-@media (max-width: 900px) {
-  .sk-hifi-grid { grid-template-columns: 1fr; gap: 48px; }
-  .sk-hifi-frame video { max-height: 560px; }
-}
