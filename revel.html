@@ -921,77 +921,9 @@
     </div>
     <h2 class="case-heading">Fix It Yourself, <span class="accent">Without Waiting On Revel</span></h2>
 
-    <div class="rv-ri-columns rv-mt-48">
-      <!-- BEFORE mockup -->
-      <div class="rv-ri-mockup">
-        <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
-        <div class="rv-mock-dialog-wrap">
-          <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-03</span><span class="rv-mock-red">Error</span></div>
-          <div class="rv-mock-row"><span class="rv-mock-row-name">flow-mtr-04</span><span class="rv-mock-red">Error</span></div>
-          <div class="rv-mock-row"><span class="rv-mock-row-name">daq-01</span><span class="rv-mock-row-dim">&mdash;</span></div>
-          <div class="rv-mock-dialog">
-            <h4>Update failed</h4>
-            <p>Something went wrong.<br>Contact Revel support.</p>
-            <div class="rv-mock-dialog-btn">OK</div>
-          </div>
-        </div>
-      </div>
-      <!-- AFTER mockup -->
-      <div class="rv-ri-mockup">
-        <div class="rv-mock-header">
-          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
-          <div style="font-size:11px;color:#5a5754;cursor:pointer">&times;</div>
-        </div>
-        <div style="padding:6px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.06);font-family:'Inter',sans-serif;font-size:10px">
-          <span style="color:#7f9ef3;cursor:pointer">&#9664; pt-ctrl-03</span>
-          <span style="color:#5a5754">Fleet &rsaquo; pt-ctrl-03</span>
-        </div>
-        <div class="rv-mock-detail-tabs" style="display:flex;align-items:center">
-          <span>Status</span>
-          <span class="active">Updates</span>
-          <span>Audit Log</span>
-          <span style="flex:1"></span>
-          <span class="rv-mock-chip" style="margin-right:6px">All updates &middot; 8</span>
-          <span class="rv-mock-btn rv-mock-btn-blue">Update</span>
-        </div>
-        <div class="rv-device-split">
-          <div class="rv-device-details">
-            <div style="font-size:8px;color:#5a5754;text-transform:uppercase;letter-spacing:0.5px;font-family:'DM Mono',monospace;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:4px">Details</div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Bot ID</span><span class="rv-device-details-val">pt-ctrl-03</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Net ID</span><span class="rv-device-details-val">NET-TPSG-N412</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Customer</span><span class="rv-device-details-val">Impulse</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Site</span><span class="rv-device-details-val">Pad 1</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Role</span><span class="rv-device-details-val">Pressure &middot; Stand 2</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key"># workers</span><span class="rv-device-details-val">3</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Containers</span><span class="rv-device-details-val">6</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Agent</span><span class="rv-device-details-val">Fleet-agent 1.9.2</span></div>
-            <div class="rv-device-details-row"><span class="rv-device-details-key">Agent CA</span><span class="rv-device-details-val">Revel CA &middot; until Apr 2027</span></div>
-            <div style="margin-top:8px">
-              <div class="rv-mock-meter-label">CPU &nbsp; 42%</div>
-              <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:42%;background:#22c55e"></div></div>
-              <div class="rv-mock-meter-label">RAM &nbsp; 43%</div>
-              <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:43%;background:#22c55e"></div></div>
-              <div class="rv-mock-meter-label">Storage &nbsp; 87%</div>
-              <div class="rv-mock-meter"><div class="rv-mock-meter-fill" style="width:87%;background:#ef4444"></div></div>
-            </div>
-          </div>
-          <div class="rv-device-updates">
-            <table class="rv-device-update-tbl">
-              <thead><tr><th>ID</th><th>Started</th><th>Type</th><th>Version</th><th>Artifact</th><th>Triggered by</th><th>Result</th><th>Error code</th><th>Duration</th><th>Action</th></tr></thead>
-              <tbody>
-                <tr><td>8</td><td>11/28/2025, 09:12</td><td>Version</td><td>2.3.1 &rarr; 2.4.0</td><td>revel-box-2.4.0 &middot; sna52c-9f54c2</td><td>relliot-0916 &middot; staged</td><td class="rv-mock-red">Failed &middot; download</td><td class="rv-mock-red">UPD-03</td><td>in 5m</td><td class="td-link">Re-download</td></tr>
-                <tr><td>7</td><td>11/25/2025, 14:30</td><td>Certificate</td><td>&mdash;</td><td>agent-cert &middot; Revel CA</td><td>auto &middot; renew</td><td class="rv-mock-green">Completed</td><td>&mdash;</td><td>&mdash;</td><td class="td-link">View log</td></tr>
-                <tr><td>6</td><td>11/22/2025, 10:05</td><td>Version</td><td>2.3.0 &rarr; 2.3.1</td><td>revel-box-2.3.1 &middot; sna52c-b3de07</td><td>relliot-0432</td><td class="rv-mock-green">Verified</td><td>&mdash;</td><td>&mdash;</td><td class="td-link">View log</td></tr>
-                <tr><td>5</td><td>11/18/2025, 15:16</td><td>Config</td><td>&mdash;</td><td>stand-2 &middot; template &middot; cfg-16</td><td>e_worker</td><td class="rv-mock-green">Applied</td><td>&mdash;</td><td>&mdash;</td><td class="td-link">View log</td></tr>
-                <tr><td>4</td><td>11/15/2025, 08:47</td><td>Agent</td><td>1.9.1 &rarr; 1.9.2</td><td>Fleet-agent 1.9.2</td><td>auto &middot; agent</td><td class="rv-mock-green">Completed</td><td>&mdash;</td><td>23s</td><td class="td-link">View log</td></tr>
-                <tr><td>3</td><td>11/10/2025, 16:33</td><td>Version</td><td>2.2.8 &rarr; 2.3.0</td><td>revel-box-2.3.0 &middot; sna05c-6f05b2</td><td>relliot-0917 &middot; 1.3.timeout</td><td class="rv-mock-green">Verified</td><td>&mdash;</td><td>&mdash;</td><td class="td-link">View log</td></tr>
-                <tr><td>2</td><td>11/05/2025, 14:03</td><td>Version</td><td>2.2.6 &rarr; 2.2.8</td><td>revel-box-2.2.8 &middot; sna05c-9f65a2</td><td>auto &middot; verify</td><td class="rv-mock-green">Rolled back</td><td>UPD-04</td><td>in 47s</td><td class="td-link">View log</td></tr>
-                <tr><td>1</td><td>10/28/2025, 09:15</td><td>Version</td><td>2.2.5 &rarr; 2.2.6</td><td>revel-box-2.2.6 &middot; sna05c-77a5aa</td><td>relliot-0432</td><td class="rv-mock-green">Verified</td><td>&mdash;</td><td>&mdash;</td><td class="td-link">View log</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
+    <div class="rv-ri-columns rv-ri-images rv-mt-48">
+      <img class="rv-ri-img" src="assets/revel/fix-before.png" alt="Before: Update failed dialog that only says to contact Revel support">
+      <img class="rv-ri-img" src="assets/revel/fix-after.png" alt="After: box detail with error code, update history and a Re-download action">
     </div>
 
     <div class="rv-ri-columns rv-mt-48">
