@@ -130,22 +130,20 @@
     .rv-insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .rv-fields-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 32px; }
     .rv-states-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
-    .rv-flow-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 0; }
-    .rv-flow-step { background: #1a1a1a; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; position: relative; }
-    .rv-flow-step-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 600; margin-bottom: 8px; }
-    .rv-flow-step-desc { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; line-height: 1.6; }
-    .rv-flow-step.success { border-color: #22c55e; }
-    .rv-flow-step.fail { border-color: #ef4444; }
-    .rv-flow-row { display: flex; align-items: stretch; gap: 0; }
-    .rv-flow-row .rv-flow-step { flex: 1; }
-    .rv-flow-arrow { display: flex; align-items: center; justify-content: center; color: #5a5754; font-size: 18px; padding: 0 12px; flex-shrink: 0; }
-    .rv-flow-fail-branch { display: flex; flex-direction: column; align-items: flex-end; margin-top: 0; padding-right: 10%; }
-    .rv-flow-fail-line { width: 2px; height: 32px; background: rgba(255,255,255,0.1); margin-right: 120px; }
-    .rv-flow-fail-cards { display: flex; align-items: stretch; gap: 0; }
-    .rv-flow-fail-cards .rv-flow-step { min-width: 200px; }
-    .rv-flow-back-note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin-top: 16px; }
-    .rv-flow-fail-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
-    .rv-flow-fail-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 8px; grid-column: 1 / -1; }
+    .rv-flow-grid { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 52px; row-gap: 56px; }
+    .rv-flow-step { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 26px 18px; position: relative; min-height: 140px; }
+    .rv-flow-step-title { font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 600; margin-bottom: 12px; }
+    .rv-flow-step-desc { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e9b97; line-height: 1.5; }
+    .rv-flow-step.success { border: 2px solid #22c55e; }
+    .rv-flow-step.fail { border: 1px solid #ef6b6b; }
+    .rv-flow-next::after { content: ''; position: absolute; left: 100%; top: 50%; width: 52px; height: 1px; background: #6a6764; }
+    .rv-flow-next::before { content: ''; position: absolute; left: calc(100% + 44px); top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid #6a6764; }
+    .rv-flow-recover { grid-column: 3; grid-row: 2; }
+    .rv-flow-recover::after { content: ''; position: absolute; left: 100%; top: 50%; width: 52px; height: 1px; background: #ef6b6b; }
+    .rv-flow-recover::before { content: ''; position: absolute; left: calc(100% - 1px); top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 8px solid #ef6b6b; }
+    .rv-flow-failed { grid-column: 4; grid-row: 2; }
+    .rv-flow-failed::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 56px; background: #ef6b6b; }
+    .rv-flow-back-note { position: absolute; left: 18px; top: calc(100% + 16px); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6a6764; margin: 0; white-space: nowrap; }
     .rv-blockquote { margin-top: 48px; padding: 24px 32px; border-left: 3px solid #7f9ef3; background: rgba(127,158,243,0.06); border-radius: 0 12px 12px 0; }
     .rv-blockquote p { font-family: 'Inter', sans-serif; font-size: 18px; color: #c8c5c0; font-style: italic; line-height: 1.7; margin: 0; }
     .rv-blockquote cite { display: block; margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 12px; color: #5a5754; font-style: normal; }
@@ -159,16 +157,17 @@
     .rv-card-num { font-family: 'DM Mono', monospace; font-size: 11px; color: #7f9ef3; letter-spacing: 1.5px; }
     .rv-card-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 500; margin: 8px 0 4px; }
     .rv-card-quote { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5a5754; margin-bottom: 16px; }
-    .rv-pain-label { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .rv-opp-label { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; color: #7f9ef3; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .rv-pain-label { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #ef6b6b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .rv-opp-label { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #7f9ef3; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .rv-journey-grid-6 .rv-card-body { font-size: 18px; color: #c8c5c0; line-height: 1.4; margin: 0; }
     .rv-card-body { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; }
     .rv-card-body-mb { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; margin-bottom: 12px; }
 
     /* Insight cards */
     .rv-insight-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 24px; }
     .rv-insight-title { font-family: 'Inter', sans-serif; font-size: 18px; color: #fff; font-weight: 500; }
-    .rv-before-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #ef4444; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-    .rv-after-label { font-family: 'DM Mono', monospace; font-size: 10px; color: #22c55e; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .rv-before-label { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; color: #6b6966; text-transform: uppercase; margin-bottom: 16px; line-height: 1.2; }
+    .rv-after-label { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 700; color: #7f9ef3; text-transform: uppercase; margin-bottom: 16px; line-height: 1.2; }
     .rv-before-text { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin: 0; }
     .rv-after-text { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0; }
     .rv-insight-stack { display: flex; flex-direction: column; gap: 24px; }
@@ -184,9 +183,7 @@
     .rv-td-cat { color: #9e9b97; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
     .rv-td-accent { color: #7f9ef3; }
     .rv-td-muted { color: #9e9b97; }
-    .rv-td-code-red { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #ef4444; }
-    .rv-td-code-orange { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f97316; }
-    .rv-td-code-yellow { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #eab308; }
+    .rv-td-code-red, .rv-td-code-orange, .rv-td-code-yellow { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #e8e6e3; }
     .rv-table-wrap { overflow-x: auto; }
 
     /* Deploy cards */
@@ -195,6 +192,7 @@
     .rv-deploy-sub { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5a5754; margin: 0 0 24px; }
     .rv-deploy-list { list-style: none; padding: 0; margin: 0; }
     .rv-deploy-list li { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .rv-deploy-grid .rv-dark-card { background: #0e0e0e; border-radius: 4px; }
 
     /* Architecture diagram */
     .rv-arch-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
@@ -224,16 +222,17 @@
     .rv-explorer-img img { width: 100%; display: block; }
 
     /* Field items */
-    .rv-field-item { background: #141414; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .rv-field-item { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 2px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
     .rv-field-name { font-family: 'Inter', sans-serif; font-size: 13px; color: #c8c5c0; }
-    .rv-field-syntax { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7f9ef3; }
+    .rv-field-syntax { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7f9ef3; }
 
     /* Device states */
-    .rv-state-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-    .rv-state-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .rv-state-name { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-    .rv-state-desc { font-family: 'Inter', sans-serif; font-size: 14px; color: #c8c5c0; margin: 0 0 12px; }
-    .rv-state-action { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; margin: 0; }
+    .rv-states-grid .rv-dark-card-sm { background: #0e0e0e; border-radius: 4px; padding: 26px 24px; }
+    .rv-state-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .rv-state-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #e8e6e3 !important; }
+    .rv-state-name { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #e8e6e3 !important; }
+    .rv-state-desc { font-family: 'Inter', sans-serif; font-size: 15px; color: #c8c5c0; margin: 0 0 14px; }
+    .rv-state-action { font-family: 'DM Mono', monospace; font-size: 12px; color: #6b6966; margin: 0; }
 
     /* System signals */
     .rv-signal-title { font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 500; margin-bottom: 4px; }
@@ -278,29 +277,31 @@
     .rv-hifi-filter-chip { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 3px 8px; font-size: 10px; color: #c8c5c1; }
     .rv-hifi-search-text { color: #5a5754; font-size: 11px; }
     .rv-hifi-toolbar-right { display: flex; align-items: center; gap: 8px; }
-    .rv-hifi-toolbar-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 4px 10px; font-size: 10px; color: #c8c5c1; }
-    .rv-hifi-btn-blue { background: #3b82f6; border-color: #3b82f6; color: #fff; }
-    .rv-hifi-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .rv-hifi-stat-card { background: #111; padding: 14px 20px; }
-    .rv-hifi-stat-label { font-size: 10px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
-    .rv-hifi-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: #fff; line-height: 1; }
-    .rv-hifi-stat-num span { font-family: 'DM Mono', monospace; font-size: 11px; color: #5a5754; }
-    .rv-hifi-stat-sub { font-size: 9px; color: #5a5754; margin-top: 4px; }
+    .rv-hifi-toolbar-btn { background: #2a2a2a; border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 5px 12px; font-size: 12px; color: #e8e6e3; font-family: 'Inter', sans-serif; }
+    .rv-hifi-btn-blue { background: #2a2a2a; border-color: rgba(255,255,255,0.15); color: #fff; }
+    .rv-hifi-filter-chip { font-family: 'Inter', sans-serif; font-size: 12px; background: #2a2a2a; border-color: rgba(255,255,255,0.15); color: #e8e6e3; padding: 3px 10px; border-radius: 3px; }
+    .rv-hifi-search-text { font-size: 12px; font-family: 'Inter', sans-serif; }
+    .rv-hifi-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 16px 10px; }
+    .rv-hifi-stat-card { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 2px; padding: 18px 16px; }
+    .rv-hifi-stat-label { font-family: 'Inter', sans-serif; font-size: 12px; color: #6b6966; margin-bottom: 14px; }
+    .rv-hifi-stat-num { font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 400; color: #fff; line-height: 1; }
+    .rv-hifi-stat-num span { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #6b6966; }
+    .rv-hifi-stat-sub { font-family: 'Inter', sans-serif; font-size: 11px; color: #9e9b97; margin-top: 14px; }
     .rv-hifi-table-wrap { overflow-x: auto; }
     .rv-hifi-table { width: 100%; border-collapse: collapse; white-space: nowrap; }
-    .rv-hifi-table th { font-size: 9px; color: #5a5754; text-transform: uppercase; letter-spacing: 1px; padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 400; }
-    .rv-hifi-table td { font-size: 10px; padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); color: #9e9b97; }
-    .rv-hifi-host { color: #c8c5c1; }
-    .rv-hifi-chk { display: inline-block; width: 12px; height: 12px; border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; vertical-align: middle; }
+    .rv-hifi-table th { font-family: 'Inter', sans-serif; font-size: 12px; color: #9e9b97; padding: 9px 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.08); font-weight: 400; }
+    .rv-hifi-table td { font-size: 11px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,0.08); border-right: 1px solid rgba(255,255,255,0.08); color: #c8c5c1; }
+    .rv-hifi-table th:last-child, .rv-hifi-table td:last-child { border-right: none; text-align: right; }
+    .rv-hifi-table tr.rv-hifi-row-hl td { background: rgba(255,255,255,0.06); }
+    .rv-hifi-host { color: #e8e6e3; }
+    .rv-hifi-chk { display: inline-block; width: 12px; height: 12px; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; vertical-align: middle; }
     .rv-hifi-state-green { color: #22c55e; }
-    .rv-hifi-state-red { color: #ef4444; }
-    .rv-hifi-state-orange { color: #f97316; }
-    .rv-hifi-warn { color: #ef4444; }
-    .rv-hifi-action-btn { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 9px; background: rgba(255,255,255,0.06); color: #c8c5c1; border: 1px solid rgba(255,255,255,0.1); }
-    .rv-hifi-action-red { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.3); color: #ef4444; }
-    .rv-hifi-action-blue { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.3); color: #3b82f6; }
-    .rv-hifi-action-queued { background: rgba(234,179,8,0.1); border-color: rgba(234,179,8,0.2); color: #eab308; }
-    .rv-hifi-action-dim { opacity: 0.4; }
+    .rv-hifi-state-red { color: #9e9b97; }
+    .rv-hifi-state-orange { color: #ef4444; }
+    .rv-hifi-warn { color: #e0714a; }
+    .rv-hifi-action-btn { display: inline-block; padding: 4px 12px; border-radius: 2px; font-size: 11px; font-family: 'Inter', sans-serif; background: #e8e6e3; color: #111; border: 1px solid #e8e6e3; }
+    .rv-hifi-action-red { background: #e8e6e3; color: #111; border-color: #e8e6e3; }
+    .rv-hifi-action-blue, .rv-hifi-action-queued, .rv-hifi-action-dim { background: #1a1a1a; color: #5a5754; border-color: rgba(255,255,255,0.1); }
 
     /* Problem card border */
     .rv-problem-border { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; }
@@ -310,9 +311,11 @@
     .rv-mt-32 { margin-top: 32px; }
     .rv-mt-48 { margin-top: 48px; }
     .rv-mt-64 { margin-top: 64px; }
+    .rv-mt-80 { margin-top: 80px; }
 
     /* Heading size override */
     .rv-heading-sm { font-size: 32px; }
+    .impact-grid-v2 .stat-number { font-size: 60px; }
 
     /* Research list padding */
     .rv-research-list { padding: 0 16px; }
@@ -323,42 +326,49 @@
     .rv-grid-2x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
     /* Journey steps */
-    .rv-journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-    .rv-journey-step { background: #1e1c19; border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 15px; color: #c8c5c0; display: flex; align-items: center; gap: 12px; }
-    .rv-journey-step-num { font-family: 'DM Mono', monospace; font-size: 13px; color: #5a5754; }
-    .rv-emotion-graph { width: 100%; height: auto; max-height: 200px; }
-    .rv-journey-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; }
+    .rv-journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .rv-journey-step { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #e8e6e3; display: flex; align-items: center; gap: 14px; }
+    .rv-journey-step-num { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #e8e6e3; }
+    .rv-emotion-graph { width: 100%; height: auto; display: block; }
+    .rv-journey-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 
-    /* Before/After comparison cards */
-    .rv-ba-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 48px; }
-    .rv-ba-col { display: flex; flex-direction: column; gap: 0; }
-    .rv-ba-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 16px 20px; font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; margin-bottom: 12px; }
-    .rv-ba-card-after { border-color: rgba(59,130,246,0.3); color: #c8c5c0; }
-    .rv-ba-note { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a5754; margin-top: 8px; }
-    .rv-ba-linked { border: 1px dashed rgba(59,130,246,0.3); border-radius: 8px; padding: 20px; }
-    .rv-ba-linked-title { font-family: 'Inter', sans-serif; font-size: 16px; color: #fff; font-weight: 600; margin-bottom: 8px; }
-    .rv-ba-linked-desc { font-family: 'Inter', sans-serif; font-size: 13px; color: #9e9b97; }
-    .rv-ba-arrow { color: #7f9ef3; font-size: 16px; display: flex; align-items: center; padding: 0 8px; }
+    /* Object Explorer before/after */
+    .rv-explorer-wrap { border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; padding-bottom: 24px; }
+    .rv-explorer-nav { border: none; border-radius: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-ba-cards { display: grid; grid-template-columns: 487fr 125fr 485fr 70fr 330fr; gap: 0; margin-top: 56px; }
+    .rv-ba-col { display: flex; flex-direction: column; gap: 0; grid-column: 1; }
+    .rv-ba-col-after { grid-column: 3; }
+    .rv-ba-card { position: relative; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; padding: 0 20px; height: 64px; display: flex; align-items: center; font-family: 'Inter', sans-serif; font-size: 18px; color: #9e9b97; margin-bottom: 18px; }
+    .rv-ba-card-after { border-color: #5b7cf0; color: #e8e6e3; }
+    .rv-ba-card-after::after { content: ''; position: absolute; left: 100%; top: 50%; width: 68px; height: 1px; background: #5b7cf0; }
+    .rv-ba-card-after::before { content: ''; position: absolute; left: calc(100% + 60px); top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 8px solid #5b7cf0; }
+    .rv-ba-note { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9e9b97; margin: 6px 0 0; line-height: 1.5; }
+    .rv-ba-linked { grid-column: 5; align-self: start; margin-top: 38px; height: 228px; background: #1a1a1a; border-radius: 2px; padding: 30px 22px; }
+    .rv-ba-linked-title { font-family: 'Inter', sans-serif; font-size: 22px; color: #fff; font-weight: 700; line-height: 1.25; margin-bottom: 40px; }
+    .rv-ba-linked-desc { font-family: 'Inter', sans-serif; font-size: 17px; color: #9e9b97; line-height: 1.5; margin: 0; }
 
     /* Research insight sections */
-    .rv-ri-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .rv-ri-ps-label { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
-    .rv-ri-ps-text { font-family: 'Inter', sans-serif; font-size: 16px; color: #9e9b97; line-height: 1.6; margin: 0; }
+    .rv-ri-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .rv-ri-ps-label { font-family: 'Bebas Neue', sans-serif; font-size: 22px; font-weight: 400; color: #e8e6e3; letter-spacing: 2px; margin-bottom: 14px; }
+    .rv-ri-ps-text { font-family: 'Inter', sans-serif; font-size: 14px; color: #9e9b97; line-height: 1.6; margin: 0; }
 
     /* Before/after mockups */
-    .rv-ri-mockup { background: #111; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; }
-    .rv-mock-nav { display: flex; gap: 16px; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; font-size: 13px; }
-    .rv-mock-nav span { color: #5a5754; }
-    .rv-mock-nav span:first-child { color: #fff; font-weight: 500; }
-    .rv-mock-search-bar { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .rv-mock-search-icon { color: #5a5754; font-size: 14px; font-family: 'Inter', sans-serif; }
-    .rv-mock-search-text { font-family: 'Inter', sans-serif; font-size: 13px; color: #5a5754; flex: 1; }
-    .rv-mock-no-filter { font-family: 'DM Mono', monospace; font-size: 10px; color: #3a3835; }
-    .rv-mock-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.04); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-    .rv-mock-row-name { color: #c8c5c0; }
-    .rv-mock-row-dim { color: #3a3835; }
-    .rv-mock-row-status { font-size: 12px; }
-    .rv-mock-row-ver { font-size: 12px; color: #5a5754; }
+    .rv-ri-mockup { background: #0c0c0c; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; }
+    .rv-mock-nav { display: flex; gap: 24px; padding: 16px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+    .rv-mock-nav span { color: #8a8784; }
+    .rv-mock-nav span:first-child { color: #e8e6e3; }
+    .rv-mock-nav + .rv-mock-row { margin-top: 18px; }
+    .rv-mock-search-bar { display: flex; align-items: center; gap: 24px; padding: 18px 20px 14px; }
+    .rv-mock-search-pill { display: flex; align-items: center; gap: 12px; width: 52%; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 16px; }
+    .rv-mock-search-icon { color: #8a8784; font-size: 14px; font-family: 'Inter', sans-serif; }
+    .rv-mock-search-text { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8a8784; }
+    .rv-mock-no-filter { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #5a5754; }
+    .rv-mock-row { display: flex; justify-content: space-between; align-items: center; margin: 0 20px 8px; padding: 12px 16px; background: rgba(255,255,255,0.035); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+    .rv-mock-row-name { color: #e8e6e3; }
+    .rv-mock-row-dim { color: #4a4845; }
+    .rv-mock-row-status { font-size: 14px; }
+    .rv-mock-row-ver { font-size: 14px; color: #8a8784; }
+    .rv-mock-row .rv-mock-red { color: #8a8784; }
 
     /* After mockup - fleet table */
     .rv-mock-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -383,11 +393,12 @@
     .rv-mock-blue { color: #3b82f6; }
 
     /* Error dialog mockup */
-    .rv-mock-dialog-wrap { position: relative; min-height: 320px; }
-    .rv-mock-dialog { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); background: #e5e5e5; border-radius: 12px; padding: 24px; width: 220px; text-align: left; z-index: 2; }
-    .rv-mock-dialog h4 { font-family: 'Inter', sans-serif; font-size: 15px; color: #111; font-weight: 600; margin: 0 0 8px; }
-    .rv-mock-dialog p { font-family: 'Inter', sans-serif; font-size: 12px; color: #555; line-height: 1.4; margin: 0 0 16px; }
-    .rv-mock-dialog-btn { display: block; width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font-family: 'Inter', sans-serif; font-size: 13px; color: #111; text-align: center; }
+    .rv-mock-dialog-wrap { position: relative; min-height: 400px; }
+    .rv-mock-dialog { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); background: #1c1c1c; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 28px 24px 24px; width: 340px; text-align: left; z-index: 2; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .rv-mock-dialog h4 { font-family: 'Inter', sans-serif; font-size: 20px; color: #fff; font-weight: 600; margin: 0 0 14px; }
+    .rv-mock-dialog p { font-family: 'Inter', sans-serif; font-size: 15px; color: #9e9b97; line-height: 1.5; margin: 0 0 22px; }
+    .rv-mock-dialog-btn { display: inline-block; float: right; padding: 8px 40px; border-radius: 2px; background: #f2f0ec; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #111; text-align: center; }
+    .rv-mock-dialog::after { content: ''; display: block; clear: both; }
 
     /* Detail panel mockup */
     .rv-mock-detail-tabs { display: flex; gap: 12px; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; font-size: 11px; }
@@ -444,14 +455,10 @@
       .rv-insight-grid { grid-template-columns: 1fr; }
       .rv-fields-grid { grid-template-columns: repeat(2, 1fr); }
       .rv-states-grid { grid-template-columns: repeat(2, 1fr); }
-      .rv-flow-steps { grid-template-columns: 1fr; }
-      .rv-flow-row { flex-direction: column; }
-      .rv-flow-arrow { transform: rotate(90deg); padding: 8px 0; }
-      .rv-flow-fail-branch { align-items: center; padding-right: 0; }
-      .rv-flow-fail-line { margin-right: 0; }
-      .rv-flow-fail-cards { flex-direction: column; }
-      .rv-flow-fail-cards .rv-flow-arrow { transform: rotate(90deg); }
-      .rv-flow-fail-row { grid-template-columns: 1fr; }
+      .rv-flow-grid { grid-template-columns: 1fr; row-gap: 16px; }
+      .rv-flow-grid .rv-flow-step { grid-column: auto; grid-row: auto; min-height: 0; }
+      .rv-flow-step::before, .rv-flow-step::after { display: none; }
+      .rv-flow-back-note { position: static; margin-top: 12px; white-space: normal; }
       .sk-progress-bar { padding: 0 16px; }
       .sk-progress-nav { display: none; }
       .rv-blockquote { padding: 20px 24px; }
@@ -464,7 +471,11 @@
       .rv-mock-detail-row span:nth-child(n+4) { display: none; }
       .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
       .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
-      .rv-ba-cards { grid-template-columns: 1fr; }
+      .rv-ba-cards { grid-template-columns: 1fr; padding: 0 16px; margin-top: 32px; }
+      .rv-ba-col, .rv-ba-col-after, .rv-ba-linked { grid-column: auto; }
+      .rv-ba-card-after::before, .rv-ba-card-after::after { display: none; }
+      .rv-ba-col-after { margin-top: 24px; }
+      .rv-ba-linked { margin-top: 24px; height: auto; }
       .rv-kanban { grid-template-columns: 1fr; }
       .rv-kanban-cards-2col { grid-template-columns: 1fr 1fr; }
       .rv-hifi-stats { grid-template-columns: repeat(2, 1fr); }
@@ -694,20 +705,22 @@
 
     <!-- Emotion Line Graph -->
     <div class="rv-mt-48">
-      <svg class="rv-emotion-graph" viewBox="0 0 1000 200" preserveAspectRatio="xMidYMid meet">
-        <polyline points="40,50 200,160 400,100 600,100 800,100 960,30" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
-        <circle cx="40" cy="50" r="6" fill="#eab308"/>
-        <text x="40" y="35" fill="#eab308" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Neutral</text>
-        <circle cx="200" cy="160" r="6" fill="#ef4444"/>
-        <text x="200" y="185" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Frustrated</text>
-        <circle cx="400" cy="100" r="6" fill="#ef4444"/>
-        <text x="400" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
-        <circle cx="600" cy="100" r="6" fill="#ef4444"/>
-        <text x="600" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
-        <circle cx="800" cy="100" r="6" fill="#ef4444"/>
-        <text x="800" y="90" fill="#ef4444" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Stuck</text>
-        <circle cx="960" cy="30" r="6" fill="#22c55e"/>
-        <text x="960" y="18" fill="#22c55e" font-family="DM Mono, monospace" font-size="12" text-anchor="middle">Confident</text>
+      <svg class="rv-emotion-graph" viewBox="0 0 1800 206" preserveAspectRatio="xMidYMid meet">
+        <line x1="0" y1="88" x2="1800" y2="88" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <line x1="0" y1="205" x2="1800" y2="205" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+        <polyline points="132,88 445,160 752,122 1052,122 1352,122 1662,48" fill="none" stroke="#f4f1ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="132" cy="88" r="9" fill="#eab308"/>
+        <text x="132" y="66" fill="#eab308" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Neutral</text>
+        <circle cx="445" cy="160" r="9" fill="#ef6b6b"/>
+        <text x="470" y="138" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Frustrated</text>
+        <circle cx="752" cy="122" r="9" fill="#ef6b6b"/>
+        <text x="752" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
+        <circle cx="1052" cy="122" r="9" fill="#ef6b6b"/>
+        <text x="1052" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
+        <circle cx="1352" cy="122" r="9" fill="#ef6b6b"/>
+        <text x="1352" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
+        <circle cx="1662" cy="48" r="9" fill="#4ade80"/>
+        <text x="1662" y="26" fill="#4ade80" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Confident</text>
       </svg>
     </div>
 
@@ -742,7 +755,7 @@
     </div>
 
     <!-- Opportunity Row -->
-    <div class="rv-mt-32">
+    <div class="rv-mt-80">
       <div class="rv-journey-grid-6">
         <div>
           <div class="rv-opp-label">Opportunity</div>
@@ -859,8 +872,10 @@
       <div class="rv-ri-mockup">
         <div class="rv-mock-nav"><span>REVEL</span><span>Fleet</span><span>Deployments</span></div>
         <div class="rv-mock-search-bar">
-          <span class="rv-mock-search-icon">&#9906;</span>
-          <span class="rv-mock-search-text">Search host name&hellip; pt-ctrl</span>
+          <div class="rv-mock-search-pill">
+            <span class="rv-mock-search-icon">&#9906;</span>
+            <span class="rv-mock-search-text">Search host name&hellip; &nbsp; pt-ctrl</span>
+          </div>
           <span class="rv-mock-no-filter">No filters</span>
         </div>
         <div class="rv-mock-row"><span class="rv-mock-row-name">pt-ctrl-01</span><span class="rv-mock-row-dim">&mdash;</span><span class="rv-mock-row-dim">&mdash;</span></div>
@@ -1183,47 +1198,37 @@
     </div>
 
     <!-- Flow Diagram -->
-    <div class="rv-mt-64">
-      <div class="rv-flow-row">
-        <div class="rv-flow-step">
+    <div class="rv-mt-48">
+      <div class="rv-flow-grid">
+        <div class="rv-flow-step rv-flow-next">
           <div class="rv-flow-step-title">Fleet dashboard</div>
           <div class="rv-flow-step-desc">status counts<br>global search</div>
         </div>
-        <div class="rv-flow-arrow">&rarr;</div>
-        <div class="rv-flow-step">
+        <div class="rv-flow-step rv-flow-next">
           <div class="rv-flow-step-title">Box drawer</div>
           <div class="rv-flow-step-desc">state &middot; disk &middot; version &middot; logs</div>
         </div>
-        <div class="rv-flow-arrow">&rarr;</div>
-        <div class="rv-flow-step">
+        <div class="rv-flow-step rv-flow-next">
           <div class="rv-flow-step-title">Start update</div>
           <div class="rv-flow-step-desc">one box or<br>all eligible</div>
         </div>
-        <div class="rv-flow-arrow">&rarr;</div>
-        <div class="rv-flow-step" id="rv-track-status">
+        <div class="rv-flow-step rv-flow-next" id="rv-track-status">
           <div class="rv-flow-step-title">Track status</div>
           <div class="rv-flow-step-desc">Pending &rarr; Running<br>&rarr; Verify</div>
         </div>
-        <div class="rv-flow-arrow">&rarr;</div>
         <div class="rv-flow-step success">
           <div class="rv-flow-step-title">Updated &check;</div>
           <div class="rv-flow-step-desc">back to fleet</div>
         </div>
-      </div>
-      <div class="rv-flow-fail-branch">
-        <div class="rv-flow-fail-line"></div>
-        <div class="rv-flow-fail-cards">
-          <div class="rv-flow-step">
-            <div class="rv-flow-step-title">Recover</div>
-            <div class="rv-flow-step-desc">Re-download &middot; Retry<br>Roll back</div>
-          </div>
-          <div class="rv-flow-arrow">&larr;</div>
-          <div class="rv-flow-step fail">
-            <div class="rv-flow-step-title">Failed</div>
-            <div class="rv-flow-step-desc">UPD-03 &middot; step + reason</div>
-          </div>
+        <div class="rv-flow-step rv-flow-recover">
+          <div class="rv-flow-step-title">Recover</div>
+          <div class="rv-flow-step-desc">Re-download &middot; Retry<br>Roll back</div>
+          <p class="rv-flow-back-note">then back to Track status</p>
         </div>
-        <p class="rv-flow-back-note">then back to Track status</p>
+        <div class="rv-flow-step fail rv-flow-failed">
+          <div class="rv-flow-step-title">Failed</div>
+          <div class="rv-flow-step-desc">UPD-03 &middot; step + reason</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1238,45 +1243,44 @@
     <h2 class="case-heading">Field &middot; Operator &middot; <span class="accent">Value</span></h2>
     <p class="case-body rv-mt-24">Every column is a field you can search or filter. Patterns borrowed from Palantir Foundry&rsquo;s Object Explorer and GitLab&rsquo;s filtered search.</p>
 
-    <!-- Fleet Mockup -->
-    <div class="rv-ri-mockup rv-mt-48">
-      <div class="rv-mock-header">
-        <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
-        <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
+    <!-- Fleet Mockup + Before / After Comparison -->
+    <div class="rv-explorer-wrap rv-mt-48">
+      <div class="rv-ri-mockup rv-explorer-nav">
+        <div class="rv-mock-header">
+          <div class="rv-mock-logo">&#9670; REVEL <span>Fleet</span></div>
+          <div class="rv-mock-actions"><span class="rv-mock-btn">Column Filter</span><span class="rv-mock-btn rv-mock-btn-blue">Update</span></div>
+        </div>
+        <div class="rv-mock-filter-bar">
+          <span class="rv-mock-search-icon">&#9906;</span>
+          <span class="rv-mock-chip">Filter &middot; 1</span>
+          <span class="rv-mock-search-text">Search&hellip;</span>
+        </div>
       </div>
-      <div class="rv-mock-filter-bar">
-        <span class="rv-mock-search-icon">&#9906;</span>
-        <span class="rv-mock-chip">Filter &middot; 1</span>
-        <span class="rv-mock-search-text">Search&hellip;</span>
-      </div>
-    </div>
 
-    <!-- Before / After Comparison -->
-    <div class="rv-ba-cards">
-      <div class="rv-ba-col">
-        <div class="rv-before-label rv-mt-48">Before</div>
-        <div class="rv-ba-card">Fleet page &middot; host name only</div>
-        <div class="rv-ba-card">Deployment page &middot; own filter</div>
-        <div class="rv-ba-card">Audit log &middot; separate search</div>
-        <p class="rv-ba-note">Filters reset when switching pages</p>
-      </div>
-      <div class="rv-ba-col">
-        <div class="rv-after-label rv-mt-48">After</div>
-        <div class="rv-ba-card rv-ba-card-after">Fleet &middot; shows hosts <span class="rv-ba-arrow">&rarr;</span></div>
-        <div class="rv-ba-card rv-ba-card-after">Deployments &middot; shows deployments <span class="rv-ba-arrow">&rarr;</span></div>
-        <div class="rv-ba-card rv-ba-card-after">Audit log &middot; shows events <span class="rv-ba-arrow">&rarr;</span></div>
-        <p class="rv-ba-note" style="color:#9e9b97">10 fields in the live prototype: host, customer, state, status, version, error code, CPU, RAM, storage and last seen</p>
-      </div>
-      <div class="rv-ba-col" style="display:flex;align-items:center;justify-content:center;">
+      <div class="rv-ba-cards">
+        <div class="rv-ba-col">
+          <div class="rv-before-label">Before</div>
+          <div class="rv-ba-card">Fleet page &middot; host name only</div>
+          <div class="rv-ba-card">Deployment page &middot; own filter</div>
+          <div class="rv-ba-card">Audit log &middot; separate search</div>
+          <p class="rv-ba-note">Filters reset when switching pages</p>
+        </div>
+        <div class="rv-ba-col rv-ba-col-after">
+          <div class="rv-after-label">After</div>
+          <div class="rv-ba-card rv-ba-card-after">Fleet &middot; shows hosts</div>
+          <div class="rv-ba-card rv-ba-card-after">Deployments &middot; shows deployments</div>
+          <div class="rv-ba-card rv-ba-card-after">Audit log &middot; shows events</div>
+          <p class="rv-ba-note">10 fields in the live prototype: host, customer, state, status, version, error code, CPU, RAM, storage and last seen</p>
+        </div>
         <div class="rv-ba-linked">
           <div class="rv-ba-linked-title">Same filter,<br>applied to linked objects</div>
-          <p class="rv-ba-linked-desc">Save as an exploration or a list; share by URL.</p>
+          <p class="rv-ba-linked-desc">Save as an exploration or a list;<br>share by URL.</p>
         </div>
       </div>
     </div>
 
     <!-- 1 → 18 Fields -->
-    <div class="rv-mt-48">
+    <div class="rv-mt-80">
       <h3 class="case-heading rv-heading-sm">1 Field &rarr; <span class="accent">18</span></h3>
       <p class="case-body rv-mt-24">Before, engineers could only search by host name. Object Explorer expands searchable fields to 18.</p>
       <div class="rv-fields-grid">
@@ -1643,7 +1647,7 @@
                 <td>NET-01</td>
                 <td>Behind repeater-01</td>
                 <td>2.3.1 &rarr; 2.4.0*</td>
-                <td><span class="rv-hifi-action-btn">Update</span></td>
+                <td><span class="rv-hifi-action-btn rv-hifi-action-dim">Update</span></td>
               </tr>
               <tr>
                 <td><span class="rv-hifi-chk"></span></td>
@@ -1658,9 +1662,9 @@
                 <td>NET-01</td>
                 <td>Behind repeater-01</td>
                 <td>2.2.9 &rarr; 2.4.0*</td>
-                <td><span class="rv-hifi-action-btn">Update</span></td>
+                <td><span class="rv-hifi-action-btn rv-hifi-action-dim">Update</span></td>
               </tr>
-              <tr>
+              <tr class="rv-hifi-row-hl">
                 <td><span class="rv-hifi-chk"></span></td>
                 <td class="rv-hifi-host">nav-ctrl-02</td>
                 <td>Astro Mechanica</td>
