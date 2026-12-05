@@ -3906,7 +3906,3 @@ ul, ol { list-style: none; }
 .nav + .case-hero { margin-top: -104px; height: 100vh; z-index: 0; }
 .nav + .case-hero .case-hero-content { top: 484px; }
 @media (max-width: 1200px) { .nav + .case-hero { height: auto; min-height: 100vh; } }
-
-/* Screenkey tile: artwork is baked slightly right/low in the image; recenter it */
-.tile[href="screenkey.html"] > img { transform: scale(1.06) translate(0, -3.5%); }
-.tile[href="screenkey.html"]:hover > img { transform: scale(1.09) translate(0, -3.5%); }
