@@ -669,7 +669,7 @@ ul, ol { list-style: none; }
 .tile-title img { display: block; width: auto; max-width: 70%; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5)); }
 /* equal optical area (~5,500px²) so no logo outweighs another */
 .tile-title--revel img { height: 28px; }
-.tile-title--screenkey img { height: 32px; }
+.tile-title--screenkey img { height: 44px; }
 .tile-title--kino img { height: 44px; }
 .tile-title--odk img { height: 35px; }
 .tile-title--informxr img { height: 33px; }
@@ -3906,3 +3906,7 @@ ul, ol { list-style: none; }
 .nav + .case-hero { margin-top: -104px; height: 100vh; z-index: 0; }
 .nav + .case-hero .case-hero-content { top: 484px; }
 @media (max-width: 1200px) { .nav + .case-hero { height: auto; min-height: 100vh; } }
+
+/* Screenkey tile: artwork is baked slightly right/low in the image; recenter it */
+.tile[href="screenkey.html"] > img { transform: scale(1.06) translate(0, -3.5%); }
+.tile[href="screenkey.html"]:hover > img { transform: scale(1.09) translate(0, -3.5%); }
