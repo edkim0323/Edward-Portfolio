@@ -262,8 +262,8 @@
     .rv-kanban-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
     /* Hi-Fi Fleet Dashboard Mockup */
-    .rv-hifi-wrap { border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; overflow: hidden; background: #0c0c0c; padding: 24px; }
-    .rv-hifi-video { width: 100%; height: auto; display: block; aspect-ratio: 1440 / 900; border-radius: 12px; background: #000; }
+    .rv-hifi-wrap { border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; background: #000; padding: 0; }
+    .rv-hifi-video { width: 100%; height: auto; max-width: 100%; display: block; object-fit: contain; background: #000; }
     .rv-hifi-mockup { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); font-family: 'DM Mono', 'JetBrains Mono', monospace; font-size: 11px; color: #c8c5c1; }
     .rv-hifi-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .rv-hifi-nav-left { display: flex; align-items: center; gap: 16px; }
@@ -335,7 +335,19 @@
 
     /* Object Explorer before/after */
     .rv-explorer-wrap { border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; padding-bottom: 24px; }
-    .rv-explorer-nav-img { width: 100%; height: auto; display: block; }
+    .rv-explorer-bar { background: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,0.06); font-family: 'Inter', sans-serif; color: #e8e6e3; }
+    .rv-explorer-bar-nav { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .rv-explorer-bar-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .rv-explorer-bar-right { display: flex; align-items: center; gap: 6px; }
+    .rv-explorer-bar-logo { height: 11px; width: auto; display: block; }
+    .rv-explorer-bar-tab { font-size: 11px; color: #fff; line-height: 30px; border-bottom: 2px solid #5b7cf0; }
+    .rv-explorer-bar-user { color: #6b6966; }
+    .rv-explorer-bar-tools { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 12px; background: #0f0f0f; }
+    .rv-explorer-bar-search { color: #6b6966; }
+    .rv-explorer-bar-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 3px; background: #2a2a2a; border: 1px solid rgba(255,255,255,0.12); font-size: 11px; color: #e8e6e3; }
+    .rv-explorer-bar-ico { font-size: 11px; color: #9e9b97; }
+    .rv-explorer-bar-placeholder { font-size: 11px; color: #6b6966; }
+    .rv-explorer-bar-btn { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 3px; background: #2a2a2a; border: 1px solid rgba(255,255,255,0.14); font-size: 11px; color: #e8e6e3; }
     .rv-ba-cards { display: grid; grid-template-columns: 487fr 125fr 485fr 70fr 330fr; gap: 0; margin-top: 56px; }
     .rv-ba-col { display: flex; flex-direction: column; gap: 0; grid-column: 1; }
     .rv-ba-col-after { grid-column: 3; }
@@ -1017,7 +1029,26 @@
 
     <!-- Fleet Mockup + Before / After Comparison -->
     <div class="rv-explorer-wrap rv-mt-48">
-      <img class="rv-explorer-nav-img" src="assets/revel/explorer-nav.webp" alt="Revel Fleet toolbar with one active filter and the Column Filter and Update buttons">
+      <div class="rv-explorer-bar" role="img" aria-label="Revel Fleet toolbar with one active filter and the Column Filter and Update buttons">
+        <div class="rv-explorer-bar-nav">
+          <div class="rv-explorer-bar-left">
+            <img class="rv-explorer-bar-logo" src="assets/revel/revel-logo-new.png" alt="">
+            <span class="rv-explorer-bar-tab">Fleet</span>
+          </div>
+          <svg class="rv-explorer-bar-user" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="rv-explorer-bar-tools">
+          <div class="rv-explorer-bar-left">
+            <svg class="rv-explorer-bar-search" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span class="rv-explorer-bar-chip">Filter <span class="rv-explorer-bar-ico">&#8801;</span> 1</span>
+            <span class="rv-explorer-bar-placeholder">Search</span>
+          </div>
+          <div class="rv-explorer-bar-right">
+            <span class="rv-explorer-bar-btn">Column Filter <span class="rv-explorer-bar-ico">&#8801;</span></span>
+            <span class="rv-explorer-bar-btn">Update</span>
+          </div>
+        </div>
+      </div>
 
       <div class="rv-ba-cards">
         <div class="rv-ba-col">
@@ -1284,7 +1315,7 @@
 
     <!-- Hi-Fi Fleet Dashboard Mockup -->
     <div class="rv-hifi-wrap rv-mt-48">
-      <video class="rv-hifi-video" src="assets/revel/revel-flows.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Revel Fleet end-to-end production flow"></video>
+      <video class="rv-hifi-video" src="assets/revel/revel-flows.mp4" width="1440" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Revel Fleet end-to-end production flow"></video>
     </div>
   </section>
 
