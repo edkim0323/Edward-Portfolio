@@ -338,31 +338,24 @@
     .rv-emotion-graph text { font-family: 'JetBrains Mono', 'DM Mono', monospace; font-size: 13px; opacity: 0.55; transition: opacity 0.25s ease; }
     .rv-jm-pt { cursor: pointer; }
     .rv-jm-pt line { stroke: rgba(255,255,255,0.22); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0; transition: opacity 0.25s ease; }
-    .rv-jm-ring { fill: none; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .rv-jm-ring { fill: none; stroke-width: 2; opacity: 0; }
     .rv-jm-dot-pt { opacity: 0.55; transition: opacity 0.25s ease, r 0.25s ease; }
     .rv-jm-hit { fill: transparent; }
     .rv-jm-pt:hover .rv-jm-dot-pt, .rv-jm-pt:hover text { opacity: 1; }
     .rv-jm-pt.is-active line { opacity: 1; }
     .rv-jm-pt.is-active .rv-jm-dot-pt, .rv-jm-pt.is-active text { opacity: 1; }
     .rv-jm-pt.is-active .rv-jm-ring { opacity: 1; animation: rvRing 1.8s ease-out infinite; }
-    @keyframes rvRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
-    .rv-jm-detail { margin-top: 40px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 32px 36px 28px; }
-    .rv-jm-detail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .rv-jm-detail-step { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b6966; margin-bottom: 10px; }
-    .rv-jm-detail-title { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; color: #f4f1ec; margin: 0; font-weight: 400; }
-    .rv-jm-mood { font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
-    .rv-jm-detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 24px; }
-    .rv-jm-text { font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.4; color: #e8e6e3; margin: 0; }
-    .rv-jm-detail.is-swap .rv-jm-text, .rv-jm-detail.is-swap .rv-jm-detail-title, .rv-jm-detail.is-swap .rv-jm-mood { animation: rvSwap 0.4s ease both; }
-    @keyframes rvSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .rv-jm-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
-    .rv-jm-arrow { appearance: none; -webkit-appearance: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #e8e6e3; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s ease, background 0.2s ease; }
-    .rv-jm-arrow:hover { border-color: #e8e6e3; background: rgba(255,255,255,0.05); }
-    .rv-jm-arrow:focus-visible { outline: 2px solid #7f9ef3; outline-offset: 2px; }
-    .rv-jm-dots { display: flex; gap: 8px; }
-    .rv-jm-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: background 0.25s ease, transform 0.25s ease; }
-    .rv-jm-dot.is-active { background: #e8e6e3; transform: scale(1.3); }
-    @media (prefers-reduced-motion: reduce) { .rv-jm-pt.is-active .rv-jm-ring { animation: none; } .rv-jm-detail.is-swap .rv-jm-text, .rv-jm-detail.is-swap .rv-jm-detail-title, .rv-jm-detail.is-swap .rv-jm-mood { animation: none; } .rv-journey-step.is-active { transform: none; } }
+    @keyframes rvRing { 0% { r: 11; opacity: 0.9; } 100% { r: 28; opacity: 0; } }
+    .rv-jm-grid { cursor: default; }
+    .rv-jm-pain { margin-top: 44px; }
+    .rv-jm-opp { margin-top: 48px; }
+    .rv-jm-cell { cursor: pointer; opacity: 0.4; transition: opacity 0.3s ease, transform 0.3s ease; border-top: 1px solid transparent; padding-top: 14px; }
+    .rv-jm-cell:hover { opacity: 0.75; }
+    .rv-jm-cell.is-active { opacity: 1; transform: translateY(-2px); }
+    .rv-jm-pain .rv-jm-cell.is-active { border-top-color: #ef6b6b; }
+    .rv-jm-opp .rv-jm-cell.is-active { border-top-color: #7f9ef3; }
+    .rv-jm-cell.is-active .rv-card-body { color: #ffffff; }
+    @media (prefers-reduced-motion: reduce) { .rv-jm-pt.is-active .rv-jm-ring { animation: none; } .rv-journey-step.is-active, .rv-jm-cell.is-active { transform: none; } }
     .rv-journey-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 
     /* Object Explorer before/after */
@@ -530,10 +523,7 @@
       .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
       .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
       .rv-emotion-graph text { font-size: 22px; }
-      .rv-jm-detail { padding: 24px 22px 22px; }
-      .rv-jm-detail-cols { grid-template-columns: 1fr; gap: 24px; }
-      .rv-jm-detail-title { font-size: 32px; }
-      .rv-jm-text { font-size: 17px; }
+      .rv-jm-grid .rv-card-body { font-size: 16px; }
       .rv-ba-cards { grid-template-columns: 1fr; padding: 0 16px; margin-top: 32px; row-gap: 24px; }
       .rv-ba-col, .rv-ba-col-after, .rv-ba-linked { grid-column: auto; }
       .rv-ba-linked { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -788,29 +778,21 @@
         </svg>
       </div>
 
-      <div class="rv-jm-detail" role="tabpanel" aria-live="polite">
-        <div class="rv-jm-detail-head">
-          <div>
-            <div class="rv-jm-detail-step" data-jm="step">Step 1 of 6</div>
-            <h3 class="rv-jm-detail-title" data-jm="title">Prep</h3>
-          </div>
-          <span class="rv-jm-mood" data-jm="mood">Neutral</span>
-        </div>
-        <div class="rv-jm-detail-cols">
-          <div>
-            <div class="rv-pain-label">Pain</div>
-            <p class="rv-jm-text" data-jm="pain">No summary of stand health</p>
-          </div>
-          <div>
-            <div class="rv-opp-label">Opportunity</div>
-            <p class="rv-jm-text" data-jm="opp">Status counts at the top</p>
-          </div>
-        </div>
-        <div class="rv-jm-nav">
-          <button type="button" class="rv-jm-arrow" data-jm="prev" aria-label="Previous step">&larr;</button>
-          <div class="rv-jm-dots" aria-hidden="true"><i class="rv-jm-dot is-active"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i></div>
-          <button type="button" class="rv-jm-arrow" data-jm="next" aria-label="Next step">&rarr;</button>
-        </div>
+      <div class="rv-journey-grid-6 rv-jm-grid rv-jm-pain">
+        <div class="rv-jm-cell" data-step="0"><div class="rv-pain-label">Pain</div><p class="rv-card-body">No summary of stand health</p></div>
+        <div class="rv-jm-cell" data-step="1"><div class="rv-pain-label">Pain</div><p class="rv-card-body">Search only by host name</p></div>
+        <div class="rv-jm-cell" data-step="2"><div class="rv-pain-label">Pain</div><p class="rv-card-body">Offline vs stuck look alike</p></div>
+        <div class="rv-jm-cell" data-step="3"><div class="rv-pain-label">Pain</div><p class="rv-card-body">Can&rsquo;t see what can update</p></div>
+        <div class="rv-jm-cell" data-step="4"><div class="rv-pain-label">Pain</div><p class="rv-card-body">One update at a time; no bulk update</p></div>
+        <div class="rv-jm-cell" data-step="5"><div class="rv-pain-label">Pain</div><p class="rv-card-body">No record of what changed</p></div>
+      </div>
+      <div class="rv-journey-grid-6 rv-jm-grid rv-jm-opp">
+        <div class="rv-jm-cell" data-step="0"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Status counts at the top</p></div>
+        <div class="rv-jm-cell" data-step="1"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Search any column; tokens</p></div>
+        <div class="rv-jm-cell" data-step="2"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Heartbeat-based states</p></div>
+        <div class="rv-jm-cell" data-step="3"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Current &rarr; latest + eligibility</p></div>
+        <div class="rv-jm-cell" data-step="4"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Bulk, staged, rollback</p></div>
+        <div class="rv-jm-cell" data-step="5"><div class="rv-opp-label">Opportunity</div><p class="rv-card-body">Summary + audit log</p></div>
       </div>
     </div>
   </section>
@@ -1432,33 +1414,22 @@
       ];
       var btns = root.querySelectorAll('.rv-journey-step');
       var pts = root.querySelectorAll('.rv-jm-pt');
-      var dots = root.querySelectorAll('.rv-jm-dot');
-      var panel = root.querySelector('.rv-jm-detail');
-      var out = {};
-      root.querySelectorAll('[data-jm]').forEach(function (el) { out[el.getAttribute('data-jm')] = el; });
+      var cells = root.querySelectorAll('.rv-jm-cell');
       var current = 0, timer = null, touched = false, inView = false;
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       function show(n) {
         current = (n + steps.length) % steps.length;
-        var s = steps[current];
         btns.forEach(function (b, k) { b.classList.toggle('is-active', k === current); b.setAttribute('aria-selected', k === current ? 'true' : 'false'); b.tabIndex = k === current ? 0 : -1; });
         pts.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
-        dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
-        panel.classList.remove('is-swap'); void panel.offsetWidth; panel.classList.add('is-swap');
-        out.step.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
-        out.title.textContent = s.name;
-        out.mood.textContent = s.mood; out.mood.style.color = s.color;
-        out.pain.textContent = s.pain;
-        out.opp.textContent = s.opp;
+        cells.forEach(function (c) { c.classList.toggle('is-active', Number(c.getAttribute('data-step')) === current); });
       }
       function stop() { touched = true; if (timer) { clearInterval(timer); timer = null; } }
       function start() { if (touched || reduce || timer || !inView) return; timer = setInterval(function () { show(current + 1); }, 3200); }
 
       btns.forEach(function (b, k) { b.addEventListener('click', function () { stop(); show(k); }); });
       pts.forEach(function (p, k) { p.addEventListener('click', function () { stop(); show(k); }); });
-      out.prev.addEventListener('click', function () { stop(); show(current - 1); });
-      out.next.addEventListener('click', function () { stop(); show(current + 1); });
+      cells.forEach(function (c) { c.addEventListener('click', function () { stop(); show(Number(c.getAttribute('data-step'))); }); });
       root.querySelector('.rv-journey-steps').addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stop(); show(current + 1); btns[current].focus(); }
         if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stop(); show(current - 1); btns[current].focus(); }
