@@ -262,8 +262,8 @@
     .rv-kanban-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
     /* Hi-Fi Fleet Dashboard Mockup */
-    .rv-hifi-wrap { position: relative; width: 100%; max-width: 100%; height: 0; padding: 0 0 62.5%; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; overflow: hidden; background: #000; box-sizing: border-box; }
-    .rv-hifi-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; display: block; object-fit: contain; object-position: center; background: #000; transform: none; }
+    .rv-hifi-wrap { width: 100%; border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #0c0c0c; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .rv-hifi-video { max-width: 100%; max-height: 864px; width: auto; height: auto; display: block; object-fit: contain; }
     .rv-hifi-mockup { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); font-family: 'DM Mono', 'JetBrains Mono', monospace; font-size: 11px; color: #c8c5c1; }
     .rv-hifi-nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .rv-hifi-nav-left { display: flex; align-items: center; gap: 16px; }
@@ -318,8 +318,16 @@
     .rv-heading-sm { font-size: 32px; }
     .impact-grid-v2 .stat-number { font-size: 60px; }
 
-    /* Research list padding */
-    .rv-research-list { padding: 0 16px; }
+    /* Research inputs */
+    .rv-research-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .rv-research-card { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 26px 22px 24px; display: flex; flex-direction: column; min-width: 0; transition: border-color 0.25s ease, transform 0.25s ease; }
+    .rv-research-card:hover { border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+    .rv-research-card-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7f9ef3; letter-spacing: 1px; margin-bottom: 18px; }
+    .rv-research-card-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px; text-transform: uppercase; color: #f4f1ec; line-height: 1.1; margin-bottom: 10px; }
+    .rv-research-card-desc { font-family: 'Inter', sans-serif; font-weight: 300; font-size: 14px; line-height: 1.55; color: #c8c5c0; margin: 0; }
+    @media (max-width: 1200px) { .rv-research-grid { grid-template-columns: repeat(3, 1fr); } .rv-research-card:nth-child(4) { grid-column: 1 / 3; } .rv-research-card:nth-child(5) { grid-column: 3 / 4; } }
+    @media (max-width: 768px) { .rv-research-grid { grid-template-columns: 1fr 1fr; } .rv-research-card:nth-child(4) { grid-column: auto; } .rv-research-card:nth-child(5) { grid-column: 1 / -1; } }
+    @media (max-width: 480px) { .rv-research-grid { grid-template-columns: 1fr; } .rv-research-card:nth-child(5) { grid-column: auto; } }
 
     /* No border on last item */
     .rv-no-border { border-bottom: none; }
@@ -531,7 +539,7 @@
       .rv-kanban-cards-2col { grid-template-columns: 1fr 1fr; }
       .rv-hifi-stats { grid-template-columns: repeat(2, 1fr); }
       .rv-hifi-stat-num { font-size: 24px; }
-      .rv-hifi-wrap { padding: 0 0 62.5%; }
+      .rv-hifi-wrap { border-radius: 16px; }
       .rv-fleet-stats { grid-template-columns: repeat(2, 1fr); }
       .rv-fleet-stat-num { font-size: 18px; }
       .rv-col-filter-drop { display: none; }
@@ -566,8 +574,15 @@
   <!-- ===== CASE STUDY HERO ===== -->
   <section class="case-hero">
     <div class="case-hero-bg">
+      <video id="rvHeroBgVideo" muted playsinline preload="metadata" class="case-hero-bg-video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1s ease;" aria-hidden="true">
+        <source src="assets/revel/revel-flows.mp4" type="video/mp4">
+      </video>
       <div class="case-hero-gradient"></div>
     </div>
+    <button id="rvReplayBtn" class="odk-replay-btn" aria-label="Replay preview video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      Replay
+    </button>
     <div class="case-hero-content">
       <div class="case-label">
         <span class="case-label-line"></span>
@@ -696,52 +711,35 @@
       <span class="case-section-name">Research Process</span>
       <div class="case-section-line"></div>
     </div>
-    <div class="rv-problem-layout">
-      <div class="rv-problem-left">
-        <h2 class="case-heading">Three Inputs, <span class="accent">One Gap</span></h2>
-        <p class="case-body rv-mt-24">Three inputs pointed at the same gap: engineers could see their boxes, but couldn&rsquo;t act on them.</p>
+    <h2 class="case-heading">Three Inputs, <span class="accent">One Gap</span></h2>
+    <p class="case-body rv-mt-24">Three inputs pointed at the same gap: engineers could see their boxes, but couldn&rsquo;t act on them.</p>
+    <div class="rv-research-grid rv-mt-48">
+      <div class="rv-research-card">
+        <span class="rv-research-card-num">01</span>
+        <div class="rv-research-card-title">Engineer Feedback</div>
+        <p class="rv-research-card-desc">Propulsion test engineers at Impulse Space, Revel&rsquo;s main customer.</p>
       </div>
-      <div class="rv-problem-right">
-        <div class="rv-research-list">
-          <div class="research-item">
-            <span class="research-item-num">01</span>
-            <div class="research-item-content">
-              <div class="research-item-title">Engineer Feedback</div>
-              <div class="research-item-desc">Propulsion test engineers at Impulse Space, Revel&rsquo;s main customer.</div>
-            </div>
-          </div>
-          <div class="research-item">
-            <span class="research-item-num">02</span>
-            <div class="research-item-content">
-              <div class="research-item-title">Competitive Analysis</div>
-              <div class="research-item-desc">16 fleet tools across rocket ops, robotics, drones and UniFi.</div>
-            </div>
-          </div>
-          <div class="research-item">
-            <span class="research-item-num">03</span>
-            <div class="research-item-content">
-              <div class="research-item-title">Field Notes</div>
-              <div class="research-item-desc">Deployment models, box states and design-system notes from the Revel notebook.</div>
-            </div>
-          </div>
-          <div class="research-item">
-            <span class="research-item-num">04</span>
-            <div class="research-item-content">
-              <div class="research-item-title">Journey Mapping</div>
-              <div class="research-item-desc">Mapped how Impulse engineers prep and update boxes before a test.</div>
-            </div>
-          </div>
-          <div class="research-item rv-no-border">
-            <span class="research-item-num">05</span>
-            <div class="research-item-content">
-              <div class="research-item-title">Architecture</div>
-              <div class="research-item-desc">Object model and Object Explorer: one global search and filter.</div>
-            </div>
-          </div>
-        </div>
+      <div class="rv-research-card">
+        <span class="rv-research-card-num">02</span>
+        <div class="rv-research-card-title">Competitive Analysis</div>
+        <p class="rv-research-card-desc">16 fleet tools across rocket ops, robotics, drones and UniFi.</p>
+      </div>
+      <div class="rv-research-card">
+        <span class="rv-research-card-num">03</span>
+        <div class="rv-research-card-title">Field Notes</div>
+        <p class="rv-research-card-desc">Deployment models, box states and design-system notes from the Revel notebook.</p>
+      </div>
+      <div class="rv-research-card">
+        <span class="rv-research-card-num">04</span>
+        <div class="rv-research-card-title">Journey Mapping</div>
+        <p class="rv-research-card-desc">Mapped how Impulse engineers prep and update boxes before a test.</p>
+      </div>
+      <div class="rv-research-card">
+        <span class="rv-research-card-num">05</span>
+        <div class="rv-research-card-title">Architecture</div>
+        <p class="rv-research-card-desc">Object model and Object Explorer: one global search and filter.</p>
       </div>
     </div>
-
   </section>
 
   <!-- ===== 03 / JOURNEY MAP ===== -->
@@ -1400,6 +1398,30 @@
   <script src="js/lightbox.js?v=3"></script>
   <script src="js/interactions.js"></script>
   <script>
+    // Hero background video: start after a beat, fade out when it ends, offer replay
+    (function () {
+      var heroVid = document.getElementById('rvHeroBgVideo');
+      var replayBtn = document.getElementById('rvReplayBtn');
+      if (!heroVid) return;
+      function play() {
+        var p = heroVid.play();
+        if (p && p.catch) p.catch(function () {});
+        heroVid.style.opacity = '0.6';
+      }
+      heroVid.addEventListener('ended', function () {
+        heroVid.style.opacity = '0';
+        if (replayBtn) replayBtn.classList.add('visible');
+      });
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function () {
+          replayBtn.classList.remove('visible');
+          heroVid.currentTime = 0;
+          play();
+        });
+      }
+      setTimeout(play, 2000);
+    })();
+
     // Journey map interaction
     (function () {
       var root = document.getElementById('rvJourney');
