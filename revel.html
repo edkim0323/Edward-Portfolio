@@ -122,6 +122,29 @@
     }
     .sk-progress-nav a:hover { color: #7f9ef3; }
 
+    /* ── Password gate ── */
+    html.rv-locked body > *:not(.rv-gate) { display: none !important; }
+    html.rv-locked { overflow: hidden; }
+    html:not(.rv-locked) .rv-gate { display: none; }
+    .rv-gate { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at 50% 40%, #121420 0%, #0a0a0a 60%); color: #f4f1ec; }
+    .rv-gate-box { width: 100%; max-width: 420px; text-align: center; }
+    .rv-gate-logo { height: 28px; width: auto; margin: 0 auto 36px; display: block; }
+    .rv-gate-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #7f9ef3; margin-bottom: 16px; }
+    .rv-gate-title { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; letter-spacing: 1px; margin: 0 0 14px; color: #f4f1ec; }
+    .rv-gate-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #9e9b97; margin: 0 0 28px; }
+    .rv-gate-form { display: flex; gap: 8px; }
+    .rv-gate-input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; color: #f4f1ec; font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 2px; outline: none; transition: border-color 0.2s ease; }
+    .rv-gate-input:focus { border-color: #7f9ef3; }
+    .rv-gate-input::placeholder { color: #5a5754; letter-spacing: 1px; font-family: 'Inter', sans-serif; }
+    .rv-gate-btn { height: 48px; padding: 0 22px; border-radius: 4px; border: 1px solid #7f9ef3; background: #7f9ef3; color: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    .rv-gate-btn:hover { background: #a3b9f7; border-color: #a3b9f7; }
+    .rv-gate-error { min-height: 20px; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 12px; color: #ef6b6b; opacity: 0; transition: opacity 0.2s ease; }
+    .rv-gate-error.is-visible { opacity: 1; }
+    .rv-gate.is-shake .rv-gate-form { animation: rvShake 0.4s ease; }
+    @keyframes rvShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+    .rv-gate-back { display: inline-block; margin-top: 32px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6b6966; text-decoration: none; }
+    .rv-gate-back:hover { color: #f4f1ec; }
+
     /* ── Revel layout classes ── */
     .rv-problem-layout { display: flex; gap: 64px; align-items: flex-start; }
     .rv-problem-left { flex: 1; }
@@ -558,6 +581,21 @@
   </style>
 </head>
 <body class="revel">
+  <script>try { if (sessionStorage.getItem('rvUnlocked') !== '1') document.documentElement.classList.add('rv-locked'); } catch (e) { document.documentElement.classList.add('rv-locked'); }</script>
+  <div class="rv-gate" id="rvGate" role="dialog" aria-modal="true" aria-labelledby="rvGateTitle">
+    <div class="rv-gate-box">
+      <img class="rv-gate-logo" src="assets/home/logo.png" alt="Edward Kim">
+      <div class="rv-gate-label">Case study &middot; Password protected</div>
+      <h2 class="rv-gate-title" id="rvGateTitle">Revel Fleet Manager</h2>
+      <p class="rv-gate-text">This work is under NDA. Enter the password to view the case study.</p>
+      <form class="rv-gate-form" id="rvGateForm" autocomplete="off">
+        <input class="rv-gate-input" id="rvGateInput" type="password" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="rv-gate-btn" type="submit">Unlock</button>
+      </form>
+      <div class="rv-gate-error" id="rvGateError" aria-live="polite">Incorrect password. Try again.</div>
+      <a class="rv-gate-back" href="index.html">&larr; Back to projects</a>
+    </div>
+  </div>
   <a href="#case-overview" class="skip-to-content">Skip to main content</a>
 
   <!-- ===== NAV ===== -->
@@ -1400,6 +1438,46 @@
   <script src="js/lightbox.js?v=3"></script>
   <script src="js/interactions.js"></script>
   <script>
+    // Password gate
+    (function () {
+      var HASH = 'cbfad02f9ed2a8d1e08d8f74f5303e9eb93637d47f82ab6f1c15871cf8dd0481';
+      var gate = document.getElementById('rvGate');
+      var form = document.getElementById('rvGateForm');
+      var input = document.getElementById('rvGateInput');
+      var err = document.getElementById('rvGateError');
+      if (!gate || !form) return;
+
+      function sha256(str) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      function unlock() {
+        try { sessionStorage.setItem('rvUnlocked', '1'); } catch (e) {}
+        document.documentElement.classList.remove('rv-locked');
+        window.scrollTo(0, 0);
+        var v = document.getElementById('rvHeroBgVideo');
+        var rb = document.getElementById('rvReplayBtn');
+        if (rb) rb.classList.remove('visible');
+        if (v) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); v.style.opacity = '0.6'; }
+        window.dispatchEvent(new Event('scroll'));
+      }
+      function fail() {
+        err.classList.add('is-visible');
+        gate.classList.remove('is-shake'); void gate.offsetWidth; gate.classList.add('is-shake');
+        input.select();
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = input.value.trim();
+        if (!val) { input.focus(); return; }
+        var check = (window.crypto && crypto.subtle) ? sha256(val) : Promise.reject(new Error('no-subtle'));
+        check.then(function (h) { if (h === HASH) unlock(); else fail(); }).catch(fail);
+      });
+      input.addEventListener('input', function () { err.classList.remove('is-visible'); });
+      if (document.documentElement.classList.contains('rv-locked')) setTimeout(function () { input.focus(); }, 50);
+    })();
+
     // Hero background video: start after a beat, fade out when it ends, offer replay
     (function () {
       var heroVid = document.getElementById('rvHeroBgVideo');
