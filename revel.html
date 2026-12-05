@@ -328,9 +328,41 @@
 
     /* Journey steps */
     .rv-journey-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-    .rv-journey-step { background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #e8e6e3; display: flex; align-items: center; gap: 14px; }
-    .rv-journey-step-num { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #e8e6e3; }
-    .rv-emotion-graph { width: 100%; height: auto; display: block; }
+    .rv-journey-step { appearance: none; -webkit-appearance: none; width: 100%; text-align: left; cursor: pointer; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 3px; padding: 18px 20px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #8a8784; display: flex; align-items: center; gap: 14px; transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease, transform 0.25s ease; }
+    .rv-journey-step:hover { border-color: rgba(255,255,255,0.35); color: #e8e6e3; }
+    .rv-journey-step:focus-visible { outline: 2px solid #7f9ef3; outline-offset: 2px; }
+    .rv-journey-step.is-active { background: #161616; border-color: #e8e6e3; color: #e8e6e3; transform: translateY(-2px); }
+    .rv-journey-step-num { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: inherit; }
+    .rv-emotion-graph { width: 100%; height: auto; display: block; overflow: visible; }
+    .rv-jm-graph { margin-top: 40px; }
+    .rv-emotion-graph text { font-family: 'JetBrains Mono', 'DM Mono', monospace; font-size: 13px; opacity: 0.55; transition: opacity 0.25s ease; }
+    .rv-jm-pt { cursor: pointer; }
+    .rv-jm-pt line { stroke: rgba(255,255,255,0.22); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0; transition: opacity 0.25s ease; }
+    .rv-jm-ring { fill: none; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .rv-jm-dot-pt { opacity: 0.55; transition: opacity 0.25s ease, r 0.25s ease; }
+    .rv-jm-hit { fill: transparent; }
+    .rv-jm-pt:hover .rv-jm-dot-pt, .rv-jm-pt:hover text { opacity: 1; }
+    .rv-jm-pt.is-active line { opacity: 1; }
+    .rv-jm-pt.is-active .rv-jm-dot-pt, .rv-jm-pt.is-active text { opacity: 1; }
+    .rv-jm-pt.is-active .rv-jm-ring { opacity: 1; animation: rvRing 1.8s ease-out infinite; }
+    @keyframes rvRing { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+    .rv-jm-detail { margin-top: 40px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 32px 36px 28px; }
+    .rv-jm-detail-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .rv-jm-detail-step { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #6b6966; margin-bottom: 10px; }
+    .rv-jm-detail-title { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; color: #f4f1ec; margin: 0; font-weight: 400; }
+    .rv-jm-mood { font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+    .rv-jm-detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding-top: 24px; }
+    .rv-jm-text { font-family: 'Inter', sans-serif; font-size: 20px; line-height: 1.4; color: #e8e6e3; margin: 0; }
+    .rv-jm-detail.is-swap .rv-jm-text, .rv-jm-detail.is-swap .rv-jm-detail-title, .rv-jm-detail.is-swap .rv-jm-mood { animation: rvSwap 0.4s ease both; }
+    @keyframes rvSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .rv-jm-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; }
+    .rv-jm-arrow { appearance: none; -webkit-appearance: none; cursor: pointer; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: #e8e6e3; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: border-color 0.2s ease, background 0.2s ease; }
+    .rv-jm-arrow:hover { border-color: #e8e6e3; background: rgba(255,255,255,0.05); }
+    .rv-jm-arrow:focus-visible { outline: 2px solid #7f9ef3; outline-offset: 2px; }
+    .rv-jm-dots { display: flex; gap: 8px; }
+    .rv-jm-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.18); transition: background 0.25s ease, transform 0.25s ease; }
+    .rv-jm-dot.is-active { background: #e8e6e3; transform: scale(1.3); }
+    @media (prefers-reduced-motion: reduce) { .rv-jm-pt.is-active .rv-jm-ring { animation: none; } .rv-jm-detail.is-swap .rv-jm-text, .rv-jm-detail.is-swap .rv-jm-detail-title, .rv-jm-detail.is-swap .rv-jm-mood { animation: none; } .rv-journey-step.is-active { transform: none; } }
     .rv-journey-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
 
     /* Object Explorer before/after */
@@ -497,6 +529,11 @@
       .rv-mock-detail-row span:nth-child(n+4) { display: none; }
       .rv-journey-steps { grid-template-columns: repeat(3, 1fr); }
       .rv-journey-grid-6 { grid-template-columns: repeat(3, 1fr); }
+      .rv-emotion-graph text { font-size: 22px; }
+      .rv-jm-detail { padding: 24px 22px 22px; }
+      .rv-jm-detail-cols { grid-template-columns: 1fr; gap: 24px; }
+      .rv-jm-detail-title { font-size: 32px; }
+      .rv-jm-text { font-size: 17px; }
       .rv-ba-cards { grid-template-columns: 1fr; padding: 0 16px; margin-top: 32px; row-gap: 24px; }
       .rv-ba-col, .rv-ba-col-after, .rv-ba-linked { grid-column: auto; }
       .rv-ba-linked { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -715,99 +752,69 @@
       </div>
     </div>
 
-    <!-- Journey Steps -->
-    <div class="rv-mt-64">
-      <div class="rv-journey-steps">
-        <div class="rv-journey-step"><span class="rv-journey-step-num">1</span> Prep</div>
-        <div class="rv-journey-step"><span class="rv-journey-step-num">2</span> Find boxes</div>
-        <div class="rv-journey-step"><span class="rv-journey-step-num">3</span> Check state</div>
-        <div class="rv-journey-step"><span class="rv-journey-step-num">4</span> Check updates</div>
-        <div class="rv-journey-step"><span class="rv-journey-step-num">5</span> Update</div>
-        <div class="rv-journey-step"><span class="rv-journey-step-num">6</span> Verify</div>
+  </section>
+
+  <!-- ===== 03 / JOURNEY MAP ===== -->
+  <section class="case-section" id="case-journey">
+    <div class="case-section-header">
+      <span class="case-section-number">03 /</span>
+      <span class="case-section-name">Journey Map</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">Six Steps Before <span class="accent">Every Test</span></h2>
+    <p class="case-body rv-mt-24">How an Impulse engineer preps and updates boxes before a hot fire. Pick a step to see where it hurt and what Object Explorer changes.</p>
+
+    <div class="rv-jm rv-mt-48" id="rvJourney">
+      <div class="rv-journey-steps" role="tablist" aria-label="Journey steps">
+        <button type="button" class="rv-journey-step" role="tab" data-step="0" aria-selected="true"><span class="rv-journey-step-num">1</span> Prep</button>
+        <button type="button" class="rv-journey-step" role="tab" data-step="1" aria-selected="false"><span class="rv-journey-step-num">2</span> Find boxes</button>
+        <button type="button" class="rv-journey-step" role="tab" data-step="2" aria-selected="false"><span class="rv-journey-step-num">3</span> Check state</button>
+        <button type="button" class="rv-journey-step" role="tab" data-step="3" aria-selected="false"><span class="rv-journey-step-num">4</span> Check updates</button>
+        <button type="button" class="rv-journey-step" role="tab" data-step="4" aria-selected="false"><span class="rv-journey-step-num">5</span> Update</button>
+        <button type="button" class="rv-journey-step" role="tab" data-step="5" aria-selected="false"><span class="rv-journey-step-num">6</span> Verify</button>
       </div>
-    </div>
 
-    <!-- Emotion Line Graph -->
-    <div class="rv-mt-48">
-      <svg class="rv-emotion-graph" viewBox="0 0 1800 206" preserveAspectRatio="xMidYMid meet">
-        <line x1="0" y1="88" x2="1800" y2="88" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-        <line x1="0" y1="205" x2="1800" y2="205" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-        <polyline points="132,88 445,160 752,122 1052,122 1352,122 1662,48" fill="none" stroke="#f4f1ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="132" cy="88" r="9" fill="#eab308"/>
-        <text x="132" y="66" fill="#eab308" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Neutral</text>
-        <circle cx="445" cy="160" r="9" fill="#ef6b6b"/>
-        <text x="470" y="138" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Frustrated</text>
-        <circle cx="752" cy="122" r="9" fill="#ef6b6b"/>
-        <text x="752" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
-        <circle cx="1052" cy="122" r="9" fill="#ef6b6b"/>
-        <text x="1052" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
-        <circle cx="1352" cy="122" r="9" fill="#ef6b6b"/>
-        <text x="1352" y="100" fill="#ef6b6b" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Stuck</text>
-        <circle cx="1662" cy="48" r="9" fill="#4ade80"/>
-        <text x="1662" y="26" fill="#4ade80" font-family="JetBrains Mono, DM Mono, monospace" font-size="13" text-anchor="middle">Confident</text>
-      </svg>
-    </div>
-
-    <!-- Pain Row -->
-    <div class="rv-mt-48">
-      <div class="rv-journey-grid-6">
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">No summary of stand health</p>
-        </div>
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">Search only by host name</p>
-        </div>
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">Offline vs stuck look alike</p>
-        </div>
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">Can&rsquo;t see what can update</p>
-        </div>
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">One update at a time; no bulk update</p>
-        </div>
-        <div>
-          <div class="rv-pain-label">Pain</div>
-          <p class="rv-card-body">No record of what changed</p>
-        </div>
+      <div class="rv-jm-graph">
+        <svg class="rv-emotion-graph" viewBox="0 0 1800 206" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <line x1="0" y1="88" x2="1800" y2="88" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <line x1="0" y1="205" x2="1800" y2="205" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <polyline points="150,88 450,160 750,122 1050,122 1350,122 1650,48" fill="none" stroke="#f4f1ec" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <g class="rv-jm-pt" data-step="0"><line x1="150" y1="0" x2="150" y2="205"/><circle class="rv-jm-ring" cx="150" cy="88" r="17" stroke="#eab308"/><circle class="rv-jm-dot-pt" cx="150" cy="88" r="9" fill="#eab308"/><text x="150" y="66" fill="#eab308" text-anchor="middle">Neutral</text><rect class="rv-jm-hit" x="0" y="0" width="300" height="206"/></g>
+          <g class="rv-jm-pt" data-step="1"><line x1="450" y1="0" x2="450" y2="205"/><circle class="rv-jm-ring" cx="450" cy="160" r="17" stroke="#ef6b6b"/><circle class="rv-jm-dot-pt" cx="450" cy="160" r="9" fill="#ef6b6b"/><text x="450" y="138" fill="#ef6b6b" text-anchor="middle">Frustrated</text><rect class="rv-jm-hit" x="300" y="0" width="300" height="206"/></g>
+          <g class="rv-jm-pt" data-step="2"><line x1="750" y1="0" x2="750" y2="205"/><circle class="rv-jm-ring" cx="750" cy="122" r="17" stroke="#ef6b6b"/><circle class="rv-jm-dot-pt" cx="750" cy="122" r="9" fill="#ef6b6b"/><text x="750" y="100" fill="#ef6b6b" text-anchor="middle">Stuck</text><rect class="rv-jm-hit" x="600" y="0" width="300" height="206"/></g>
+          <g class="rv-jm-pt" data-step="3"><line x1="1050" y1="0" x2="1050" y2="205"/><circle class="rv-jm-ring" cx="1050" cy="122" r="17" stroke="#ef6b6b"/><circle class="rv-jm-dot-pt" cx="1050" cy="122" r="9" fill="#ef6b6b"/><text x="1050" y="100" fill="#ef6b6b" text-anchor="middle">Stuck</text><rect class="rv-jm-hit" x="900" y="0" width="300" height="206"/></g>
+          <g class="rv-jm-pt" data-step="4"><line x1="1350" y1="0" x2="1350" y2="205"/><circle class="rv-jm-ring" cx="1350" cy="122" r="17" stroke="#ef6b6b"/><circle class="rv-jm-dot-pt" cx="1350" cy="122" r="9" fill="#ef6b6b"/><text x="1350" y="100" fill="#ef6b6b" text-anchor="middle">Stuck</text><rect class="rv-jm-hit" x="1200" y="0" width="300" height="206"/></g>
+          <g class="rv-jm-pt" data-step="5"><line x1="1650" y1="0" x2="1650" y2="205"/><circle class="rv-jm-ring" cx="1650" cy="48" r="17" stroke="#4ade80"/><circle class="rv-jm-dot-pt" cx="1650" cy="48" r="9" fill="#4ade80"/><text x="1650" y="26" fill="#4ade80" text-anchor="middle">Confident</text><rect class="rv-jm-hit" x="1500" y="0" width="300" height="206"/></g>
+        </svg>
       </div>
-    </div>
 
-    <!-- Opportunity Row -->
-    <div class="rv-mt-80">
-      <div class="rv-journey-grid-6">
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Status counts at the top</p>
+      <div class="rv-jm-detail" role="tabpanel" aria-live="polite">
+        <div class="rv-jm-detail-head">
+          <div>
+            <div class="rv-jm-detail-step" data-jm="step">Step 1 of 6</div>
+            <h3 class="rv-jm-detail-title" data-jm="title">Prep</h3>
+          </div>
+          <span class="rv-jm-mood" data-jm="mood">Neutral</span>
         </div>
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Search any column; tokens</p>
+        <div class="rv-jm-detail-cols">
+          <div>
+            <div class="rv-pain-label">Pain</div>
+            <p class="rv-jm-text" data-jm="pain">No summary of stand health</p>
+          </div>
+          <div>
+            <div class="rv-opp-label">Opportunity</div>
+            <p class="rv-jm-text" data-jm="opp">Status counts at the top</p>
+          </div>
         </div>
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Heartbeat-based states</p>
-        </div>
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Current &rarr; latest + eligibility</p>
-        </div>
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Bulk, staged, rollback</p>
-        </div>
-        <div>
-          <div class="rv-opp-label">Opportunity</div>
-          <p class="rv-card-body">Summary + audit log</p>
+        <div class="rv-jm-nav">
+          <button type="button" class="rv-jm-arrow" data-jm="prev" aria-label="Previous step">&larr;</button>
+          <div class="rv-jm-dots" aria-hidden="true"><i class="rv-jm-dot is-active"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i><i class="rv-jm-dot"></i></div>
+          <button type="button" class="rv-jm-arrow" data-jm="next" aria-label="Next step">&rarr;</button>
         </div>
       </div>
     </div>
   </section>
+
 
   <!-- ===== 04 / COMPETITIVE ANALYSIS ===== -->
   <section class="case-section" id="case-competitive">
@@ -1386,6 +1393,7 @@
         <button data-target="case-overview" class="sk-progress-btn active">01 Overview</button>
         <button data-target="case-problem" class="sk-progress-btn">02 Problem</button>
         <button data-target="case-research" class="sk-progress-btn">03 Research</button>
+        <button data-target="case-journey" class="sk-progress-btn">03 Journey</button>
         <button data-target="case-competitive" class="sk-progress-btn">04 Competitors</button>
         <button data-target="case-ri-search" class="sk-progress-btn">05 Search</button>
         <button data-target="case-ri-status" class="sk-progress-btn">06 Status</button>
@@ -1410,6 +1418,63 @@
   <script src="js/lightbox.js?v=3"></script>
   <script src="js/interactions.js"></script>
   <script>
+    // Journey map interaction
+    (function () {
+      var root = document.getElementById('rvJourney');
+      if (!root) return;
+      var steps = [
+        { name: 'Prep', mood: 'Neutral', color: '#eab308', pain: 'No summary of stand health', opp: 'Status counts at the top' },
+        { name: 'Find boxes', mood: 'Frustrated', color: '#ef6b6b', pain: 'Search only by host name', opp: 'Search any column; tokens' },
+        { name: 'Check state', mood: 'Stuck', color: '#ef6b6b', pain: 'Offline vs stuck look alike', opp: 'Heartbeat-based states' },
+        { name: 'Check updates', mood: 'Stuck', color: '#ef6b6b', pain: 'Can’t see what can update', opp: 'Current → latest + eligibility' },
+        { name: 'Update', mood: 'Stuck', color: '#ef6b6b', pain: 'One update at a time; no bulk update', opp: 'Bulk, staged, rollback' },
+        { name: 'Verify', mood: 'Confident', color: '#4ade80', pain: 'No record of what changed', opp: 'Summary + audit log' }
+      ];
+      var btns = root.querySelectorAll('.rv-journey-step');
+      var pts = root.querySelectorAll('.rv-jm-pt');
+      var dots = root.querySelectorAll('.rv-jm-dot');
+      var panel = root.querySelector('.rv-jm-detail');
+      var out = {};
+      root.querySelectorAll('[data-jm]').forEach(function (el) { out[el.getAttribute('data-jm')] = el; });
+      var current = 0, timer = null, touched = false, inView = false;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function show(n) {
+        current = (n + steps.length) % steps.length;
+        var s = steps[current];
+        btns.forEach(function (b, k) { b.classList.toggle('is-active', k === current); b.setAttribute('aria-selected', k === current ? 'true' : 'false'); b.tabIndex = k === current ? 0 : -1; });
+        pts.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
+        dots.forEach(function (d, k) { d.classList.toggle('is-active', k === current); });
+        panel.classList.remove('is-swap'); void panel.offsetWidth; panel.classList.add('is-swap');
+        out.step.textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
+        out.title.textContent = s.name;
+        out.mood.textContent = s.mood; out.mood.style.color = s.color;
+        out.pain.textContent = s.pain;
+        out.opp.textContent = s.opp;
+      }
+      function stop() { touched = true; if (timer) { clearInterval(timer); timer = null; } }
+      function start() { if (touched || reduce || timer || !inView) return; timer = setInterval(function () { show(current + 1); }, 3200); }
+
+      btns.forEach(function (b, k) { b.addEventListener('click', function () { stop(); show(k); }); });
+      pts.forEach(function (p, k) { p.addEventListener('click', function () { stop(); show(k); }); });
+      out.prev.addEventListener('click', function () { stop(); show(current - 1); });
+      out.next.addEventListener('click', function () { stop(); show(current + 1); });
+      root.querySelector('.rv-journey-steps').addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stop(); show(current + 1); btns[current].focus(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stop(); show(current - 1); btns[current].focus(); }
+        if (e.key === 'Home') { e.preventDefault(); stop(); show(0); btns[0].focus(); }
+        if (e.key === 'End') { e.preventDefault(); stop(); show(steps.length - 1); btns[steps.length - 1].focus(); }
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) start(); else if (timer) { clearInterval(timer); timer = null; }
+        }, { threshold: 0.35 }).observe(root);
+      }
+      show(0);
+    })();
+
     // Revel Progress bar logic
     (function() {
       var bar = document.getElementById('rvProgressBar');
