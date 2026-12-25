@@ -38,10 +38,10 @@ Compared every section side by side with Figma screenshots rendered through Play
 - "View other projects" strip added to the end of every case study; per-tile object-position/scale so the mockups line up; meta hidden on phones.
 - `main` branch created from the working branch and pushed; both kept in sync.
 
-### Deployment status (open)
-- edkims.com (Netlify) still serves a March 2026 build; it is not linked to this repo's `main`.
-- Options given to the user: link the GitHub repo in Netlify with production branch `main`, or drag-and-drop a zip of `main` (≈144 MB) onto the Deploys page. A Netlify token was declined, so Claude cannot deploy directly.
-- After deploying, verify: `curl -s https://edkims.com/revel.html | grep -c rvGate` should be ≥ 1 and the resume should be 65,151 bytes.
+### Deployment
+- 2026-12-25: edkims.com now serves the new build (deployed by the user on Netlify). Verified in a headless browser: Revel gate locks on load and unlocks with the password, hero video plays, journey map interactive, "View other projects" strip present on every case study, new resume (65,151 bytes), compressed Screenkey videos and the restored ODK Button clip all live.
+- Whether Netlify is now linked to `main` or was deployed by drag-and-drop is not known from here; if a later push does not show up on the live site, it was drag-and-drop and needs repeating.
+- A Netlify token was declined, so Claude cannot deploy directly.
 
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
