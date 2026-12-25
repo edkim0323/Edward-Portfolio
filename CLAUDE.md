@@ -1,0 +1,61 @@
+# Edward Kim portfolio — project guide
+
+Static portfolio site for Edward Kim (product designer). Live domain: https://edkims.com (Netlify).
+Read `docs/WORKLOG.md` for what has been done so far and what is still open.
+
+## Layout of the repo
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home: 3D hero gallery, marquee, project tile grid, about, services, contact (formsubmit.co) |
+| `revel.html` | Revel Fleet Manager case study (password-gated, see below) |
+| `screenkey.html`, `kino.html`, `odk.html`, `informxr.html` | Other case studies |
+| `css/style.css` | Single shared stylesheet; page-specific rules are scoped by `body` class (`.revel`, `.kino`, `.screenkey`, `.odk`, `.informxr`) |
+| `revel.html` `<style>` | Revel keeps most of its own CSS inline (`rv-*` classes) |
+| `js/` | `interactions.js` (reveal animations, progress bars), `lightbox.js`, `hero-hall.js` (home 3D hero, three.js vendored) |
+| `assets/<project>/` | Per-project images and videos; `assets/home/*-tile.webp` are the project tiles (1208×1306, Revel 1880×1000) |
+| `assets/resume/Edward_Kim_Resume.pdf` | The one resume file every Resume link points to (17 links across pages) |
+| `CNAME` | `edkims.com` |
+
+No build step. Everything is served as-is.
+
+## Working on it
+
+Preview and screenshot locally (Playwright and Chromium are preinstalled in the cloud environment):
+
+```bash
+python3 -m http.server 8765 &      # serve the repo root
+# then in node: chromium.launch(); page.goto('http://localhost:8765/revel.html')
+```
+
+- Verify visually before claiming a layout is right: render at 1920, ~1100 and ~400 px and read the screenshots. Scroll the page first so the `.reveal` animations fire, or elements below the fold screenshot blank.
+- `networkidle` never settles on pages with autoplaying video; use `domcontentloaded` plus a short wait.
+- `revel.html` is locked behind the gate in tests too: fill `#rvGateInput` with the password and press Enter before screenshotting sections.
+- Keep the user's originals: when re-encoding or recomposing an asset, copy the original to the session scratchpad first. The user has asked for reverts more than once; `git revert` is the clean way.
+
+## Design conventions
+
+- Dark theme (#0a0a0a / #0b0b0b backgrounds), display headings in Bebas Neue / Barlow Condensed, body in Inter, labels in DM Mono / JetBrains Mono.
+- Per-page accent via `.<page> .case-heading .accent`: Revel `#7f9ef3`, KINO `#dc2626`, Screenkey purple, ODK `#4ade80`, InformXR `#06b6d4`.
+- Section header pattern: `.case-section-header` with `.case-section-number` ("06 /"), `.case-section-name`, `.case-section-line`. Revel's numbering intentionally mirrors the Figma file (duplicates 06 and 08, no 10).
+- Revel is designed against Figma file `Xd0wMyVuwMuAQQ5NAsYTzz`, page node `2043:6325`. Match the Figma; do not "improve" it unless asked. Section nodes: hero 2043:6339, 01 6370, 02 6420, 03 6469, 04 6664, 05 9019, 06 9134, 08 fix 9157, 09 arch 6758, 06 explorer 6943, 07 states 7073, 08 self-diag 7166, 11 feedback 7334, 12 hi-fi 7394, 13 outcomes 7405. Figma asset URLs are blocked by the proxy: use `get_screenshot` with `enableBase64Response: true` (the image is also saved under the session's tool-results folder).
+- Card style the user likes ("KINO frame"): flat `#111` card, 1px `rgba(255,255,255,0.08)` border, 2px accent line top-left that sweeps across on hover, spaced mono number, condensed uppercase title. Used by KINO problem cards and Revel research cards.
+- Every case study ends with a "Next up — View other projects" strip (`.more-work`) of the other four tiles; per-tile `object-position` / `--ts` scale in `style.css` align the baked-in artwork. Keep it in sync if a project is added.
+- Production-screens video frames follow the ODK style: full-width wrap, 1px `#5a5754` border, 24px radius, video `max-height: 864px` centered.
+- Hero background videos (ODK, Screenkey, Revel) start ~2s after load at 60% opacity, fade out on end, show a Replay button.
+
+## Revel password gate
+
+`revel.html` shows a lock screen until the visitor enters the password; the check is client-side (SHA-256 compared against `HASH` in the "Password gate" script near the bottom of the file) and the unlock is remembered in `sessionStorage`. The password itself is not written anywhere in the repo on purpose (this file is served publicly on the static host). To change it: `node -e "console.log(require('crypto').createHash('sha256').update('NEW').digest('hex'))"` and replace `HASH`.
+
+## Publishing
+
+- Preview artifact (claude.ai): https://claude.ai/artifact/YVmcsS7RdRKqKA2ttscxvW — republish changed files only; large files (videos) are already uploaded.
+- Live site: Netlify, custom domain edkims.com. As of 2026-12-05 the Netlify site was still serving a March 2026 deploy and is **not** linked to this repository's `main` branch. Either link the repo in Netlify (production branch `main`, no build command, publish dir `/`) or drag a `git archive --format=zip main` of the repo onto the Deploys page. No Netlify token is stored for Claude; the user declined to add one.
+- Git: work and push on `main`. The older `claude/build-portfolio-website-9hFb7` branch carried the same history during the Dec 2025 sessions and was kept in sync; it can be deleted once Netlify follows `main`.
+
+## Media notes
+
+- Screenkey videos were re-encoded on 2026-12-05 (H.264, CRF 26–27, no audio, faststart): 158 MB → 8.5 MB. Originals are not in the repo.
+- `assets/odk/ds-button.mp4` was an empty file until 2026-12-05; the real clip was supplied by the user (also in their Google Drive as `ds-button.mp4`).
+- Contact form posts to formsubmit.co with the owner's address; treat that address as private.

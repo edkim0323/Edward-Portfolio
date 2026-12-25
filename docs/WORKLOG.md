@@ -1,0 +1,49 @@
+# Work log
+
+Chronological record of what was built and decided, so a new session can pick up without the old conversation. Newest at the bottom. Full detail is in `git log`.
+
+## 2025-11-29 — Site scaffold
+- Core pages, shared stylesheet and all project assets committed.
+- Revel Fleet Manager case study added alongside Screenkey, KINO, Ondemand Korea and InformXR.
+- Landing page tried in a "Sublevel Studio" layout, then reverted.
+
+## 2025-12-01 → 12-03 — Home and Revel iteration
+- Selected Projects rebuilt as a tile grid; 3D gallery hero added to the home page.
+- Screenkey videos fixed (were 0-byte placeholders); web-demo used as its hero banner.
+- Revel: prototype screenshots replaced with the flows video, logo updated, progress bar added, slide images converted to HTML components, inline styles refactored into classes.
+- Case-study navs made transparent with a scroll transition; banners extend behind the nav.
+
+## 2025-12-04 — Revel rebuilt against Figma
+- `revel.html` rewritten to match the Figma design (file `Xd0wMyVuwMuAQQ5NAsYTzz`, node `2043:6325`), section by section.
+- Section numbering, progress-bar labels, feedback kanban counts and fleet-table data corrected to the Figma values.
+
+## 2025-12-05 — Visual parity pass and polish (long session)
+Compared every section side by side with Figma screenshots rendered through Playwright, then fixed:
+- Research: mono journey steps, white emotion curve with baseline rules, bold PAIN / OPPORTUNITY labels.
+- Research insights (05/06/08): Bebas PROBLEM/SOLUTION labels; later the hand-built mockups were replaced by the user's exported before/after images (`assets/revel/*-before.png`, `*-after.png`), with no CSS frame (the PNGs carry their own).
+- Architecture: 5-column flow grid with Recover/Failed under columns 3–4 and red connectors.
+- Object Explorer: bordered wrapper around a vector HTML toolbar (the supplied image was too low-res) and the Before/After columns; a larger "whole section" rework was tried and reverted at the user's request.
+- Device States: white dots/labels. Self-Diagnosis: white mono codes. Outcomes: smaller numbers.
+- Hi-Fi: the static table was replaced by `revel-flows.mp4`; frame matched to the ODK production-screens style (full-width, 1px #5a5754, 24px radius, video ≤ 864px).
+- Journey map split into its own interactive section "03 / Journey Map": clicking a step / curve dot / column (or arrow keys) highlights it on the curve and in the six-column PAIN / OPPORTUNITY rows; gentle auto-cycle until interaction. A detail-card variant was tried first and replaced with the rows at the user's request.
+- Revel hero now plays `revel-flows.mp4` as a background video like the other case studies.
+- Research Process inputs laid out as a five-card row, later restyled to the "KINO frame" card.
+- KINO: Problem cards ordered 01–04 in the four-across accent-line style; Strategic Architecture rebuilt as three Discover / Watch / Engage loop columns.
+- Screenkey: web + mobile demo videos briefly put side by side, reverted to stacked at the user's request.
+- Home tiles: Screenkey logo raised to 44px to match the others; a recomposed Screenkey tile image was tried and reverted — original image restored.
+- ODK: empty `ds-button.mp4` replaced with the real clip from the user.
+- Resume replaced with `Edward_Kim_General_Resume_2026.pdf` (same path, all links unchanged).
+- Screenkey videos compressed 158 MB → 8.5 MB.
+- Revel password gate added (client-side, SHA-256, sessionStorage; see CLAUDE.md).
+- "View other projects" strip added to the end of every case study; per-tile object-position/scale so the mockups line up; meta hidden on phones.
+- `main` branch created from the working branch and pushed; both kept in sync.
+
+### Deployment status (open)
+- edkims.com (Netlify) still serves a March 2026 build; it is not linked to this repo's `main`.
+- Options given to the user: link the GitHub repo in Netlify with production branch `main`, or drag-and-drop a zip of `main` (≈144 MB) onto the Deploys page. A Netlify token was declined, so Claude cannot deploy directly.
+- After deploying, verify: `curl -s https://edkims.com/revel.html | grep -c rvGate` should be ≥ 1 and the resume should be 65,151 bytes.
+
+### Open ideas / not done
+- Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
+- Overview detail rows and the competitive table overflow slightly at 420px wide.
+- Delete the `claude/build-portfolio-website-9hFb7` branch once Netlify follows `main`.
