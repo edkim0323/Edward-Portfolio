@@ -53,6 +53,10 @@ Compared every section side by side with Figma screenshots rendered through Play
 - Home grid moved to 4 columns with two featured tiles; the "View other projects" strip now holds five tiles on every case study. `style.css?v=17`.
 - Verified at 1920 / 1100 / 400 with no horizontal overflow and no console errors. Not deployed: Netlify is not linked to `main` (confirmed on Dec 27, pushes do not change the live site), so the user needs to drag-and-drop a new build or link the repo.
 
+## 2026-12-27 — Home bento grid
+- "Selected Projects" is now a bento: Revel wide, Screenkey and KINO square, Chuokam tall (spans both rows, `assets/home/chuokam-tile-tall.webp` phone mockup), ODK wide. Named grid areas in `style.css` (desktop 4 cols, tablet 2 cols with Chuokam tall beside Screenkey/KINO, phone single column). Index chips `01`–`05` top-left, meta line always visible. InformXR tile hidden (markup kept as a comment); the page and strips still include it.
+- Chuokam tiles (wide, portrait, tall) are rendered from `scratchpad/mock.html` with Playwright at 2x: three iPhone frames on a dark ground with a terracotta glow.
+
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.
