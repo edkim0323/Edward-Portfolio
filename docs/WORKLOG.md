@@ -43,11 +43,6 @@ Compared every section side by side with Figma screenshots rendered through Play
 - Whether Netlify is now linked to `main` or was deployed by drag-and-drop is not known from here; if a later push does not show up on the live site, it was drag-and-drop and needs repeating.
 - A Netlify token was declined, so Claude cannot deploy directly.
 
-## 2026-12-27 — WebGL hero
-- The home hero's CSS-3D corridor (84 flat wall slabs, faceted cove, dim screens) was rebuilt in WebGL with three.js r165: smooth curved walls, emissive screens with picture lights and wall wash, warm cove and baseboard light lines, a Reflector floor under a dark semi-matte overlay, soft UnrealBloom, exponential fog, ACES tone mapping. Same slow walk and pointer parallax as before; frames are now spread evenly around the full ring.
-- Headless verification used Chromium with SwiftShader (`--use-gl=angle --use-angle=swiftshader`); the CSS hall remains as the automatic fallback (verified with `--disable-webgl`) and for `prefers-reduced-motion`.
-- `window.__hall` exposes scene/camera for debugging in the console.
-
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.

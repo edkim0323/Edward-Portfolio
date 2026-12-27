@@ -2,12 +2,9 @@
 // The viewer walks slowly along a curved hall; case-study screens hang on
 // both walls under small picture lights, with a lit cove line overhead
 // and a glossy floor that reflects the frames.
-// Exposed as window.initHeroHall; js/hero-webgl.js calls it only when WebGL
-// is unavailable or the visitor prefers reduced motion.
-window.initHeroHall = function () {
+(function () {
   var root = document.getElementById('hero-gallery');
-  if (!root || root.dataset.hallBuilt) return;
-  root.dataset.hallBuilt = '1';
+  if (!root) return;
 
   // Grouped by company, hung in this order along the walls
   var W = 16 / 9, M = 480 / 1024;
@@ -190,4 +187,4 @@ window.initHeroHall = function () {
   if (window.ResizeObserver) new ResizeObserver(onResize).observe(root); else window.addEventListener('resize', onResize);
   onResize();
   requestAnimationFrame(tick);
-};
+})();
