@@ -6,8 +6,8 @@
   <title>Chuokam - Case Study</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;1,300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=DM+Mono&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;1,300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=DM+Mono&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500&family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body class="chuokam">
   <a href="#case-overview" class="skip-to-content">Skip to main content</a>
@@ -30,17 +30,17 @@
   <!-- CASE STUDY HERO -->
   <section class="case-hero ck-hero">
     <div class="case-hero-bg">
-      <img src="assets/chuokam/all-screens.webp" alt="" class="ck-hero-wall" aria-hidden="true">
+      <video id="ckHeroBgVideo" class="ck-hero-bg-video" muted playsinline preload="metadata" poster="assets/chuokam/prototype-hero-poster.jpg">
+        <source src="assets/chuokam/prototype-hero.mp4" type="video/mp4">
+      </video>
       <div class="ck-hero-glow"></div>
       <div class="case-hero-gradient"></div>
       <div class="case-hero-fade-left"></div>
     </div>
-    <div class="ck-hero-art" aria-hidden="true">
-      <img src="assets/chuokam/s-b2.webp" alt="" class="ck-hero-phone">
-      <img src="assets/chuokam/sticker-gyeonghoeru.webp" alt="" class="ck-hero-sticker ck-hero-sticker--1">
-      <img src="assets/chuokam/sticker-hanok-gate.webp" alt="" class="ck-hero-sticker ck-hero-sticker--2">
-      <img src="assets/chuokam/item2.webp" alt="" class="ck-hero-strip">
-    </div>
+    <button id="ckReplayBtn" class="odk-replay-btn" aria-label="Replay prototype video">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      Replay
+    </button>
     <div class="case-hero-content">
       <div class="case-label">
         <div class="case-label-line"></div>
@@ -81,7 +81,7 @@
       <div class="case-overview-left">
         <h2 class="case-heading">A PHOTO DIARY YOU <span class="accent">DECORATE</span>, ONE DAY AT A TIME.</h2>
         <p class="case-body">Chuokam (추억함, "a box of memories") brings the Korean four-cut photo booth to the phone. You shoot to a "하나, 둘, 셋!" countdown, pick your best four, decorate the strip like an Instagram Story and it lands on today's dated, paper-textured page. Over weeks the app becomes a diary of who you were with and what your days looked like.</p>
-        <p class="case-body" style="margin-top:16px;">I ran the whole project solo in three weeks, pairing with AI at every step: market research and a PRD, personas and a journey map, a token-based design system, 200+ screens with a tap map, an interactive prototype and a SwiftUI build that already shoots, decorates and saves on the iOS simulator.</p>
+        <p class="case-body" style="margin-top:16px;">I ran the whole project solo in three weeks, pairing with AI at every step: market research and a PRD, personas and a journey map, a token-based design system, 200+ screens with a tap map, a working prototype and a SwiftUI build that already shoots, decorates and saves on the iOS simulator.</p>
         <div class="case-tags">
           <span class="case-tag">Claude</span>
           <span class="case-tag">Figma</span>
@@ -194,38 +194,170 @@
     </div>
   </section>
 
-  <!-- 04 / PERSONAS & JOURNEY -->
+  <!-- 04 / PERSONAS -->
   <section class="case-section" id="case-users">
     <div class="case-section-header">
       <span class="case-section-number">04 /</span>
-      <span class="case-section-name">Personas &amp; Journey</span>
+      <span class="case-section-name">Personas</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">WHO WE <span class="accent">DESIGN FOR</span></h2>
-    <p class="case-body">Four personas, one per target group in the PRD: friend groups, long-distance couples, K-culture fans and travelers, and hosts. Mina is primary. Names and quotes are deliberately marked as guesses to validate in the first user tests, not as findings.</p>
-    <figure class="ck-figure">
-      <img src="assets/chuokam/personas.webp" alt="Four persona cards: Mina Park, Daniel Reyes, Chloe Martin and Priya Shah, each with goals, frustrations and how Chuokam helps" loading="lazy">
-    </figure>
+    <p class="case-body">Four personas, one per target group in the PRD. Mina is primary. Names, ages and quotes are deliberately marked as guesses to validate in the first user tests, not as findings.</p>
 
-    <div class="ck-journey-head">
-      <div>
-        <h3 class="ck-h3">Mina's first concert night with Chuokam</h3>
-        <p class="case-body">Seven stages from seeing a friend's strip to flipping back through past days. Emotion peaks at the countdown and the strip reveal, so the design protects those two moments first.</p>
-      </div>
-      <div class="ck-callout">
-        <span class="ck-callout-label">What the journey changed</span>
-        <p>The biggest dip was stage 02, "paying $0.99 for an app when free ones exist feels like a gamble." That single low point moved the business model from paid-upfront to a free core with an optional Chuokam Plus.</p>
-      </div>
+    <div class="ck-personas">
+      <article class="ck-persona ck-persona--primary">
+        <div class="ck-persona-head">
+          <span class="ck-persona-mono">MP</span>
+          <div class="ck-persona-tags"><span class="ck-tag ck-tag--accent">Primary</span><span class="ck-tag">Friend groups</span></div>
+        </div>
+        <h3 class="ck-persona-name">Mina Park</h3>
+        <p class="ck-persona-meta">20 &middot; College sophomore &middot; Los Angeles</p>
+        <p class="ck-persona-quote">"A booth strip with my friends is the best part of any night out."</p>
+        <p class="ck-persona-bio">Goes to concerts and caf&eacute; hops with the same four friends. Already pays $8&ndash;12 for booth sessions in Koreatown and posts every strip to her Instagram Story.</p>
+        <div class="ck-persona-cols">
+          <div><span class="ck-persona-label">Goals</span><ul class="ck-list ck-list--check"><li>Capture nights out the way a real Korean booth does</li><li>Make a frame that feels like "us" for each event</li><li>Keep every strip in one place instead of a camera roll</li></ul></div>
+          <div><span class="ck-persona-label ck-persona-label--pain">Frustrations</span><ul class="ck-list ck-list--x"><li>Booth sessions add up and there is often a line</li><li>Free four-cut apps crash, have ads and look generic</li><li>Strips get lost in her camera roll</li></ul></div>
+        </div>
+        <div class="ck-persona-helps"><span class="ck-persona-label">How Chuokam helps</span><p>Shared booth, event frames made with story-style editing, and today's diary page that keeps every strip.</p></div>
+        <span class="ck-persona-stamp">친구 <small>chingu &middot; friend</small></span>
+      </article>
+
+      <article class="ck-persona">
+        <div class="ck-persona-head">
+          <span class="ck-persona-mono">DR</span>
+          <div class="ck-persona-tags"><span class="ck-tag">Long-distance couples &amp; friends</span></div>
+        </div>
+        <h3 class="ck-persona-name">Daniel Reyes</h3>
+        <p class="ck-persona-meta">23 &middot; Junior designer &middot; New York</p>
+        <p class="ck-persona-quote">"We're 800 miles apart, but I still want photos of us together."</p>
+        <p class="ck-persona-bio">His partner studies in Chicago. They video call most nights and visit once a month. He misses having everyday photos of the two of them.</p>
+        <div class="ck-persona-cols">
+          <div><span class="ck-persona-label">Goals</span><ul class="ck-list ck-list--check"><li>Take "together" photos without being in the same room</li><li>Mark small dates: anniversaries, movie nights on call</li><li>Build a shared memory of the relationship</li></ul></div>
+          <div><span class="ck-persona-label ck-persona-label--pain">Frustrations</span><ul class="ck-list ck-list--x"><li>Screenshots of video calls feel low-effort</li><li>Syncing a shot across two phones is fiddly</li><li>Most apps assume everyone is in one place</li></ul></div>
+        </div>
+        <div class="ck-persona-helps"><span class="ck-persona-label">How Chuokam helps</span><p>Two-person remote booth on one countdown, with a fallback when the network is slow; each strip lands on that day's page.</p></div>
+        <span class="ck-persona-stamp">사랑해 <small>saranghae &middot; I love you</small></span>
+      </article>
+
+      <article class="ck-persona">
+        <div class="ck-persona-head">
+          <span class="ck-persona-mono">CM</span>
+          <div class="ck-persona-tags"><span class="ck-tag">K-culture fans &amp; travelers</span></div>
+        </div>
+        <h3 class="ck-persona-name">Chloe Martin</h3>
+        <p class="ck-persona-meta">26 &middot; Nurse &middot; Melbourne</p>
+        <p class="ck-persona-quote">"I fell in love with the booths in Seongsu. I want that feeling at home."</p>
+        <p class="ck-persona-bio">K-drama and K-pop fan who visited Seoul last spring. She keeps a travel scrapbook and is learning a little Korean on her commute.</p>
+        <div class="ck-persona-cols">
+          <div><span class="ck-persona-label">Goals</span><ul class="ck-list ck-list--check"><li>Relive the Seoul booth experience anywhere</li><li>Pick up Korean words while she plays</li><li>Decorate pages like a real 다이어리</li></ul></div>
+          <div><span class="ck-persona-label ck-persona-label--pain">Frustrations</span><ul class="ck-list ck-list--x"><li>No Korean booths near her suburb</li><li>Generic "retro" frames feel nothing like Seoul</li><li>Worried about themes that feel like a costume</li></ul></div>
+        </div>
+        <div class="ck-persona-helps"><span class="ck-persona-label">How Chuokam helps</span><p>Korean theme from the "하나, 둘, 셋" countdown to Hangul stickers with romanization and meaning; paper diary pages.</p></div>
+        <span class="ck-persona-stamp">추억 <small>chueok &middot; memories</small></span>
+      </article>
+
+      <article class="ck-persona">
+        <div class="ck-persona-head">
+          <span class="ck-persona-mono">PS</span>
+          <div class="ck-persona-tags"><span class="ck-tag">Hosts</span></div>
+        </div>
+        <h3 class="ck-persona-name">Priya Shah</h3>
+        <p class="ck-persona-meta">29 &middot; Event planner (side hustle) &middot; Chicago</p>
+        <p class="ck-persona-quote">"Renting a photo booth for a party costs more than the cake."</p>
+        <p class="ck-persona-bio">Hosts birthdays, bridal showers and baby showers for friends and family a few times a year, always on a tight budget.</p>
+        <div class="ck-persona-cols">
+          <div><span class="ck-persona-label">Goals</span><ul class="ck-list ck-list--check"><li>Run a fun booth all night without a rental</li><li>Brand the frame with the guest of honor's name and date</li><li>Send every guest their strip afterwards</li></ul></div>
+          <div><span class="ck-persona-label ck-persona-label--pain">Frustrations</span><ul class="ck-list ck-list--x"><li>Booth rentals cost hundreds of dollars</li><li>DIY props and ring lights are a hassle</li><li>Collecting photos from guests is chaotic</li></ul></div>
+        </div>
+        <div class="ck-persona-helps"><span class="ck-persona-label">How Chuokam helps</span><p>Phone-on-a-stand booth mode, a custom event frame with a date stamp, and sharing by QR code.</p></div>
+        <span class="ck-persona-stamp">대박 <small>daebak &middot; awesome</small></span>
+      </article>
     </div>
-    <figure class="ck-figure">
-      <img src="assets/chuokam/journey.webp" alt="User journey map with seven stages, emotion curve, touchpoints, pain points and opportunities" loading="lazy">
-    </figure>
   </section>
 
-  <!-- 05 / PRD -->
-  <section class="case-section" id="case-prd">
+  <!-- 05 / JOURNEY MAP -->
+  <section class="case-section" id="case-journey">
     <div class="case-section-header">
       <span class="case-section-number">05 /</span>
+      <span class="case-section-name">Journey Map</span>
+      <div class="case-section-line"></div>
+    </div>
+    <h2 class="case-heading">MINA'S FIRST CONCERT NIGHT WITH <span class="accent">CHUOKAM</span></h2>
+    <p class="case-body">Seven stages from seeing a friend's strip to flipping back through past days. Pick a stage to read what Mina does, thinks and touches, and what the design does about it. Emotion scores are guesses to test with real users.</p>
+
+    <div class="ck-jm" id="ckJourney">
+      <div class="ck-jm-steps" role="tablist" aria-label="Journey stages">
+        <button type="button" class="ck-jm-step" role="tab" data-step="0" aria-selected="true"><span class="ck-jm-step-num">01</span><span class="ck-jm-step-kr">발견</span><span class="ck-jm-step-name">Discover</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="1" aria-selected="false"><span class="ck-jm-step-num">02</span><span class="ck-jm-step-kr">시작</span><span class="ck-jm-step-name">First open</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="2" aria-selected="false"><span class="ck-jm-step-num">03</span><span class="ck-jm-step-kr">꾸미기</span><span class="ck-jm-step-name">Make a frame</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="3" aria-selected="false"><span class="ck-jm-step-num">04</span><span class="ck-jm-step-kr">찰칵</span><span class="ck-jm-step-name">Shoot together</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="4" aria-selected="false"><span class="ck-jm-step-num">05</span><span class="ck-jm-step-kr">추억</span><span class="ck-jm-step-name">Reveal &amp; paste</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="5" aria-selected="false"><span class="ck-jm-step-num">06</span><span class="ck-jm-step-kr">공유</span><span class="ck-jm-step-name">Share</span></button>
+        <button type="button" class="ck-jm-step" role="tab" data-step="6" aria-selected="false"><span class="ck-jm-step-num">07</span><span class="ck-jm-step-kr">다시</span><span class="ck-jm-step-name">Come back</span></button>
+      </div>
+
+      <div class="ck-jm-graph">
+        <svg class="ck-emotion-graph" viewBox="0 0 1800 216" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <line x1="0" y1="52" x2="1800" y2="52" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="0" y1="100" x2="1800" y2="100" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="0" y1="148" x2="1800" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <line x1="0" y1="196" x2="1800" y2="196" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M128,100 C 230,100 285,172 385,172 S 540,100 642,100 S 800,52 899,52 S 1055,52 1156,52 S 1310,100 1413,100 S 1570,100 1670,100" fill="none" stroke="#c9623f" stroke-width="3" stroke-linecap="round"/>
+          <g class="ck-jm-pt" data-step="0"><line x1="128" y1="0" x2="128" y2="216"/><circle class="ck-jm-ring" cx="128" cy="100" r="17"/><circle class="ck-jm-dot" cx="128" cy="100" r="8"/><text x="128" y="78" text-anchor="middle">^_^ &nbsp;4/5</text><rect class="ck-jm-hit" x="0" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="1"><line x1="385" y1="0" x2="385" y2="216"/><circle class="ck-jm-ring" cx="385" cy="172" r="17"/><circle class="ck-jm-dot ck-jm-dot--low" cx="385" cy="172" r="8"/><text x="385" y="150" text-anchor="middle">-_- &nbsp;2/5</text><rect class="ck-jm-hit" x="257" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="2"><line x1="642" y1="0" x2="642" y2="216"/><circle class="ck-jm-ring" cx="642" cy="100" r="17"/><circle class="ck-jm-dot" cx="642" cy="100" r="8"/><text x="642" y="78" text-anchor="middle">^_^ &nbsp;4/5</text><rect class="ck-jm-hit" x="514" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="3"><line x1="899" y1="0" x2="899" y2="216"/><circle class="ck-jm-ring" cx="899" cy="52" r="17"/><circle class="ck-jm-dot ck-jm-dot--peak" cx="899" cy="52" r="8"/><text x="899" y="30" text-anchor="middle">&#9829;_&#9829; &nbsp;5/5</text><rect class="ck-jm-hit" x="771" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="4"><line x1="1156" y1="0" x2="1156" y2="216"/><circle class="ck-jm-ring" cx="1156" cy="52" r="17"/><circle class="ck-jm-dot ck-jm-dot--peak" cx="1156" cy="52" r="8"/><text x="1156" y="30" text-anchor="middle">&#9829;_&#9829; &nbsp;5/5</text><rect class="ck-jm-hit" x="1028" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="5"><line x1="1413" y1="0" x2="1413" y2="216"/><circle class="ck-jm-ring" cx="1413" cy="100" r="17"/><circle class="ck-jm-dot" cx="1413" cy="100" r="8"/><text x="1413" y="78" text-anchor="middle">^_^ &nbsp;4/5</text><rect class="ck-jm-hit" x="1285" y="0" width="257" height="216"/></g>
+          <g class="ck-jm-pt" data-step="6"><line x1="1670" y1="0" x2="1670" y2="216"/><circle class="ck-jm-ring" cx="1670" cy="100" r="17"/><circle class="ck-jm-dot" cx="1670" cy="100" r="8"/><text x="1670" y="78" text-anchor="middle">^_^ &nbsp;4/5</text><rect class="ck-jm-hit" x="1542" y="0" width="258" height="216"/></g>
+        </svg>
+      </div>
+
+      <div class="ck-jm-detail">
+        <div class="ck-jm-col">
+          <span class="ck-jm-label">Doing</span>
+          <p class="ck-jm-doing" id="ckJmDoing"></p>
+        </div>
+        <div class="ck-jm-col">
+          <span class="ck-jm-label">Thinking</span>
+          <p class="ck-jm-thinking" id="ckJmThinking"></p>
+        </div>
+        <div class="ck-jm-col">
+          <span class="ck-jm-label">Touchpoints</span>
+          <div class="ck-jm-chips" id="ckJmChips"></div>
+        </div>
+      </div>
+
+      <div class="ck-jm-grid ck-jm-pain">
+        <div class="ck-jm-cell" data-step="0"><span class="ck-jm-cell-label">Pain</span><p>Free four-cut apps look the same in search; not sure why this one costs money.</p></div>
+        <div class="ck-jm-cell" data-step="1"><span class="ck-jm-cell-label">Pain</span><p>Paying for an app when free ones exist feels like a gamble.</p></div>
+        <div class="ck-jm-cell" data-step="2"><span class="ck-jm-cell-label">Pain</span><p>Too many options can slow her down when friends are waiting.</p></div>
+        <div class="ck-jm-cell" data-step="3"><span class="ck-jm-cell-label">Pain</span><p>Venue Wi-Fi is weak; remote sync can lag.</p></div>
+        <div class="ck-jm-cell" data-step="4"><span class="ck-jm-cell-label">Pain</span><p>Wants to keep the night tidy without spending ages arranging.</p></div>
+        <div class="ck-jm-cell" data-step="5"><span class="ck-jm-cell-label">Pain</span><p>Friends without the app cannot open the frame.</p></div>
+        <div class="ck-jm-cell" data-step="6"><span class="ck-jm-cell-label">Pain</span><p>Empty days could feel like failure if the app nags.</p></div>
+      </div>
+      <div class="ck-jm-grid ck-jm-opp">
+        <div class="ck-jm-cell" data-step="0"><span class="ck-jm-cell-label">Opportunity</span><p>Lead the listing with the shared booth and Korean theme; strips carry a small watermark that links back.</p></div>
+        <div class="ck-jm-cell" data-step="1"><span class="ck-jm-cell-label">Opportunity</span><p>No sign-up; one big shoot button; a sample filled page shows what the diary becomes.</p></div>
+        <div class="ck-jm-cell" data-step="2"><span class="ck-jm-cell-label">Opportunity</span><p>Event templates (concert, festival, trip) as a starting point; decorating never blocks shooting.</p></div>
+        <div class="ck-jm-cell" data-step="3"><span class="ck-jm-cell-label">Opportunity</span><p>Same-room booth works offline; screen flash for dark venues; retake one cut, not all four.</p></div>
+        <div class="ck-jm-cell" data-step="4"><span class="ck-jm-cell-label">Opportunity</span><p>Auto-paste with a natural tilt; move, resize and rotate only if she wants to.</p></div>
+        <div class="ck-jm-cell" data-step="5"><span class="ck-jm-cell-label">Opportunity</span><p>Frame links open the App Store for non-users; high-res export; every share brings new users.</p></div>
+        <div class="ck-jm-cell" data-step="6"><span class="ck-jm-cell-label">Opportunity</span><p>Gentle stamps for filled days, no streak pressure; weekly frame drops give a reason to return.</p></div>
+      </div>
+
+      <div class="ck-callout ck-jm-note">
+        <span class="ck-callout-label">What the journey changed</span>
+        <p>The biggest dip is stage 02: paying $0.99 for an app when free ones exist felt like a gamble. That single low point moved the business model from paid-upfront to a free core with an optional Chuokam Plus. The two peaks, the countdown and the strip reveal, are the moments the design protects first: no paywall, no pop-up, nothing between the shutter and the page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 / PRD -->
+  <section class="case-section" id="case-prd">
+    <div class="case-section-header">
+      <span class="case-section-number">06 /</span>
       <span class="case-section-name">Product Requirements</span>
       <div class="case-section-line"></div>
     </div>
@@ -278,10 +410,10 @@
     </div>
   </section>
 
-  <!-- 06 / AI DESIGN PROCESS -->
+  <!-- 07 / AI DESIGN PROCESS -->
   <section class="case-section ck-ai-section" id="case-ai">
     <div class="case-section-header">
-      <span class="case-section-number">06 /</span>
+      <span class="case-section-number">07 /</span>
       <span class="case-section-name">AI Design Process</span>
       <div class="case-section-line"></div>
     </div>
@@ -305,7 +437,7 @@
       <li class="ck-step">
         <div class="ck-step-head"><span class="ck-step-num">01</span><span class="ck-step-date">Dec 06</span></div>
         <h3>Research &amp; PRD</h3>
-        <p>Briefed the AI on the idea and had it run market sizing, a competitor table and a monetization study across 30+ sources. I rewrote the positioning and set the non-goals. Output: a 11-section PRD with features, flows, metrics and a 13-week roadmap.</p>
+        <p>Briefed the AI on the idea and had it run market sizing, a competitor table and a monetization study across 30+ sources. I rewrote the positioning and set the non-goals. Output: an 11-section PRD with features, flows, metrics and a 13-week roadmap.</p>
         <span class="ck-step-tool">Claude &middot; Google Docs</span>
       </li>
       <li class="ck-step">
@@ -341,14 +473,44 @@
     </ol>
 
     <div class="ck-ai-artifacts">
-      <figure class="ck-figure ck-figure--half">
-        <img src="assets/chuokam/tap-map.webp" alt="Tap map table listing every button on every screen and where it goes" loading="lazy">
-        <figcaption>Tap map: every button on v.2 and where it goes. Prototype links match the table.</figcaption>
-      </figure>
+      <div class="ck-tapmap">
+        <div class="ck-tapmap-head">
+          <span class="ck-callout-label">Tap map &middot; what each button does</span>
+          <p>Every tappable button on v.2 and where it goes. Prototype links match this table; the build follows it. An excerpt:</p>
+        </div>
+        <div class="ck-tapmap-table">
+          <div class="ck-tapmap-row ck-tapmap-row--head"><span>Screen</span><span>Tap</span><span>Goes to</span><span>Note</span></div>
+          <div class="ck-tapmap-group">First launch</div>
+          <div class="ck-tapmap-row"><span>A1 Welcome</span><span>Start</span><span>A2 Onboarding &middot; Shoot</span><span>&mdash;</span></div>
+          <div class="ck-tapmap-row"><span>A5 Camera permission</span><span>Allow / Not now</span><span>B1-T1 Tour &middot; Diary tab</span><span>iOS camera prompt shows on Allow</span></div>
+          <div class="ck-tapmap-row"><span>B1-T3 Tour</span><span>Got it</span><span>B1 Today &middot; Empty</span><span>Tours show once</span></div>
+          <div class="ck-tapmap-group">Diary (daily use)</div>
+          <div class="ck-tapmap-row"><span>B1 Today &middot; Empty</span><span>Take booth photos</span><span>C2 Mirror check</span><span>&mdash;</span></div>
+          <div class="ck-tapmap-row"><span>B1 / B2</span><span>Swipe right (prev peek)</span><span>B3 Another day</span><span>Swipe left on B3 &rarr; B1</span></div>
+          <div class="ck-tapmap-row"><span>B2-D Delete confirm</span><span>Delete / Cancel</span><span>B1 &middot; Page deleted / B2</span><span>Toast "Page deleted &middot; Undo" 3 s</span></div>
+          <div class="ck-tapmap-group">Edit a page</div>
+          <div class="ck-tapmap-row"><span>B2-E Edit page</span><span>&larr; Back</span><span>B2-EX Leave without saving</span><span>Only if something changed, else B2</span></div>
+          <div class="ck-tapmap-row"><span>B2-E1 Sticker picker</span><span>Sticker cell</span><span>B2-E6 Item added</span><span>Close or tap outside &rarr; B2-E</span></div>
+          <div class="ck-tapmap-row"><span>B2-E5 Place</span><span>Use current location</span><span>B2-E5c Place added</span><span>Denied: search only</span></div>
+          <div class="ck-tapmap-group">Take a picture</div>
+          <div class="ck-tapmap-row"><span>C2 Mirror check</span><span>Shutter</span><span>C4 Countdown</span><span>&mdash;</span></div>
+          <div class="ck-tapmap-row"><span>C4 &rarr; C5</span><span>Auto (2 s each)</span><span>C5 Shooting &rarr; C6 Select photos</span><span>&mdash;</span></div>
+          <div class="ck-tapmap-row"><span>C6b Pick a frame</span><span>Make my strip</span><span>C7 Reveal</span><span>Strip auto-saves to today</span></div>
+          <div class="ck-tapmap-row"><span>C7 Reveal</span><span>See today's page</span><span>B2 Today &middot; Pasted</span><span>No stickers yet: decorate later</span></div>
+        </div>
+        <p class="ck-tapmap-foot">62 rows in the full map, grouped into five flows: first launch, daily use, edit a page, take a picture, add from Photos.</p>
+      </div>
       <div class="ck-ai-side">
-        <figure class="ck-figure">
-          <img src="assets/chuokam/flow-overview.webp" alt="How it fits together: main path, optional decorate, side doors, free user, edge cases" loading="lazy">
-        </figure>
+        <div class="ck-fits">
+          <span class="ck-callout-label">How it fits together</span>
+          <dl>
+            <dt>Main path &middot; take a picture</dt><dd>Welcome &rarr; onboarding &rarr; camera access &rarr; tour &rarr; Today &rarr; camera &rarr; countdown &rarr; shooting &rarr; select photos &rarr; pick a frame &rarr; reveal &rarr; today's page. The strip saves on its own.</dd>
+            <dt>Optional &middot; decorate the diary</dt><dd>From a filled page: edit page (title, color, stickers, text, doodle, date, place). Share sits in the top bar; the calendar opens from the date.</dd>
+            <dt>Side doors</dt><dd>Add from Photos, make your own frame, profile and settings.</dd>
+            <dt>Part 2 &middot; Plus</dt><dd>Same app with paid moments: the Plus card, sticker packs, Plus colors in Make your own, the end of the free week and each plan state.</dd>
+            <dt>Part 3 &middot; edge cases</dt><dd>Side states that return to the main path. Each card keeps its Korean guide note.</dd>
+          </dl>
+        </div>
         <div class="ck-callout ck-callout--tall">
           <span class="ck-callout-label">Where the human stayed in the loop</span>
           <ul class="ck-list">
@@ -362,15 +524,28 @@
     </div>
   </section>
 
-  <!-- 07 / BRAND & DESIGN SYSTEM -->
+  <!-- 08 / BRAND & DESIGN SYSTEM -->
   <section class="case-section" id="case-system">
     <div class="case-section-header">
-      <span class="case-section-number">07 /</span>
+      <span class="case-section-number">08 /</span>
       <span class="case-section-name">Brand &amp; Design System</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">WARM PAPER, TERRACOTTA INK AND <span class="accent">HANDWRITTEN NOTES</span>.</h2>
     <p class="case-body">The system is built so Korean can be added later without new fonts: Noto Serif KR for display, Noto Sans KR for UI and Gaegu for handwriting all support Hangul. Instrument Serif Italic and IBM Plex Mono are Latin-only accents for titles, dates and stamps.</p>
+
+    <div class="ck-brand">
+      <div class="ck-brand-mark">
+        <span class="ck-brand-word">Chuokam</span>
+        <span class="ck-brand-kr">추억함</span>
+        <span class="ck-brand-tag">PHOTO DIARY</span>
+      </div>
+      <div class="ck-brand-alts">
+        <div class="ck-brand-alt"><span style="font-family:'Noto Serif KR',serif;font-weight:700;font-size:34px;letter-spacing:2px;">CHUOKAM</span><span class="ck-brand-alt-sub" style="font-family:'Instrument Serif',serif;font-style:italic;color:#c9623f;">photo diary</span><small>Serif + script</small></div>
+        <div class="ck-brand-alt"><span style="font-family:'Gaegu',cursive;font-weight:700;font-size:44px;">추억함</span><span class="ck-brand-alt-sub">C H U O K A M</span><small>Korean brush</small></div>
+        <div class="ck-brand-alt"><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:44px;">Chuokam</span><span class="ck-brand-alt-sub">추 억 함 &middot; 2026</span><small>Elegant script, chosen</small></div>
+      </div>
+    </div>
 
     <div class="ck-tokens">
       <div class="ck-token-group">
@@ -405,15 +580,21 @@
       </div>
     </div>
 
-    <div class="ck-system-grid">
-      <figure class="ck-figure">
-        <img src="assets/chuokam/logo-concepts.webp" alt="Nine Chuokam logo concepts in brush, script, serif and badge styles" loading="lazy">
-        <figcaption>Nine logo directions. The elegant italic script won: it reads as a signature on a diary page.</figcaption>
-      </figure>
-      <figure class="ck-figure">
-        <img src="assets/chuokam/ds-type.webp" alt="Typography scale from Display XL to Mono Stamp" loading="lazy">
-        <figcaption>Type scale: display, headings, italic accents, body, labels, handwriting and mono stamps.</figcaption>
-      </figure>
+    <div class="ck-type">
+      <div class="ck-type-paper">
+        <div class="ck-type-row"><span class="ck-type-meta">Display / XL<br><em>Noto Serif KR Bold &middot; 40/48</em></span><span class="ck-type-sample" style="font-family:'Noto Serif KR',serif;font-weight:700;font-size:40px;line-height:48px;">Today&rsquo;s memory</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Heading / H1<br><em>Noto Serif KR SemiBold &middot; 24/32</em></span><span class="ck-type-sample" style="font-family:'Noto Serif KR',serif;font-weight:600;font-size:24px;line-height:32px;">Jeju trip, day two</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Accent / Italic L<br><em>Instrument Serif Italic &middot; 32/36</em></span><span class="ck-type-sample" style="font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;line-height:36px;color:#b04e2d;">December 2026</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Body / M<br><em>Noto Sans KR Regular &middot; 14/22</em></span><span class="ck-type-sample" style="font-family:'Noto Sans KR',sans-serif;font-size:14px;line-height:22px;">A salty morning by the sea. Wrote postcards at the caf&eacute;.</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Label / M<br><em>Noto Sans KR Medium &middot; 14/20</em></span><span class="ck-type-sample" style="font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:14px;line-height:20px;">Take photo &middot; Decorate</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Handwriting / L<br><em>Gaegu Bold &middot; 24/30</em></span><span class="ck-type-sample" style="font-family:'Gaegu',cursive;font-weight:700;font-size:24px;line-height:30px;">Palace day with Minji :)</span></div>
+        <div class="ck-type-row"><span class="ck-type-meta">Mono / Stamp<br><em>IBM Plex Mono Bold &middot; 14/18</em></span><span class="ck-type-sample" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;line-height:18px;letter-spacing:2px;color:#8e2f3c;">DEC 06 &middot; 2026</span></div>
+      </div>
+      <div class="ck-type-side">
+        <div class="ck-spec"><span class="ck-token-label">Spacing</span><div class="ck-spec-scale"><i style="--s:4px"></i><i style="--s:8px"></i><i style="--s:12px"></i><i style="--s:16px"></i><i style="--s:20px"></i><i style="--s:24px"></i><i style="--s:32px"></i><i style="--s:40px"></i><i style="--s:48px"></i></div><p>2 &middot; 4 &middot; 8 &middot; 12 &middot; 16 &middot; 20 &middot; 24 &middot; 32 &middot; 40 &middot; 48</p></div>
+        <div class="ck-spec"><span class="ck-token-label">Radius</span><div class="ck-spec-radius"><i style="--r:2px"></i><i style="--r:6px"></i><i style="--r:12px"></i><i style="--r:20px"></i><i style="--r:28px"></i><i style="--r:999px"></i></div><p>xs 2 &middot; sm 6 &middot; md 12 &middot; lg 20 &middot; xl 28 &middot; full</p></div>
+        <div class="ck-spec"><span class="ck-token-label">Elevation &amp; texture</span><div class="ck-spec-shadows"><i class="ck-sh-paper"></i><i class="ck-sh-card"></i><i class="ck-sh-polaroid"></i><i class="ck-sh-lifted"></i></div><p>Paper &middot; Card &middot; Polaroid &middot; Lifted, over a paper grain texture</p></div>
+      </div>
     </div>
 
     <h3 class="ck-h3" style="margin-top:72px;">Seoul, one sticker at a time</h3>
@@ -430,85 +611,106 @@
     </div>
   </section>
 
-  <!-- 08 / USER FLOWS -->
+  <!-- 09 / USER FLOWS -->
   <section class="case-section" id="case-flows">
     <div class="case-section-header">
-      <span class="case-section-number">08 /</span>
+      <span class="case-section-number">09 /</span>
       <span class="case-section-name">User Flows</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">FIRST STRIP ON TODAY'S PAGE IN <span class="accent">UNDER 60 SECONDS</span>.</h2>
-    <p class="case-body">No account, a four-screen intro, camera permission, then today's page with one big shoot button. The main path is camera &rarr; countdown &rarr; shooting &rarr; pick four &rarr; pick a frame &rarr; reveal. The strip saves to today on its own; decorating is optional and never blocks saving.</p>
+    <p class="case-body">No account, a four-screen intro, camera permission, then today's page with one big shoot button. The strip saves to today on its own; decorating is optional and never blocks saving. Screen codes match the Figma file and the tap map.</p>
 
-    <figure class="ck-figure ck-figure--flow">
-      <img src="assets/chuokam/flow-launch.webp" alt="First launch flow: welcome, three onboarding pages, camera permission and a three-step tour" loading="lazy">
-      <figcaption>1 &middot; First launch. Eight screens, shown once.</figcaption>
-    </figure>
-    <figure class="ck-figure ck-figure--flow">
-      <img src="assets/chuokam/flow-camera.webp" alt="Take a picture flow: mirror check, layout and timer pickers, countdown, shooting, select photos, pick a frame, reveal" loading="lazy">
-      <figcaption>6 &middot; Take a picture (4-cut). Twelve screens; red chips are the real prototype links.</figcaption>
-    </figure>
-    <figure class="ck-figure ck-figure--flow">
-      <img src="assets/chuokam/flow-plus.webp" alt="Get Plus flow: first strip added card, yearly and monthly paywall, App Store confirm, welcome, profile states" loading="lazy">
-      <figcaption>A &middot; Get Plus. The one-time card appears after the first strip is pasted, at the moment of highest excitement.</figcaption>
-    </figure>
+    <div class="ck-flow">
+      <div class="ck-flow-head"><span class="ck-flow-num">1</span><h3>First launch</h3><span class="ck-flow-count">8 screens &middot; shown once</span></div>
+      <div class="ck-flow-track">
+        <div class="ck-node"><span>A1</span>Welcome</div>
+        <div class="ck-node"><span>A2</span>Onboarding &middot; Shoot</div>
+        <div class="ck-node"><span>A3</span>Onboarding &middot; Decorate</div>
+        <div class="ck-node"><span>A4</span>Onboarding &middot; Diary</div>
+        <div class="ck-node ck-node--sys"><span>A5</span>Camera permission</div>
+        <div class="ck-node"><span>B1-T1</span>Tour &middot; Diary tab</div>
+        <div class="ck-node"><span>B1-T2</span>Tour &middot; Camera button</div>
+        <div class="ck-node ck-node--end"><span>B1</span>Today &middot; Empty</div>
+      </div>
+    </div>
+
+    <div class="ck-flow">
+      <div class="ck-flow-head"><span class="ck-flow-num">6</span><h3>Take a picture (4-cut) &middot; main flow</h3><span class="ck-flow-count">12 screens</span></div>
+      <div class="ck-flow-track">
+        <div class="ck-node"><span>C2</span>Mirror check</div>
+        <div class="ck-node ck-node--opt"><span>C2a&ndash;d</span>Layout &middot; Timer &middot; More</div>
+        <div class="ck-node"><span>C4</span>Countdown "하나, 둘, 셋!"</div>
+        <div class="ck-node"><span>C5</span>Shooting &middot; 6 shots</div>
+        <div class="ck-node"><span>C6</span>Pick 4 of 6</div>
+        <div class="ck-node"><span>C6b</span>Pick a frame</div>
+        <div class="ck-node ck-node--opt"><span>C6c</span>Make your own</div>
+        <div class="ck-node ck-node--end"><span>C7</span>Reveal &middot; saved to today</div>
+      </div>
+    </div>
+
+    <div class="ck-flow">
+      <div class="ck-flow-head"><span class="ck-flow-num">A</span><h3>Get Plus</h3><span class="ck-flow-count">9 screens &middot; every step dismissible</span></div>
+      <div class="ck-flow-track">
+        <div class="ck-node"><span>Plus A1</span>First strip added card</div>
+        <div class="ck-node"><span>A2</span>Plus &middot; Yearly</div>
+        <div class="ck-node ck-node--opt"><span>A2b</span>Plus &middot; Monthly</div>
+        <div class="ck-node ck-node--sys"><span>A3</span>App Store confirm</div>
+        <div class="ck-node"><span>A4</span>Welcome to Plus</div>
+        <div class="ck-node ck-node--end"><span>A5</span>Profile &middot; Plus member</div>
+      </div>
+    </div>
+    <div class="ck-flow-legend"><span><i class="ck-node-dot"></i>screen</span><span><i class="ck-node-dot ck-node-dot--opt"></i>optional branch</span><span><i class="ck-node-dot ck-node-dot--sys"></i>system sheet</span><span><i class="ck-node-dot ck-node-dot--end"></i>back on today's page</span></div>
   </section>
 
-  <!-- 09 / HI-FIDELITY DESIGN -->
-  <section class="case-section" id="case-hifi">
-    <div class="case-section-header">
-      <span class="case-section-number">09 /</span>
-      <span class="case-section-name">Hi-Fidelity Design</span>
-      <div class="case-section-line"></div>
-    </div>
-    <h2 class="case-heading">THE <span class="accent">SCREENS</span></h2>
-
-    <h3 class="ck-h3">Onboarding: shoot, decorate, keep</h3>
-    <div class="ck-phones ck-phones--4">
-      <figure class="ck-phone"><img src="assets/chuokam/s-a1.webp" alt="Welcome screen with a polaroid and a dancheong strip" loading="lazy"><figcaption>A1 Welcome</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-a2.webp" alt="Onboarding: shoot like a photo booth" loading="lazy"><figcaption>A2 Shoot</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-a3.webp" alt="Onboarding: decorate it like a story" loading="lazy"><figcaption>A3 Decorate</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-a4.webp" alt="Onboarding: every day becomes a page" loading="lazy"><figcaption>A4 Diary</figcaption></figure>
-    </div>
-
-    <h3 class="ck-h3">The booth: countdown to reveal</h3>
-    <div class="ck-phones ck-phones--6">
-      <figure class="ck-phone"><img src="assets/chuokam/s-cam-layout.webp" alt="Camera with layout picker: 4-cut, 2 by 2, 6-cut, single" loading="lazy"><figcaption>C2a Layout picker</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-countdown.webp" alt="Countdown showing 1 with a V-sign pose idea" loading="lazy"><figcaption>C4 Countdown</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-flash.webp" alt="Screen flash while shooting shot 3 of 6" loading="lazy"><figcaption>C5 Shooting</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-pick.webp" alt="Choose your favorite shots: six shots, four picked in order" loading="lazy"><figcaption>C6 Pick 4 of 6</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-frame.webp" alt="Pick a frame: Classic, Dancheong, Best friends or your own" loading="lazy"><figcaption>C6b Pick a frame</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-reveal.webp" alt="Your strip is ready, saved to today's page" loading="lazy"><figcaption>C7 Reveal</figcaption></figure>
-    </div>
-
-    <h3 class="ck-h3">The diary: today, decorate, share</h3>
-    <div class="ck-phones ck-phones--6">
-      <figure class="ck-phone"><img src="assets/chuokam/s-b1.webp" alt="Today's page is blank with Add Photos and Take photos buttons" loading="lazy"><figcaption>B1 Today &middot; empty</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-b2.webp" alt="Today's page with a polaroid, a strip, a heart sticker and a place tag" loading="lazy"><figcaption>B2 Today &middot; pasted</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-edit.webp" alt="Edit page with transform handles and a Sticker, Text, Doodle, Date, Place toolbar" loading="lazy"><figcaption>B2-E Edit page</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-title.webp" alt="Edit title with size slider, color swatches and font chips" loading="lazy"><figcaption>B2-ET Edit title</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-stickers-kr.webp" alt="Korean sticker picker with tteokbokki, son-heart, bungeoppang and more" loading="lazy"><figcaption>B2-E1 Korean stickers</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-share.webp" alt="Share sheet: whole page or one item, to Instagram, save image or more" loading="lazy"><figcaption>B2-S Share</figcaption></figure>
-    </div>
-
-    <h3 class="ck-h3">Make it yours</h3>
-    <div class="ck-phones ck-phones--4">
-      <figure class="ck-phone"><img src="assets/chuokam/s-makeown.webp" alt="Make your own frame: color tab with frame colors and paper textures" loading="lazy"><figcaption>C6c Make your own</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-stickers.webp" alt="Doodle sticker picker" loading="lazy"><figcaption>B2-E1 Doodles</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-calendar.webp" alt="December calendar with photo thumbnails on filled days" loading="lazy"><figcaption>G1 Calendar</figcaption></figure>
-      <figure class="ck-phone"><img src="assets/chuokam/s-profile.webp" alt="Profile: 42 days filled, 67 strips, 5 frames made, this week's filled days" loading="lazy"><figcaption>H1 Profile</figcaption></figure>
-    </div>
-
-    <figure class="ck-figure ck-wall">
-      <img src="assets/chuokam/all-screens-wall.webp" alt="Wall of all 200+ Chuokam screens organised in rows by flow" loading="lazy">
-      <figcaption>Every screen in the paid-user section: first launch, diary, share, edit, place, camera, other layouts, make your own and add from Photos.</figcaption>
-    </figure>
-  </section>
-
-  <!-- 10 / MONETIZATION -->
-  <section class="case-section" id="case-plus">
+  <!-- 10 / PROTOTYPE -->
+  <section class="case-section ck-proto-section" id="case-proto">
     <div class="case-section-header">
       <span class="case-section-number">10 /</span>
+      <span class="case-section-name">Prototype</span>
+      <div class="case-section-line"></div>
+    </div>
+    <div class="ck-proto">
+      <div class="ck-proto-text">
+        <h2 class="case-heading">A RECORD OF THE <span class="accent">PROTOTYPE</span></h2>
+        <p class="case-body">The tappable prototype, built on the same tokens as the Figma file, walked through once from first launch to sharing a page. This is the build testers used in week one.</p>
+        <ol class="ck-proto-steps">
+          <li><span>00:00</span>Welcome and three onboarding pages</li>
+          <li><span>00:07</span>Camera permission, two-step tour, swipe tutorial</li>
+          <li><span>00:12</span>Today's empty page &rarr; Start today's page sheet</li>
+          <li><span>00:15</span>Strip pasted on today; swipe to yesterday and back</li>
+          <li><span>00:20</span>Edit page: title in Serif, terracotta, then Handwriting</li>
+          <li><span>00:31</span>Save, then Share: whole page or one item</li>
+        </ol>
+        <p class="ck-proto-note">The prototype runs in the browser at phone size. Camera, calendar, album and profile were stubbed with "not in this prototype yet" toasts so testers could not get lost.</p>
+      </div>
+      <div class="ck-device ck-device--video">
+        <div class="ck-device-screen">
+          <video autoplay loop muted playsinline preload="metadata" poster="assets/chuokam/prototype-phone-poster.jpg">
+            <source src="assets/chuokam/prototype-phone.mp4" type="video/mp4">
+          </video>
+          <span class="ck-device-island"></span>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="ck-h3" style="margin-top:88px;">Key screens</h3>
+    <div class="ck-devices ck-devices--4">
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-cam-layout.webp" alt="Camera with layout picker" loading="lazy"><span class="ck-device-island"></span></div><figcaption>C2a Layout picker</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-countdown.webp" alt="Countdown with a V-sign pose idea" loading="lazy"><span class="ck-device-island"></span></div><figcaption>C4 Countdown</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-pick.webp" alt="Choose your favorite shots" loading="lazy"><span class="ck-device-island"></span></div><figcaption>C6 Pick 4 of 6</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-reveal.webp" alt="Your strip is ready" loading="lazy"><span class="ck-device-island"></span></div><figcaption>C7 Reveal</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-b2.webp" alt="Today's page with a polaroid and a strip" loading="lazy"><span class="ck-device-island"></span></div><figcaption>B2 Today &middot; pasted</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-edit.webp" alt="Edit page with transform handles" loading="lazy"><span class="ck-device-island"></span></div><figcaption>B2-E Edit page</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-stickers-kr.webp" alt="Korean sticker picker" loading="lazy"><span class="ck-device-island"></span></div><figcaption>B2-E1 Korean stickers</figcaption></figure>
+      <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-makeown.webp" alt="Make your own frame" loading="lazy"><span class="ck-device-island"></span></div><figcaption>C6c Make your own</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 11 / MONETIZATION -->
+  <section class="case-section" id="case-plus">
+    <div class="case-section-header">
+      <span class="case-section-number">11 /</span>
       <span class="case-section-name">Monetization</span>
       <div class="case-section-line"></div>
     </div>
@@ -529,26 +731,42 @@
       <div class="ck-rule"><span>03</span>At most one unprompted Plus offer a week, never on app open, never during the countdown.</div>
       <div class="ck-rule"><span>04</span>Never lock what used to be free. The local diary is free forever; cloud backup can be a perk.</div>
     </div>
-    <figure class="ck-figure">
-      <img src="assets/chuokam/payments-screens.webp" alt="Payments screens: Get Plus, sticker packs, make your own with Plus colors, end of free week, profile plan states, every sticker pack" loading="lazy">
-      <figcaption>Part 2 of the final design: Plus, sticker packs and every plan state the profile can be in.</figcaption>
-    </figure>
+
+    <h3 class="ck-h3" style="margin-top:72px;">Paywall moments, mapped to screens</h3>
+    <div class="ck-table-wrap ck-table-wrap--tight">
+      <table class="ck-table ck-table--moments">
+        <thead><tr><th>Screen</th><th>What the user sees</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>A1&ndash;A5 Onboarding</td><td>No paywall. Welcome, shoot, decorate and diary intros, then camera permission.</td><td>Value first; never block the first strip.</td></tr>
+          <tr><td>C7 Reveal &middot; P3 Strip added</td><td>One-time Plus card after the first strip is pasted on today's page.</td><td>Shown once, dismissible, at the moment of highest excitement.</td></tr>
+          <tr><td>C2 Mirror check</td><td>Premium filters next to free ones with a small crown; live preview is free.</td><td>Ask only when the user saves.</td></tr>
+          <tr><td>E1&ndash;E7 Frame creator</td><td>Saving a 4th custom frame opens a soft paywall.</td><td>Existing frames stay usable; the limit is shown before the user starts.</td></tr>
+          <tr><td>E6 Sticker picker</td><td>Pack tabs show Plus or a price; the AI tab shows tries left.</td><td>Transparent counts, no surprise caps.</td></tr>
+          <tr><td>F1 Share &middot; F2 QR</td><td>Watermark toggle labelled "Remove with Plus".</td><td>Never block sharing or QR downloads.</td></tr>
+          <tr><td>G2 Recap &middot; G4 Last year</td><td>Free; optional Plus recap themes.</td><td>Never put memories behind a paywall.</td></tr>
+          <tr><td>H1 Me &middot; H2 Settings</td><td>Plus status card, Manage plan, Restore purchases, milestone nudges.</td><td>Main buy entry point; restore is required by the App Store.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
-  <!-- 11 / EDGE CASES & HANDOFF -->
+  <!-- 12 / EDGE CASES & HANDOFF -->
   <section class="case-section" id="case-edge">
     <div class="case-section-header">
-      <span class="case-section-number">11 /</span>
+      <span class="case-section-number">12 /</span>
       <span class="case-section-name">Edge Cases &amp; Handoff</span>
       <div class="case-section-line"></div>
     </div>
     <h2 class="case-heading">36 SIDE STATES THAT RETURN TO THE <span class="accent">MAIN PATH</span>.</h2>
     <p class="case-body">Permissions turned off, a call during shooting, no photos on the phone, a page that is full, a place search with no internet, a renewal that fails. Each card keeps a Korean guide note so the build gets the intent, not only the picture.</p>
+    <div class="ck-edge-groups">
+      <span class="ck-tag">E1 Permissions &middot; 5</span><span class="ck-tag">E2 Shooting interrupted &middot; 5</span><span class="ck-tag">E3 Adding photos &middot; 4</span><span class="ck-tag">E4 Diary &amp; calendar &middot; 8</span><span class="ck-tag">E5 Notes &amp; places &middot; 5</span><span class="ck-tag">E6 Sharing, frames, profile &middot; 8</span><span class="ck-tag">E7&ndash;E9 Sizes &amp; titles</span><span class="ck-tag">E10 Payment problems &middot; 4</span>
+    </div>
     <div class="ck-edge">
-      <div class="ck-phones ck-phones--3">
-        <figure class="ck-phone"><img src="assets/chuokam/s-edge-paused.webp" alt="Shooting paused dialog: you left the camera for a moment, your 2 shots are still here" loading="lazy"><figcaption>E2-1 Call or app switch</figcaption></figure>
-        <figure class="ck-phone"><img src="assets/chuokam/s-edge-future.webp" alt="A day that hasn't come: this page opens tomorrow" loading="lazy"><figcaption>E4-1 A day that hasn't come</figcaption></figure>
-        <figure class="ck-phone"><img src="assets/chuokam/s-edge-offline.webp" alt="Add a place with no internet connection; everything else still works" loading="lazy"><figcaption>E5-4 No internet</figcaption></figure>
+      <div class="ck-devices ck-devices--3">
+        <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-edge-paused.webp" alt="Shooting paused dialog" loading="lazy"><span class="ck-device-island"></span></div><figcaption>E2-1 Call or app switch</figcaption></figure>
+        <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-edge-future.webp" alt="A day that hasn't come" loading="lazy"><span class="ck-device-island"></span></div><figcaption>E4-1 A day that hasn't come</figcaption></figure>
+        <figure class="ck-device"><div class="ck-device-screen"><img src="assets/chuokam/s-edge-offline.webp" alt="No internet while adding a place" loading="lazy"><span class="ck-device-island"></span></div><figcaption>E5-4 No internet</figcaption></figure>
       </div>
       <div class="ck-handoff">
         <span class="ck-callout-label">Dev status, Dec 12 (iOS simulator)</span>
@@ -561,10 +779,10 @@
     </div>
   </section>
 
-  <!-- 12 / MARKETING SITE -->
+  <!-- 13 / MARKETING SITE -->
   <section class="case-section" id="case-site">
     <div class="case-section-header">
-      <span class="case-section-number">12 /</span>
+      <span class="case-section-number">13 /</span>
       <span class="case-section-name">Marketing Site</span>
       <div class="case-section-line"></div>
     </div>
@@ -572,17 +790,24 @@
       <div class="ck-site-text">
         <h2 class="case-heading">EVERY DAY, A PAGE <span class="accent">WORTH KEEPING</span>.</h2>
         <p class="case-body">The company site repeats the app's language: how it works in three steps, the frame editor, the sticker sheet and a Seongsu pop-up paper shop with goods designed from the same tokens. Pop-up dates, goods and prices are placeholders to confirm.</p>
+        <ul class="ck-list" style="margin-top:24px;">
+          <li>Hero: "Every day, a page worth keeping" with the phone and a washi-tape marquee</li>
+          <li>How it works: Shoot &middot; Decorate &middot; Keep</li>
+          <li>Frame editor and the Seoul sticker sheet</li>
+          <li>Paper shop: sticker packs, washi tape, dated notebook, 4-cut print kit, stamps</li>
+        </ul>
       </div>
-      <figure class="ck-figure ck-site-shot">
-        <img src="assets/chuokam/website.webp" alt="Chuokam marketing site: hero, how it works, frame editor, stickers, paper shop and footer" loading="lazy">
-      </figure>
+      <div class="ck-browser">
+        <div class="ck-browser-bar"><i></i><i></i><i></i><span>chuokam.app</span></div>
+        <div class="ck-browser-body"><img src="assets/chuokam/website.webp" alt="Chuokam marketing site" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
-  <!-- 13 / OUTCOMES -->
+  <!-- 14 / OUTCOMES -->
   <section class="case-section" id="case-outcomes">
     <div class="case-section-header">
-      <span class="case-section-number">13 /</span>
+      <span class="case-section-number">14 /</span>
       <span class="case-section-name">Outcomes &amp; Next</span>
       <div class="case-section-line"></div>
     </div>
@@ -702,15 +927,16 @@
         <button data-target="case-problem" class="kino-progress-btn">02 Problem</button>
         <button data-target="case-research" class="kino-progress-btn">03 Research</button>
         <button data-target="case-users" class="kino-progress-btn">04 Personas</button>
-        <button data-target="case-prd" class="kino-progress-btn">05 PRD</button>
-        <button data-target="case-ai" class="kino-progress-btn">06 AI Process</button>
-        <button data-target="case-system" class="kino-progress-btn">07 System</button>
-        <button data-target="case-flows" class="kino-progress-btn">08 Flows</button>
-        <button data-target="case-hifi" class="kino-progress-btn">09 Hi-Fi</button>
-        <button data-target="case-plus" class="kino-progress-btn">10 Plus</button>
-        <button data-target="case-edge" class="kino-progress-btn">11 Edge Cases</button>
-        <button data-target="case-site" class="kino-progress-btn">12 Site</button>
-        <button data-target="case-outcomes" class="kino-progress-btn">13 Outcomes</button>
+        <button data-target="case-journey" class="kino-progress-btn">05 Journey</button>
+        <button data-target="case-prd" class="kino-progress-btn">06 PRD</button>
+        <button data-target="case-ai" class="kino-progress-btn">07 AI Process</button>
+        <button data-target="case-system" class="kino-progress-btn">08 System</button>
+        <button data-target="case-flows" class="kino-progress-btn">09 Flows</button>
+        <button data-target="case-proto" class="kino-progress-btn">10 Prototype</button>
+        <button data-target="case-plus" class="kino-progress-btn">11 Plus</button>
+        <button data-target="case-edge" class="kino-progress-btn">12 Edge Cases</button>
+        <button data-target="case-site" class="kino-progress-btn">13 Site</button>
+        <button data-target="case-outcomes" class="kino-progress-btn">14 Outcomes</button>
       </div>
       <div class="kino-progress-nav">
         <a href="index.html">Projects</a>
@@ -758,6 +984,85 @@
   <script src="js/interactions.js"></script>
 
   <script>
+    // Hero prototype video: fade in after a beat, fade out when ended, offer a replay
+    (function() {
+      var heroVid = document.getElementById('ckHeroBgVideo');
+      var replayBtn = document.getElementById('ckReplayBtn');
+      if (!heroVid) return;
+      heroVid.addEventListener('ended', function() {
+        heroVid.style.opacity = '0';
+        if (replayBtn) replayBtn.classList.add('visible');
+      });
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function() {
+          replayBtn.classList.remove('visible');
+          heroVid.currentTime = 0;
+          heroVid.play();
+          heroVid.style.opacity = '0.6';
+        });
+      }
+      setTimeout(function() {
+        var p = heroVid.play();
+        if (p && p.catch) p.catch(function(){});
+        heroVid.style.opacity = '0.6';
+      }, 2000);
+    })();
+
+    // Journey map
+    (function () {
+      var root = document.getElementById('ckJourney');
+      if (!root) return;
+      var steps = [
+        { doing: 'Sees a friend\u2019s four-cut strip on Instagram Stories and a TikTok of \u201cbooth at home vs $12 booth\u201d.', thinking: '\u201cWait, that frame is so cute. Which app is that?\u201d', chips: ['Instagram Story strip', 'TikTok video', 'App Store listing'] },
+        { doing: 'Pays $0.99 (the original plan). The app opens straight onto today\u2019s empty diary page with a soft prompt to shoot.', thinking: '\u201cOK, no account, no ads. Where do I start?\u201d', chips: ['App Store purchase', 'Today (home), empty state'] },
+        { doing: 'Before the show, builds a concert frame: date stamp, the venue, a \uB300\uBC15 sticker. Pinches to resize and twists to rotate.', thinking: '\u201cThis is just like making an Instagram Story.\u201d', chips: ['Frame studio', 'Sticker sheet', 'Date & location stamps'] },
+        { doing: 'Opens the booth, invites friends with a link, picks a \uC190\uD558\uD2B8 pose guide and shoots on the \u201c\uD558\uB098, \uB458, \uC14B!\u201d countdown.', thinking: '\u201cIt feels like a real booth in Koreatown!\u201d', chips: ['Booth camera', 'Shared booth invite', 'Pose guide overlay'] },
+        { doing: 'Watches the strip reveal, then sees it taped onto today\u2019s paper page with the date and place. Adds a short note.', thinking: '\u201cI love that it looks like my old diary.\u201d', chips: ['Strip reveal', 'Diary page editor', 'Washi tape & notes'] },
+        { doing: 'Posts the strip to Instagram Stories, sends it to everyone in the booth and shares the frame with a QR code.', thinking: '\u201cEveryone needs this frame for the next show.\u201d', chips: ['Share sheet', 'Instagram Stories', 'Frame link / QR'] },
+        { doing: 'Swipes back through past days, opens the calendar and gets a \u201cthis day last year\u201d memory weeks later.', thinking: '\u201cMy album is filling up, day by day.\u201d', chips: ['Today (home)', 'Calendar', 'Monthly recap'] }
+      ];
+      var btns = root.querySelectorAll('.ck-jm-step');
+      var pts = root.querySelectorAll('.ck-jm-pt');
+      var cells = root.querySelectorAll('.ck-jm-cell');
+      var doing = document.getElementById('ckJmDoing');
+      var thinking = document.getElementById('ckJmThinking');
+      var chips = document.getElementById('ckJmChips');
+      var detail = root.querySelector('.ck-jm-detail');
+      var current = 0, timer = null, touched = false, inView = false;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function show(n) {
+        current = (n + steps.length) % steps.length;
+        btns.forEach(function (b, k) { b.classList.toggle('is-active', k === current); b.setAttribute('aria-selected', k === current ? 'true' : 'false'); b.tabIndex = k === current ? 0 : -1; });
+        pts.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
+        cells.forEach(function (c) { c.classList.toggle('is-active', Number(c.getAttribute('data-step')) === current); });
+        var s = steps[current];
+        doing.textContent = s.doing;
+        thinking.textContent = s.thinking;
+        chips.innerHTML = s.chips.map(function (c) { return '<span class="ck-chip">' + c + '</span>'; }).join('');
+        detail.classList.remove('is-swap'); void detail.offsetWidth; detail.classList.add('is-swap');
+      }
+      function stop() { touched = true; if (timer) { clearInterval(timer); timer = null; } }
+      function start() { if (touched || reduce || timer || !inView) return; timer = setInterval(function () { show(current + 1); }, 3600); }
+
+      btns.forEach(function (b, k) { b.addEventListener('click', function () { stop(); show(k); }); });
+      pts.forEach(function (p, k) { p.addEventListener('click', function () { stop(); show(k); }); });
+      cells.forEach(function (c) { c.addEventListener('click', function () { stop(); show(Number(c.getAttribute('data-step'))); }); });
+      root.querySelector('.ck-jm-steps').addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); stop(); show(current + 1); btns[current].focus(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); stop(); show(current - 1); btns[current].focus(); }
+        if (e.key === 'Home') { e.preventDefault(); stop(); show(0); btns[0].focus(); }
+        if (e.key === 'End') { e.preventDefault(); stop(); show(steps.length - 1); btns[steps.length - 1].focus(); }
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) start(); else if (timer) { clearInterval(timer); timer = null; }
+        }, { threshold: 0.3 }).observe(root);
+      }
+      show(0);
+    })();
+
     // Progress bar logic
     (function() {
       var bar = document.getElementById('ckProgressBar');
@@ -765,7 +1070,6 @@
       var btns = document.querySelectorAll('.kino-progress-btn');
       var hero = document.querySelector('.case-hero');
       var sections = [];
-
       btns.forEach(function(btn) {
         var target = document.getElementById(btn.dataset.target);
         if (target) sections.push({ el: target, btn: btn });
@@ -774,36 +1078,21 @@
           if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
-
       var nav = document.querySelector('.nav');
-
       window.addEventListener('scroll', function() {
         if (hero) {
           var heroBottom = hero.getBoundingClientRect().bottom;
-          if (heroBottom < 0) {
-            bar.classList.add('visible');
-            if (nav) nav.style.opacity = '0';
-          } else {
-            bar.classList.remove('visible');
-            if (nav) nav.style.opacity = '1';
-          }
+          if (heroBottom < 0) { bar.classList.add('visible'); if (nav) nav.style.opacity = '0'; }
+          else { bar.classList.remove('visible'); if (nav) nav.style.opacity = '1'; }
         }
-
         var scrollTop = window.scrollY;
         var docHeight = document.documentElement.scrollHeight - window.innerHeight;
         var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         fill.style.width = Math.min(pct, 100) + '%';
-
         var current = null;
         var atBottom = (scrollTop + 5) >= docHeight;
-        if (atBottom) {
-          current = sections.length - 1;
-        } else {
-          for (var i = sections.length - 1; i >= 0; i--) {
-            var rect = sections[i].el.getBoundingClientRect();
-            if (rect.top <= 120) { current = i; break; }
-          }
-        }
+        if (atBottom) { current = sections.length - 1; }
+        else { for (var i = sections.length - 1; i >= 0; i--) { var rect = sections[i].el.getBoundingClientRect(); if (rect.top <= 120) { current = i; break; } } }
         btns.forEach(function(b) { b.classList.remove('active'); });
         if (current !== null) {
           sections[current].btn.classList.add('active');

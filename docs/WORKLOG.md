@@ -53,6 +53,12 @@ Compared every section side by side with Figma screenshots rendered through Play
 - Home grid moved to 4 columns with two featured tiles; the "View other projects" strip now holds five tiles on every case study. `style.css?v=17`.
 - Verified at 1920 / 1100 / 400 with no horizontal overflow and no console errors. Not deployed: Netlify is not linked to `main` (confirmed on Dec 27, pushes do not change the live site), so the user needs to drag-and-drop a new build or link the repo.
 
+## 2026-12-27 — Chuokam v2: native components and prototype video
+- Replaced every pasted Figma screenshot with components in the site's dark system: persona cards (KINO frame, Instrument Serif quotes, Gaegu stamps), an interactive seven-stage journey map (steps, SVG emotion curve, Doing / Thinking / Touchpoints panel, Pain and Opportunity rows, auto-cycle), flow diagrams as linked nodes (first launch, take a picture, get Plus), a tap-map table, the wordmark and alternates set in the real fonts, a type specimen on paper, spacing / radius / elevation specs, a paywall-moments table, device frames for the remaining screens and a browser frame for the marketing site.
+- Recorded the HTML prototype with Playwright (41 s, onboarding → tour → today's page → strip → edit title → share) at 1920×1080 for the hero background (fades in after 2 s at 60%, replay button) and at phone size for the Prototype section, which replaced the all-screens wall. Encoded H.264 CRF 26–27, no audio.
+- 14 sections, `style.css?v=18`. Deleted the unused Figma exports from `assets/chuokam/` (now 25 files, 6.1 MB incl. videos). Verified at 1920 / 1300 / 400 with no overflow or console errors.
+- Not published, not deployed: awaiting the user's approval (rule in CLAUDE.md).
+
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.
