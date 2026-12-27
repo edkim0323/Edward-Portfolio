@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=DM+Mono&family=Gaegu:wght@700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#0a0a0a;overflow:hidden;width:1920px;height:1080px}
+#st{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0a0a0a;font-family:'Inter',sans-serif;color:#f0ece4}
+.glow{position:absolute;left:50%;top:50%;width:1400px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center, rgba(201,98,63,.28) 0%, rgba(201,98,63,.08) 40%, transparent 70%);opacity:0}
+.grain{position:absolute;inset:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.5;pointer-events:none;mix-blend-mode:screen}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.big{font-family:'Bebas Neue',sans-serif;font-size:220px;line-height:.9;letter-spacing:-2px;color:#f0ece4;white-space:nowrap}
+.big .a{color:#c9623f}
+.sub{font-family:'Instrument Serif',serif;font-style:italic;font-size:54px;color:#c8c5c0;white-space:nowrap}
+.mono{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:5px;text-transform:uppercase;color:#c9623f}
+.kr{font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:150px;color:#fbf5ea;white-space:nowrap}
+.phone{width:380px;height:823px;background:#141211;border-radius:56px;padding:11px;box-shadow:0 60px 120px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.05);transform-origin:center}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:#fbf5ea}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.phone .di{position:absolute;left:50%;top:13px;transform:translateX(-50%);width:100px;height:29px;border-radius:999px;background:#0b0b0b}
+.phone .flash{position:absolute;inset:0;background:#fff;opacity:0}
+.stk{width:260px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.wm{height:200px}
+.pill{font-family:'Inter',sans-serif;font-weight:500;font-size:22px;color:#0a0a0a;background:#f0ece4;border-radius:999px;padding:18px 34px;white-space:nowrap}
+.cnt{font-family:'Instrument Serif',serif;font-size:360px;color:#fff;text-shadow:0 10px 60px rgba(0,0,0,.6);line-height:1}
+.hand{font-family:'Gaegu',cursive;font-weight:700;font-size:44px;color:#f2da92;white-space:nowrap}
+.strip{width:180px;border-radius:6px;box-shadow:0 40px 60px -20px rgba(0,0,0,.9)}
+.line{height:2px;background:#c9623f;width:0}
+</style></head><body>
+<div id="st">
+  <div class="glow" id="glow"></div>
+  <div class="grain"></div>
+
+  <!-- S1 title -->
+  <div class="el mono" id="s1k" style="left:160px;top:380px">A photo diary &middot; one page a day</div>
+  <img class="el wm" id="s1wm" src="../../assets/chuokam/chuokam-title.png" style="left:160px;top:420px">
+  <div class="el sub" id="s1sub" style="left:166px;top:650px">Every day, a page worth keeping.</div>
+
+  <!-- phones -->
+  <div class="el phone" id="p1" style="left:1150px;top:130px"><div class="scr">
+    <img id="p1a" src="../../assets/chuokam/s-cam-layout.webp">
+    <img id="p1b" src="../../assets/chuokam/s-countdown.webp">
+    <img id="p1c" src="../../assets/chuokam/s-pick.webp">
+    <img id="p1d" src="../../assets/chuokam/s-reveal.webp">
+    <img id="p1e" src="../../assets/chuokam/s-b2.webp">
+    <img id="p1f" src="../../assets/chuokam/s-edit.webp">
+    <div class="flash" id="flash"></div><div class="di"></div></div></div>
+  <div class="el phone" id="p2" style="left:880px;top:200px"><div class="scr"><img id="p2a" src="../../assets/chuokam/s-stickers-kr.webp" style="opacity:1"><div class="di"></div></div></div>
+  <div class="el phone" id="p3" style="left:1540px;top:200px"><div class="scr"><img id="p3a" src="../../assets/chuokam/s-makeown.webp" style="opacity:1"><div class="di"></div></div></div>
+
+  <!-- S2 shoot -->
+  <div class="el big" id="s2" style="left:160px;top:330px">SHOOT<br>LIKE A <span class="a">BOOTH.</span></div>
+  <div class="el kr" id="cntk" style="left:160px;top:380px">하나, 둘, 셋!</div>
+  <div class="el mono" id="cntm" style="left:166px;top:610px">countdown &middot; six shots &middot; keep your best four</div>
+  <div class="el cnt" id="c3" style="left:1180px;top:300px">3</div>
+  <div class="el cnt" id="c2" style="left:1180px;top:300px">2</div>
+  <div class="el cnt" id="c1" style="left:1215px;top:300px">1</div>
+
+  <!-- S3 pick -->
+  <div class="el big" id="s3" style="left:160px;top:330px">PICK YOUR<br><span class="a">BEST FOUR.</span></div>
+  <div class="el mono" id="s3m" style="left:166px;top:760px">then a frame &middot; classic, dancheong, best friends, your own</div>
+
+  <!-- S4 decorate -->
+  <div class="el big" id="s4" style="left:160px;top:330px;font-size:170px">DECORATE<br>IT LIKE A <span class="a">STORY.</span></div>
+  <div class="el hand" id="s4h" style="left:166px;top:770px">pinch to resize &middot; twist to rotate</div>
+  <img class="el stk" id="k1" src="../../assets/chuokam/sticker-hanok-gate.webp" style="left:900px;top:90px;width:220px">
+  <img class="el stk" id="k2" src="../../assets/chuokam/sticker-gyeonghoeru.webp" style="left:1570px;top:600px;width:300px">
+  <img class="el stk" id="k3" src="../../assets/chuokam/sticker-dancheong.webp" style="left:1600px;top:120px;width:200px">
+  <img class="el stk" id="k4" src="../../assets/chuokam/sticker-sejong.webp" style="left:920px;top:700px;width:200px">
+
+  <!-- S5 keep -->
+  <div class="el big" id="s5" style="left:160px;top:150px;font-size:130px">EVERY DAY<br>BECOMES <span class="a">A PAGE.</span></div>
+  <div class="el sub" id="s5s" style="left:166px;top:420px;font-size:38px">Swipe back through your days.<br>Your album fills itself.</div>
+
+  <!-- S6 close -->
+  <img class="el wm" id="s6wm" src="../../assets/chuokam/chuokam-title.png" style="left:50%;top:330px;height:230px;transform:translateX(-50%)">
+  <div class="el sub" id="s6s" style="left:50%;top:600px;transform:translateX(-50%)">Free to start &middot; no account needed</div>
+  <div class="el pill" id="s6p" style="left:50%;top:700px;transform:translateX(-50%)">Download on the App Store</div>
+  <div class="el line" id="s6l" style="left:50%;top:300px;transform:translateX(-50%)"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const E={out:t=>1-Math.pow(1-t,3), inout:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, back:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}, lin:t=>t};
+const base={}; // base transforms from style
+function tw(id,t,t0,t1,from,to,ease){ // returns interpolated props or null if outside and not sticky
+  const u=Math.min(1,Math.max(0,(t-t0)/(t1-t0))); const e=(ease||E.out)(u); const o={}; for(const k in to){o[k]=from[k]+(to[k]-from[k])*e;} return o; }
+function apply(el,p){ el.style.opacity=p.o==null?1:p.o; const tx=p.x||0,ty=p.y||0,s=p.s==null?1:p.s,r=p.r||0,b=p.b||0; const pre=el.dataset.pre||''; el.style.transform=`${pre} translate(${tx}px,${ty}px) scale(${s}) rotate(${r}deg)`; el.style.filter=b?`blur(${b}px)`:''; }
+function hide(el){el.style.opacity=0}
+// text in: blur+rise; text out: rise+fade
+function textIn(el,t,t0,d=0.9){ if(t<t0) return hide(el); apply(el,tw(el,t,t0,t0+d,{o:0,y:60,b:14},{o:1,y:0,b:0})); }
+function textOut(el,t,t1,d=0.6){ if(t<t1) return; const p=tw(el,t,t1,t1+d,{o:1,y:0,b:0},{o:0,y:-50,b:10}); apply(el,p); }
+function show(id,t,t0,t1){ const el=$(id); if(t<t0||t>t1+0.8){hide(el);return false;} textIn(el,t,t0); if(t>t1) textOut(el,t,t1); return true; }
+['s6wm','s6s','s6p','s6l'].forEach(id=>$(id).dataset.pre='translateX(-50%)');
+const imgs=['p1a','p1b','p1c','p1d','p1e','p1f'];
+function screen(t){ // which p1 image at time t, with crossfade
+  const seq=[[3.0,'p1a'],[5.2,'p1b'],[8.6,'p1c'],[11.6,'p1d'],[13.4,'p1e'],[16.0,'p1f']];
+  imgs.forEach(i=>$(i).style.opacity=0);
+  let cur=null; for(const [tt,id] of seq){ if(t>=tt){ if(cur){ const u=Math.min(1,(t-tt)/0.35); $(cur).style.opacity=1-u; $(id).style.opacity=u; } else $(id).style.opacity=1; cur=id; } }
+}
+function seek(t){
+  // glow
+  $('glow').style.opacity=Math.min(1,t/2)*0.9;
+  $('glow').style.transform=`translate(-50%,-50%) scale(${1+0.08*Math.sin(t*0.6)})`;
+  // S1 0-3.2
+  show('s1k',t,0.2,2.6); show('s1wm',t,0.5,2.8); show('s1sub',t,0.9,2.9);
+  // phone p1: rises at 2.6, stays to 18.5 (moves to centre at 13.2 for keep scene? keep right), exits 18.8
+  const p1=$('p1');
+  if(t<2.6) hide(p1); else {
+    let p=tw(p1,t,2.6,3.9,{o:0,y:420,s:.92,r:-4},{o:1,y:0,s:1,r:0},E.out);
+    if(t>=18.2){ const q=tw(p1,t,18.2,19.0,{o:1,y:0},{o:0,y:-120},E.out); p.o=q.o; p.y=q.y; }
+    // idle float
+    p.y=(p.y||0)+Math.sin(t*1.3)*6;
+    apply(p1,p);
+  }
+  screen(t);
+  // S2 shoot 3.2-8.4
+  show('s2',t,3.2,4.9);
+  // countdown words 5.0-8.2
+  show('cntk',t,5.0,7.9); show('cntm',t,5.4,7.9);
+  [['c3',5.4],['c2',6.2],['c1',7.0]].forEach(([id,t0])=>{ const el=$(id); if(t<t0||t>t0+0.8){hide(el);return;} const p=tw(el,t,t0,t0+0.8,{o:1,s:1.6,b:0},{o:0,s:0.9,b:6},E.out); apply(el,p); });
+  // flash at 7.8
+  $('flash').style.opacity= (t>7.8&&t<8.3)? Math.max(0,1-(t-7.8)/0.5):0;
+  // S3 pick 8.6-12.6
+  show('s3',t,8.6,12.2); show('s3m',t,9.2,12.2);
+  // S4 decorate 13.0-17.8 : p1 moves left (done above), stickers fly in around it
+  show('s4',t,13.2,17.4); show('s4h',t,13.8,17.4);
+  [['k1',13.6,-40,30,-10],['k2',13.9,40,-40,8],['k3',14.2,30,30,14],['k4',14.5,-30,-30,-8]].forEach(([id,t0,dx,dy,rot])=>{ const el=$(id); if(t<t0||t>18.6){hide(el);return;} let p=tw(el,t,t0,t0+0.9,{o:0,x:dx*4,y:dy*4,s:.5,r:rot*3},{o:1,x:0,y:0,s:1,r:rot},E.back); if(t>17.8){const q=tw(el,t,17.8,18.5,{o:1,s:1},{o:0,s:.7},E.out);p.o=q.o;p.s=q.s;} p.y+=Math.sin(t*1.1+dx)*8; apply(el,p); });
+  // S5 keep 18.6-24.6: three phones fan
+  show('s5',t,18.8,23.9); show('s5s',t,19.3,23.9);
+  [['p2',19.0,880,200,-6],['p3',19.3,1540,200,6]].forEach(([id,t0,lx,ly,rot])=>{ const el=$(id); if(t<t0||t>24.9){hide(el);return;} let p=tw(el,t,t0,t0+1.2,{o:0,y:380,s:.9,r:0},{o:1,y:0,s:.92,r:rot},E.out); if(t>24.0){const q=tw(el,t,24.0,24.8,{o:1,y:0},{o:0,y:-100});p.o=q.o;p.y=q.y;} p.y+=Math.sin(t*1.2+lx)*6; apply(el,p); });
+  // centre phone for keep: reuse p1? p1 exited; create via p1 again at centre
+  if(t>=19.1&&t<25){ const el=$('p1'); let p=tw(el,t,19.1,20.3,{o:0,y:380,s:1,r:0},{o:1,y:0,s:1.02,r:0},E.out); p.x=60; if(t>24.0){const q=tw(el,t,24.0,24.8,{o:1,y:0},{o:0,y:-100});p.o=q.o;p.y=q.y;} p.y+=Math.sin(t*1.3)*6; apply(el,p); $('p1e').style.opacity=1; imgs.filter(i=>i!=='p1e').forEach(i=>$(i).style.opacity=0); }
+  // S6 close 25-30
+  const l=$('s6l'); if(t<25.2) hide(l); else { const p=tw(l,t,25.2,26.2,{o:1},{o:1}); l.style.width=Math.round(120*E.out(Math.min(1,(t-25.2)/1)))+'px'; apply(l,p); }
+  show('s6wm',t,25.4,31); show('s6s',t,25.9,31); show('s6p',t,26.3,31);
+}
+const NOCOPY=location.search.includes('nocopy'); if(NOCOPY){['s1k','s1wm','s1sub','s2','cntk','cntm','s3','s3m','s4','s4h','s5','s5s','s6wm','s6s','s6p','s6l'].forEach(id=>{const el=$(id); el.style.display='none';});}
+window.seek=seek; seek(0);
+</script>
+</body></html>

@@ -59,6 +59,11 @@ Compared every section side by side with Figma screenshots rendered through Play
 - 14 sections, `style.css?v=18`. Deleted the unused Figma exports from `assets/chuokam/` (now 25 files, 6.1 MB incl. videos). Verified at 1920 / 1300 / 400 with no overflow or console errors.
 - Not published, not deployed: awaiting the user's approval (rule in CLAUDE.md).
 
+## 2026-12-27 — Chuokam promo (motion graphics)
+- A 30 s App-Store-style promo built as a deterministic HTML timeline (`docs/chuokam-promo/promo.html`, `window.seek(t)`), rendered frame by frame with Playwright (`render.js`, 900 JPEG frames at 1920×1080) and encoded with ffmpeg: `assets/chuokam/promo.mp4` (full cut with kinetic type) and `promo-hero.mp4` (same timeline with the copy hidden, `?nocopy=1`, for the hero background so it does not fight the page title). Scenes: title, Shoot like a booth + 하나 둘 셋 countdown, Pick your best four, Decorate it like a story (stickers fly in), Every day becomes a page (three phones), close.
+- Hero now plays `promo-hero.mp4` at 75% opacity; the prototype recording stays in section 10, which is now "Promo & Prototype" with the full film in an ODK-style frame and six timestamped beats.
+- Not published: awaiting approval.
+
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.
