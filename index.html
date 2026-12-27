@@ -36,7 +36,7 @@
         <span class="gold">Future</span> OF DIGITAL<br>
         EXPERIENCES.
       </h1>
-      <p>Designing thoughtful digital experiences for the future. I'm Edward, a product designer crafting intuitive<br>products at the intersection of UX, AI, and emerging technology.</p>
+      <p>Designing thoughtful digital experiences for the future. I'm Edward, a product designer crafting intuitive <br>products at the intersection of UX, AI, and emerging technology.</p>
     </div>
     <div class="hero-stats">
       <div class="stat">
@@ -490,6 +490,9 @@
   </script>
 
   <script src="js/hero-hall.js"></script>
+  <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
+  <script type="module" src="js/hero-webgl.js"></script>
+  <script nomodule>window.initHeroHall && window.initHeroHall();</script>
   <script>
     (function(){
       var nav = document.querySelector('.home-nav');

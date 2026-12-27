@@ -12,7 +12,7 @@ Read `docs/WORKLOG.md` for what has been done so far and what is still open.
 | `screenkey.html`, `kino.html`, `odk.html`, `informxr.html` | Other case studies |
 | `css/style.css` | Single shared stylesheet; page-specific rules are scoped by `body` class (`.revel`, `.kino`, `.screenkey`, `.odk`, `.informxr`) |
 | `revel.html` `<style>` | Revel keeps most of its own CSS inline (`rv-*` classes) |
-| `js/` | `interactions.js` (reveal animations, progress bars), `lightbox.js`, `hero-hall.js` (home 3D hero, three.js vendored) |
+| `js/` | `interactions.js` (reveal animations, progress bars), `lightbox.js`, `hero-webgl.js` (home 3D hero, three.js r165 ES module vendored in `js/vendor/` with Reflector + UnrealBloom add-ons, loaded via an importmap in `index.html`), `hero-hall.js` (the older CSS-3D hall, now only the fallback: `window.initHeroHall()` runs when WebGL is unavailable or reduced motion is set) |
 | `assets/<project>/` | Per-project images and videos; `assets/home/*-tile.webp` are the project tiles (1208×1306, Revel 1880×1000) |
 | `assets/resume/Edward_Kim_Resume.pdf` | The one resume file every Resume link points to (17 links across pages) |
 | `CNAME` | `edkims.com` |
