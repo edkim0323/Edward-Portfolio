@@ -4188,9 +4188,13 @@ ul, ol { list-style: none; }
   .chuokam .case-detail-value { min-width: 0; text-align: left; }
   .ck-hero-wall { opacity: 0.05; left: 10%; width: 160%; }
 }
-.more-work-grid .tile[href="chuokam.html"] { --oy: 18%; }
+.more-work-grid .tile[href="chuokam.html"] { --oy: 50%; }
 @media (max-width: 1100px) { .more-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .more-work-grid { grid-template-columns: 1fr; } .tile--wide { aspect-ratio: 1208 / 1306; } }
 .tile > picture { position: absolute; inset: 0; display: block; }
 .tile > picture > img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1), filter 0.6s ease; }
 .tile:hover > picture > img { transform: scale(1.03); filter: brightness(1.08); }
+/* Home: InformXR tile hidden; ODK fills the second wide slot with its portrait artwork cropped to the middle */
+.tile--wide-odk > img { object-position: 50% 52%; }
+.tile--wide { aspect-ratio: 1880 / 1000; }
+@media (max-width: 600px) { .tile--wide { aspect-ratio: 1208 / 1306; } .tile--wide-odk { aspect-ratio: 1208 / 1306; } }
