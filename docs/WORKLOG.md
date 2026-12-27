@@ -46,6 +46,13 @@ Compared every section side by side with Figma screenshots rendered through Play
 ## 2026-12-27 — WebGL hero tried and reverted
 - The home hero's CSS-3D corridor was rebuilt as a three.js WebGL scene (smooth walls, lit screens, reflective floor, bloom) in commit `231364a`, then reverted in `4045c6e` at the user's request ("change it back and do not publish it"). The CSS hall in `js/hero-hall.js` is the hero. Do not reintroduce the WebGL version unless asked; the commit is in history if it is ever wanted.
 
+## 2026-12-27 — Chuokam case study
+- New `chuokam.html` built from the user's own materials: the PRD / competitor analysis Google Doc (Dec 6), the Figma file (personas, journey map, foundations, logo concepts, 200+ final screens, final user flow with payments and edge cases, tap map, marketing site), the Korean dev-status PDF (Dec 12, seven design questions), the HTML prototype artifact and the Seoul sticker set.
+- 13 sections in the house format: Overview, Problem, Market Research (stats, competitor table, insights), Personas & Journey, PRD (positioning, pillars, P0 / non-goals / NFRs), AI Design Process (six-step timeline, tap map, human-in-the-loop decisions), Brand & Design System (tokens rendered in HTML, logo, type, stickers), User Flows, Hi-Fi screens, Monetization, Edge Cases & Handoff, Marketing Site, Outcomes & roadmap.
+- Assets in `assets/chuokam/` (~4 MB, webp). Wordmark `chuokam-title.png` was cut from the Figma cover and recolored cream. Home tiles `assets/home/chuokam-tile.webp` (portrait) and `chuokam-tile-wide.webp` composed from prototype artwork on the paper grain.
+- Home grid moved to 4 columns with two featured tiles; the "View other projects" strip now holds five tiles on every case study. `style.css?v=17`.
+- Verified at 1920 / 1100 / 400 with no horizontal overflow and no console errors. Not deployed: Netlify is not linked to `main` (confirmed on Dec 27, pushes do not change the live site), so the user needs to drag-and-drop a new build or link the repo.
+
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.

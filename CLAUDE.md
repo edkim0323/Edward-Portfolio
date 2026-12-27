@@ -10,6 +10,7 @@ Read `docs/WORKLOG.md` for what has been done so far and what is still open.
 | `index.html` | Home: 3D hero gallery, marquee, project tile grid, about, services, contact (formsubmit.co) |
 | `revel.html` | Revel Fleet Manager case study (password-gated, see below) |
 | `screenkey.html`, `kino.html`, `odk.html`, `informxr.html` | Other case studies |
+| `chuokam.html` | Chuokam case study (photo-booth diary app, AI design process). Body class `.chuokam`, accent `#c9623f`, all CSS is the `ck-*` block at the end of `style.css`. Sources: PRD Google Doc "Four-Cut Photo Booth App - Competitor Analysis and PRD", Figma `vMVVQ4Towmt1c2yYYCQIFs` (pages Persona & Journey 15:48, Foundations 0:1, Logo 73:48, Final Design 463:82601, Final User Flow 463:128030, Website 1:1298), dev-status PDF in Drive, prototype artifact `AB32Smi8RND9yZNtp5m9KQ`, stickers artifact `3MYz4a39tXCbYGE3ajK9ay`. Figma screenshots export at 1x (390 px wide screens), so `assets/chuokam/s-*.webp` are not retina. |
 | `css/style.css` | Single shared stylesheet; page-specific rules are scoped by `body` class (`.revel`, `.kino`, `.screenkey`, `.odk`, `.informxr`) |
 | `revel.html` `<style>` | Revel keeps most of its own CSS inline (`rv-*` classes) |
 | `js/` | `interactions.js` (reveal animations, progress bars), `lightbox.js`, `hero-hall.js` (home 3D hero, three.js vendored) |
@@ -40,7 +41,8 @@ python3 -m http.server 8765 &      # serve the repo root
 - Section header pattern: `.case-section-header` with `.case-section-number` ("06 /"), `.case-section-name`, `.case-section-line`. Revel's numbering intentionally mirrors the Figma file (duplicates 06 and 08, no 10).
 - Revel is designed against Figma file `Xd0wMyVuwMuAQQ5NAsYTzz`, page node `2043:6325`. Match the Figma; do not "improve" it unless asked. Section nodes: hero 2043:6339, 01 6370, 02 6420, 03 6469, 04 6664, 05 9019, 06 9134, 08 fix 9157, 09 arch 6758, 06 explorer 6943, 07 states 7073, 08 self-diag 7166, 11 feedback 7334, 12 hi-fi 7394, 13 outcomes 7405. Figma asset URLs are blocked by the proxy: use `get_screenshot` with `enableBase64Response: true` (the image is also saved under the session's tool-results folder).
 - Card style the user likes ("KINO frame"): flat `#111` card, 1px `rgba(255,255,255,0.08)` border, 2px accent line top-left that sweeps across on hover, spaced mono number, condensed uppercase title. Used by KINO problem cards and Revel research cards.
-- Every case study ends with a "Next up — View other projects" strip (`.more-work`) of the other four tiles; per-tile `object-position` / `--ts` scale in `style.css` align the baked-in artwork. Keep it in sync if a project is added.
+- Every case study ends with a "Next up — View other projects" strip (`.more-work`) of the other five tiles (5 columns on desktop, 2 at ≤1100 with the last tile spanning both, 1 on phones); per-tile `object-position` / `--ts` scale in `style.css` align the baked-in artwork. Keep it in sync if a project is added.
+- Home tile grid is 4 columns: Revel and Chuokam are `tile--wide` (span 2, 1880×1000 artwork), the other four are single 1208×1306 tiles. Chuokam swaps to its portrait tile on phones via `<picture>`.
 - Production-screens video frames follow the ODK style: full-width wrap, 1px `#5a5754` border, 24px radius, video `max-height: 864px` centered.
 - Hero background videos (ODK, Screenkey, Revel) start ~2s after load at 60% opacity, fade out on end, show a Replay button.
 
