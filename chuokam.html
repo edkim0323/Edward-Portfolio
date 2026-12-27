@@ -30,8 +30,8 @@
   <!-- CASE STUDY HERO -->
   <section class="case-hero ck-hero">
     <div class="case-hero-bg">
-      <video id="ckHeroBgVideo" class="ck-hero-bg-video" muted playsinline preload="metadata" poster="assets/chuokam/promo-hero-poster.jpg">
-        <source src="assets/chuokam/promo-hero.mp4" type="video/mp4">
+      <video id="ckHeroBgVideo" class="ck-hero-bg-video" muted playsinline preload="metadata" poster="assets/chuokam/prototype-hero-poster.jpg">
+        <source src="assets/chuokam/prototype-hero.mp4" type="video/mp4">
       </video>
       <div class="ck-hero-glow"></div>
       <div class="case-hero-gradient"></div>
@@ -667,26 +667,10 @@
   <section class="case-section ck-proto-section" id="case-proto">
     <div class="case-section-header">
       <span class="case-section-number">10 /</span>
-      <span class="case-section-name">Promo &amp; Prototype</span>
+      <span class="case-section-name">Prototype</span>
       <div class="case-section-line"></div>
     </div>
-    <h2 class="case-heading">THIRTY SECONDS OF <span class="accent">CHUOKAM</span></h2>
-    <p class="case-body">A short motion piece in the App Store style: kinetic type, the countdown, the strip, stickers flying onto a page. Built from the design system's own fonts and screens and rendered frame by frame.</p>
-    <div class="ck-film">
-      <video autoplay loop muted playsinline preload="metadata" poster="assets/chuokam/promo-poster.jpg">
-        <source src="assets/chuokam/promo.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="ck-film-beats">
-      <span><i>00:00</i>Chuokam. Every day, a page worth keeping.</span>
-      <span><i>00:03</i>Shoot like a booth. 하나, 둘, 셋!</span>
-      <span><i>00:09</i>Pick your best four, then a frame.</span>
-      <span><i>00:13</i>Decorate it like a story.</span>
-      <span><i>00:19</i>Every day becomes a page.</span>
-      <span><i>00:25</i>Free to start, no account needed.</span>
-    </div>
-
-    <div class="ck-proto" style="margin-top:88px;">
+    <div class="ck-proto">
       <div class="ck-proto-text">
         <h2 class="case-heading">A RECORD OF THE <span class="accent">PROTOTYPE</span></h2>
         <p class="case-body">The tappable prototype, built on the same tokens as the Figma file, walked through once from first launch to sharing a page. This is the build testers used in week one.</p>
@@ -948,7 +932,7 @@
         <button data-target="case-ai" class="kino-progress-btn">07 AI Process</button>
         <button data-target="case-system" class="kino-progress-btn">08 System</button>
         <button data-target="case-flows" class="kino-progress-btn">09 Flows</button>
-        <button data-target="case-proto" class="kino-progress-btn">10 Promo</button>
+        <button data-target="case-proto" class="kino-progress-btn">10 Prototype</button>
         <button data-target="case-plus" class="kino-progress-btn">11 Plus</button>
         <button data-target="case-edge" class="kino-progress-btn">12 Edge Cases</button>
         <button data-target="case-site" class="kino-progress-btn">13 Site</button>
@@ -1014,13 +998,13 @@
           replayBtn.classList.remove('visible');
           heroVid.currentTime = 0;
           heroVid.play();
-          heroVid.style.opacity = '0.75';
+          heroVid.style.opacity = '0.6';
         });
       }
       setTimeout(function() {
         var p = heroVid.play();
         if (p && p.catch) p.catch(function(){});
-        heroVid.style.opacity = '0.75';
+        heroVid.style.opacity = '0.6';
       }, 2000);
     })();
 

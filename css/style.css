@@ -4425,12 +4425,3 @@ ul, ol { list-style: none; }
 .ck-hero-bg-video { left: 50%; transform: translate(-26%, -50%); }
 @media (max-width: 1200px) { .ck-hero-bg-video { transform: translate(-50%, -50%); opacity: 0.35 !important; } }
 @media (max-width: 760px) { .ck-jm-graph { overflow-x: auto; scrollbar-width: thin; } .ck-emotion-graph { min-width: 760px; } .ck-emotion-graph text { font-size: 15px; } }
-/* Chuokam promo film (ODK-style frame) and hero cut */
-.ck-hero-bg-video { transform: translate(-50%, -50%); }
-.ck-film { width: 100%; margin-top: 40px; border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #0c0c0c; display: flex; justify-content: center; }
-.ck-film video { display: block; max-width: 100%; max-height: 864px; width: auto; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-.ck-film-beats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 20px; }
-.ck-film-beats span { font-size: 13px; line-height: 19px; color: #8a8680; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; }
-.ck-film-beats i { display: block; font-style: normal; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--ck); margin-bottom: 6px; }
-@media (max-width: 1100px) { .ck-film-beats { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 600px) { .ck-film-beats { grid-template-columns: repeat(2, 1fr); } .ck-film { border-radius: 14px; } }
