@@ -43,6 +43,9 @@ Compared every section side by side with Figma screenshots rendered through Play
 - Whether Netlify is now linked to `main` or was deployed by drag-and-drop is not known from here; if a later push does not show up on the live site, it was drag-and-drop and needs repeating.
 - A Netlify token was declined, so Claude cannot deploy directly.
 
+## 2026-12-27 — WebGL hero tried and reverted
+- The home hero's CSS-3D corridor was rebuilt as a three.js WebGL scene (smooth walls, lit screens, reflective floor, bloom) in commit `231364a`, then reverted in `4045c6e` at the user's request ("change it back and do not publish it"). The CSS hall in `js/hero-hall.js` is the hero. Do not reintroduce the WebGL version unless asked; the commit is in history if it is ever wanted.
+
 ### Open ideas / not done
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.
