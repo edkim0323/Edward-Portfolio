@@ -52,6 +52,8 @@ python3 -m http.server 8765 &      # serve the repo root
 
 ## Publishing
 
+- **Ask first (user rule, 2026-12-27):** do not republish the preview artifact or hand over a deploy until the user approves the change. Stop at verified local renders (screenshots) and ask. Git commits and pushes are fine; they do not reach the live site.
+
 - Preview artifact (claude.ai): https://claude.ai/artifact/YVmcsS7RdRKqKA2ttscxvW — republish changed files only; large files (videos) are already uploaded.
 - Live site: Netlify, custom domain edkims.com. The user deployed the current `main` on 2026-12-25. It is not confirmed whether Netlify is linked to `main` (auto-deploy on push) or was updated by drag-and-drop: after pushing, check the live site (`curl -s https://edkims.com/ | grep -o 'style.css?v=[0-9]*'` and compare to the repo) and, if it is stale, hand the user a `git archive --format=zip main` to drop on the Deploys page, or ask them to link the repo (production branch `main`, no build command, publish dir `/`). No Netlify token is stored for Claude; the user declined to add one.
 - Git: work and push on `main`. The older `claude/build-portfolio-website-9hFb7` branch carried the same history during the Dec 2025 sessions and was kept in sync; it can be deleted once Netlify follows `main`.
