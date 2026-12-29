@@ -66,3 +66,9 @@ Compared every section side by side with Figma screenshots rendered through Play
 
 ## 2026-12-29 — Home grid: InformXR hidden, three columns
 - Artifact comments: tile outline dimmed (6%/18%, then 4%/12%); "revert the selected projects grid before removing InformXR" → restored; "replace chuokam in inform xr section" → swapped (InformXR wide, Chuokam single; built `assets/home/informxr-tile-wide.webp`); then chat: "remove inform xr / hide it" + "I want to keep this grid layout" (screenshot of the live 3-col grid) → InformXR tile commented out, `.tile-grid` set to 3 columns (Revel wide, four singles), published as preview v174. Live site still manual (drop zip).
+
+## 2026-12-29 — Live tiles, Chuokam in the hero, card outlines (preview v175)
+- Comment "add chuokam prototypes in this banner as well" → `assets/hero/ck-{cam-layout,pick,reveal,edit}.webp` added to `works[]` in `hero-hall.js` (`?v=2`).
+- Comment "make the mockup screens more interactive. show live prototype if possible inside the devices" → tiles rebuilt as cover link + `.tile-live` device layer; Chuokam iframes the HTML prototype (`prototype/chuokam/`, 15 files, 1.3 MB), the other four play their demo mp4s in CSS phone/browser frames. Verified: hover reveals, Chuokam prototype responds to clicks inside the tile, sizes correct at 1920/1100/400 (container-query units).
+- Comment "background outline is too dimmed" + chat "selected projects blended to each other" → outline 14%/30%, tile bg #141414, gap 20px.
+- Netlify still manual; zip rebuilt from `main`.
