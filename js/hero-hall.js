@@ -7,7 +7,7 @@
   if (!root) return;
 
   // Grouped by company, hung in this order along the walls
-  var W = 16 / 9, M = 480 / 1024;
+  var W = 16 / 9, M = 480 / 1024, C = 390 / 844;
   var works = [
     { src: 'assets/hero/revel-fleet.webp', ar: W, label: 'Revel' },
     { src: 'assets/hero/revel-detail.webp', ar: W, label: 'Revel' },
@@ -23,7 +23,11 @@
     { src: 'assets/hero/odk-home.webp', ar: 1200 / 670, label: 'Ondemand Korea' },
     { src: 'assets/hero/odk-detail.webp', ar: W, label: 'Ondemand Korea' },
     { src: 'assets/hero/odk-mobile.webp', ar: 480 / 1039, label: 'Ondemand Korea' },
-    { src: 'assets/hero/odk-mobile-detail.webp', ar: 480 / 1039, label: 'Ondemand Korea' }
+    { src: 'assets/hero/odk-mobile-detail.webp', ar: 480 / 1039, label: 'Ondemand Korea' },
+    { src: 'assets/hero/ck-cam-layout.webp', ar: C, label: 'Chuokam' },
+    { src: 'assets/hero/ck-pick.webp', ar: C, label: 'Chuokam' },
+    { src: 'assets/hero/ck-reveal.webp', ar: C, label: 'Chuokam' },
+    { src: 'assets/hero/ck-edit.webp', ar: C, label: 'Chuokam' }
   ];
   var phones = works.filter(function (w) { return w.ar < 1; });
 
