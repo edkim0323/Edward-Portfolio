@@ -63,3 +63,6 @@ Compared every section side by side with Figma screenshots rendered through Play
 - Clean up `assets/`: several duplicate images under different names (e.g. `kino/mobile-screens.png` = `final-mobile-1.png`, `odk/odk-production.mp4` = `odk-hero-bg.mp4`).
 - Overview detail rows and the competitive table overflow slightly at 420px wide.
 - Delete the `claude/build-portfolio-website-9hFb7` branch once Netlify follows `main`.
+
+## 2026-12-29 — Home grid: InformXR hidden, three columns
+- Artifact comments: tile outline dimmed (6%/18%, then 4%/12%); "revert the selected projects grid before removing InformXR" → restored; "replace chuokam in inform xr section" → swapped (InformXR wide, Chuokam single; built `assets/home/informxr-tile-wide.webp`); then chat: "remove inform xr / hide it" + "I want to keep this grid layout" (screenshot of the live 3-col grid) → InformXR tile commented out, `.tile-grid` set to 3 columns (Revel wide, four singles), published as preview v174. Live site still manual (drop zip).
