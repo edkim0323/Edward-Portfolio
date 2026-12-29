@@ -4422,8 +4422,9 @@ ul, ol { list-style: none; }
   .ck-tapmap-row > span:nth-child(2)::before { content: "tap  "; color: #5a5754; font-family: 'DM Mono', monospace; font-size: 10px; }
   .ck-tapmap-row--head { display: none; }
 }
-.ck-hero-bg-video { left: 50%; transform: translate(-26%, -50%); }
-@media (max-width: 1200px) { .ck-hero-bg-video { transform: translate(-50%, -50%); opacity: 0.35 !important; } }
+/* Chuokam hero: full-width recording of the marketing site (comment 2026-12-29), centred like the ODK / Screenkey heroes */
+.ck-hero-bg-video { left: 50%; transform: translate(-50%, -50%); }
+@media (max-width: 1200px) { .ck-hero-bg-video { opacity: 0.35 !important; } }
 @media (max-width: 760px) { .ck-jm-graph { overflow-x: auto; scrollbar-width: thin; } .ck-emotion-graph { min-width: 760px; } .ck-emotion-graph text { font-size: 15px; } }
 /* tile outlines, subtler (comment 2026-12-29) */
 .tile { border-color: rgba(255,255,255,0.14); background: #141414; }
@@ -4498,4 +4499,30 @@ ul, ol { list-style: none; }
 .tile:not(.is-live) .tl-touch > :not(.tl-tag) { visibility: hidden; }
 @media (max-width: 600px) { .tile-live { top: 16%; bottom: 20%; left: 10%; right: 10%; } .tl-tag { margin: 12px 0 0 14px; } }
 .tl-tag { z-index: 3; max-width: calc(100% - 28px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (hover: hover) { .tl-tag--proto::after { content: ' · tap inside'; color: rgba(255,255,255,0.55); } }
+/* Device frames sized explicitly (width AND height) so the media fits in every browser;
+   Safari ignored the aspect-ratio-derived height and let the video spill out of the frame (2026-12-29) */
+.tl-phone {
+  box-sizing: border-box;
+  width: min(100cqw, calc(100cqh * 9 / 19.2)); height: min(100cqh, calc(100cqw * 19.2 / 9));
+  aspect-ratio: auto; padding: 0; overflow: hidden;
+}
+.tl-phone > video, .tl-phone > iframe {
+  position: absolute; left: 2.8%; top: 1.3%; width: 94.4%; height: 97.4%;
+}
+.tl-browser {
+  position: relative; display: block; box-sizing: border-box;
+  width: min(100cqw, calc(100cqh * var(--ar, 1.6))); height: min(100cqh, calc(100cqw / var(--ar, 1.6)));
+  aspect-ratio: auto;
+}
+.tl-browser::before { position: absolute; left: 0; right: 0; top: 0; }
+.tl-browser > video { position: absolute; left: 0; top: 26px; width: 100%; height: calc(100% - 26px); }
+/* Logo and meta stay in front of the device while it plays (comment 2026-12-29) */
+.tile-info { z-index: 3; }
+.tile.is-live .tile-info::before {
+  content: ''; position: absolute; left: -20px; right: -20px; bottom: -20px; top: -40px; z-index: -1;
+  background: linear-gradient(to top, rgba(8,8,8,0.9), rgba(8,8,8,0.55) 60%, rgba(8,8,8,0));
+}
+.tile.is-live .tile-title, .tile.is-live .tile-meta { position: relative; }
+.tile-live { bottom: 22%; }
+.tile--main .tile-live { bottom: 20%; }
+@media (max-width: 600px) { .tile-live { bottom: 24%; } }

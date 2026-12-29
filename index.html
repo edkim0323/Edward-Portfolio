@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <a href="#work" class="skip-to-content">Skip to main content</a>
@@ -158,7 +158,7 @@
           <div class="tl-browser" style="--ar: 1.981"><video muted loop playsinline preload="none" data-src="assets/odk/odk-production.mp4"></video></div>
         </div>
       </div>
-      <div class="tile tile--proto">
+      <div class="tile">
         <a class="tile-cover" href="chuokam.html">
           <img src="assets/home/chuokam-tile.webp" alt="Chuokam photo diary app">
           <div class="tile-info">
@@ -167,8 +167,8 @@
           </div>
         </a>
         <div class="tile-live" aria-hidden="true">
-          <span class="tl-tag tl-tag--proto">Live prototype</span>
-          <div class="tl-phone tl-phone--proto"><iframe data-src="prototype/chuokam/index.html" title="Chuokam prototype (interactive)" loading="lazy" tabindex="-1"></iframe></div>
+          <span class="tl-tag">Prototype</span>
+          <div class="tl-phone"><video muted loop playsinline preload="none" data-src="assets/chuokam/prototype-phone.mp4"></video></div>
         </div>
       </div>
       <!-- InformXR tile hidden at the user's request (2026-12-29); restore by uncommenting.
@@ -532,7 +532,7 @@
 
   <script>
   // Selected Projects: hover (or keyboard focus) reveals the prototype inside a device.
-  // Videos load on first reveal; the Chuokam phone is the real HTML prototype and stays tappable.
+  // Videos load on first reveal (the Chuokam phone plays the prototype recording like the others).
   (function () {
     var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     document.querySelectorAll('.tile-grid .tile').forEach(function (tile) {
