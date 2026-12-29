@@ -4425,3 +4425,6 @@ ul, ol { list-style: none; }
 .ck-hero-bg-video { left: 50%; transform: translate(-26%, -50%); }
 @media (max-width: 1200px) { .ck-hero-bg-video { transform: translate(-50%, -50%); opacity: 0.35 !important; } }
 @media (max-width: 760px) { .ck-jm-graph { overflow-x: auto; scrollbar-width: thin; } .ck-emotion-graph { min-width: 760px; } .ck-emotion-graph text { font-size: 15px; } }
+/* tile outlines, subtler (comment 2026-12-29) */
+.tile { border-color: rgba(255,255,255,0.06); }
+.tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.18); }
