@@ -4428,3 +4428,4 @@ ul, ol { list-style: none; }
 /* tile outlines, subtler (comment 2026-12-29) */
 .tile { border-color: rgba(255,255,255,0.04); }
 .tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.12); }
+.tile--wide-ixr > img { object-position: 50% 50%; }
