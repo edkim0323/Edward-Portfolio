@@ -4429,3 +4429,7 @@ ul, ol { list-style: none; }
 .tile { border-color: rgba(255,255,255,0.04); }
 .tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.12); }
 .tile--wide-ixr > img { object-position: 50% 50%; }
+/* Home grid with InformXR hidden: three columns, Revel wide, four singles */
+.tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .tile-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .tile-grid { grid-template-columns: 1fr; } }
