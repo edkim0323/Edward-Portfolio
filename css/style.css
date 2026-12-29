@@ -4357,7 +4357,7 @@ ul, ol { list-style: none; }
 .ck-node-dot--end { border-color: var(--ck); background: #141110; }
 
 /* 10 prototype & device frames */
-.ck-proto { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 72px; align-items: center; }
+.ck-proto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 72px; align-items: start; }
 .ck-proto-steps { list-style: none; padding: 0; margin: 32px 0 0; border-top: 1px solid rgba(255,255,255,0.08); }
 .ck-proto-steps li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 15px; line-height: 23px; color: #c8c5c0; }
 .ck-proto-steps li span { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 1px; color: var(--ck); padding-top: 3px; }
@@ -4387,6 +4387,8 @@ ul, ol { list-style: none; }
 .ck-browser-bar span { margin-left: 12px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #8a8680; background: #0f0f0f; border-radius: 6px; padding: 4px 12px; }
 .ck-browser-body { max-height: 900px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; }
 .ck-browser-body img { display: block; width: 100%; height: auto; }
+.ck-browser-body--video { max-height: none; overflow: visible; }
+.ck-browser-body--video video { display: block; width: 100%; height: auto; }
 
 /* responsive */
 @media (max-width: 1400px) {
