@@ -4664,3 +4664,45 @@ ul, ol { list-style: none; }
   .chuokam .impact-stat-v2:last-child { border-bottom: 0 !important; }
   .chuokam .ck-ai-rules, .chuokam .ck-callout--tall, .chuokam .ck-handoff { padding-left: 20px; }
 }
+
+/* Chuokam AI process: 3-column grid (2 rows of 3) */
+.chuokam .ck-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ck-line); border-left: 1px solid var(--ck-line); }
+.chuokam .ck-step { display: flex; flex-direction: column; gap: 0; padding: 32px 28px 30px; border: 0; border-right: 1px solid var(--ck-line); border-bottom: 1px solid var(--ck-line); }
+.chuokam .ck-step:last-child { border-bottom: 1px solid var(--ck-line); }
+.chuokam .ck-step-head { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 28px; }
+.chuokam .ck-step-body { max-width: none; display: flex; flex-direction: column; flex: 1; }
+.chuokam .ck-step h3 { font-size: 26px; min-height: 2.1em; }
+.chuokam .ck-step p { font-size: 14px; line-height: 22px; flex: 1; margin-bottom: 20px; }
+.chuokam .ck-step-tool { border-top: 1px solid var(--ck-line); padding-top: 14px; }
+@media (max-width: 1100px) { .chuokam .ck-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .chuokam .ck-timeline { grid-template-columns: 1fr; }
+  .chuokam .ck-step { padding: 26px 20px; }
+  .chuokam .ck-step h3 { min-height: 0; }
+}
+
+/* Chuokam user flows: each flow a panel, steps wrap in a 4-up grid (no side scroll) */
+.chuokam .ck-flow { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; margin-top: 0; padding: 40px 0; border-top: 1px solid var(--ck-line, rgba(255,255,255,0.1)); }
+.chuokam .ck-flow:first-of-type { margin-top: 56px; }
+.chuokam .ck-flow-head { flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; }
+.chuokam .ck-flow-num { font-size: 12px; }
+.chuokam .ck-flow-num::before { content: "FLOW "; }
+.chuokam .ck-flow-head h3 { font-size: 28px; line-height: 1.05; }
+.chuokam .ck-flow-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; overflow: visible; padding: 0; counter-reset: ckstep; }
+.chuokam .ck-node { flex: none; min-height: 96px; counter-increment: ckstep; }
+.chuokam .ck-node span::after { content: counter(ckstep, decimal-leading-zero); float: right; color: #5c5955; letter-spacing: 1px; }
+.chuokam .ck-node::after { right: -32px; width: 32px; }
+.chuokam .ck-node::before { right: -32px; }
+.chuokam .ck-node:nth-child(4n)::after, .chuokam .ck-node:nth-child(4n)::before { display: none; }
+.chuokam .ck-flow-legend { margin-top: 0; padding-top: 28px; border-top: 1px solid var(--ck-line, rgba(255,255,255,0.1)); }
+@media (max-width: 1100px) {
+  .chuokam .ck-flow { grid-template-columns: 1fr; gap: 24px; }
+  .chuokam .ck-flow-head { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 760px) {
+  .chuokam .ck-flow-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .chuokam .ck-node::after { right: -24px; width: 24px; } .chuokam .ck-node::before { right: -24px; }
+  .chuokam .ck-node:nth-child(4n)::after, .chuokam .ck-node:nth-child(4n)::before { display: block; }
+  .chuokam .ck-node:nth-child(2n)::after, .chuokam .ck-node:nth-child(2n)::before { display: none; }
+}
+.chuokam .ck-node:last-child::after, .chuokam .ck-node:last-child::before { display: none !important; }
