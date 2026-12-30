@@ -4365,6 +4365,8 @@ ul, ol { list-style: none; }
 .ck-device { margin: 0; }
 .ck-device-screen { position: relative; aspect-ratio: 390 / 844; background: #141211; border-radius: 44px; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.08), inset 0 0 0 1px rgba(255,255,255,0.04); }
 .ck-device-screen img, .ck-device-screen video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 34px; background: #fbf5ea; }
+.ck-device-screen iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 34px; background: #2b2420; }
+.ck-live-device { width: 340px; max-width: 100%; margin: 48px auto 0; }
 .ck-device-island { position: absolute; left: 50%; top: calc(10px + 3.4%); transform: translateX(-50%); width: 27%; height: 3.2%; border-radius: 999px; background: #0b0b0b; }
 .ck-device figcaption { margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a8680; text-align: center; }
 .ck-device--video { width: 360px; max-width: 100%; justify-self: end; }
