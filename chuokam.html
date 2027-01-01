@@ -8,8 +8,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:ital,wght@0,300;0,400;1,300&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@700&family=DM+Mono&family=DM+Sans:wght@400&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500&family=Gaegu:wght@400;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=26">
+  <style>
+    /* ── Password gate (same mechanism as revel.html) ── */
+    html.ck-locked body > *:not(.ck-gate) { display: none !important; }
+    html.ck-locked { overflow: hidden; }
+    html:not(.ck-locked) .ck-gate { display: none; }
+    .ck-gate { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 24px; background: radial-gradient(ellipse at 50% 40%, #1a120e 0%, #0a0a0a 60%); color: #f4f1ec; }
+    .ck-gate-box { width: 100%; max-width: 420px; text-align: center; }
+    .ck-gate-logo { height: 28px; width: auto; margin: 0 auto 36px; display: block; }
+    .ck-gate-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #c9623f; margin-bottom: 16px; }
+    .ck-gate-title { font-family: 'Bebas Neue', sans-serif; font-size: 56px; line-height: 1; letter-spacing: 1px; margin: 0 0 14px; color: #f4f1ec; }
+    .ck-gate-text { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: #9e9b97; margin: 0 0 28px; }
+    .ck-gate-form { display: flex; gap: 8px; }
+    .ck-gate-input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; color: #f4f1ec; font-family: 'JetBrains Mono', monospace; font-size: 15px; letter-spacing: 2px; outline: none; transition: border-color 0.2s ease; }
+    .ck-gate-input:focus { border-color: #c9623f; }
+    .ck-gate-input::placeholder { color: #5a5754; letter-spacing: 1px; font-family: 'Inter', sans-serif; }
+    .ck-gate-btn { height: 48px; padding: 0 22px; border-radius: 4px; border: 1px solid #c9623f; background: #c9623f; color: #fffcf6; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    .ck-gate-btn:hover { background: #b04e2d; border-color: #b04e2d; }
+    .ck-gate-error { min-height: 20px; margin-top: 12px; font-family: 'DM Mono', monospace; font-size: 12px; color: #ef6b6b; opacity: 0; transition: opacity 0.2s ease; }
+    .ck-gate-error.is-visible { opacity: 1; }
+    .ck-gate.is-shake .ck-gate-form { animation: ckShake 0.4s ease; }
+    @keyframes ckShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+    .ck-gate-back { display: inline-block; margin-top: 32px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #6b6966; text-decoration: none; }
+    .ck-gate-back:hover { color: #f4f1ec; }
+  </style>
 </head>
 <body class="chuokam">
+  <script>try { if (sessionStorage.getItem('ckUnlocked') !== '1') document.documentElement.classList.add('ck-locked'); } catch (e) { document.documentElement.classList.add('ck-locked'); }</script>
+  <div class="ck-gate" id="ckGate" role="dialog" aria-modal="true" aria-labelledby="ckGateTitle">
+    <div class="ck-gate-box">
+      <img class="ck-gate-logo" src="assets/home/logo.png" alt="Edward Kim">
+      <div class="ck-gate-label">Case study &middot; Password protected</div>
+      <h2 class="ck-gate-title" id="ckGateTitle">Chuokam</h2>
+      <p class="ck-gate-text">This work is in progress. Enter the password to view the case study.</p>
+      <form class="ck-gate-form" id="ckGateForm" autocomplete="off">
+        <input class="ck-gate-input" id="ckGateInput" type="password" placeholder="Password" aria-label="Password" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="ck-gate-btn" type="submit">Unlock</button>
+      </form>
+      <div class="ck-gate-error" id="ckGateError" aria-live="polite">Incorrect password. Try again.</div>
+      <a class="ck-gate-back" href="index.html">&larr; Back to projects</a>
+    </div>
+  </div>
   <a href="#case-overview" class="skip-to-content">Skip to main content</a>
 
   <!-- NAV -->
@@ -985,5 +1024,45 @@
     })();
   </script>
 
+  <script>
+    // Password gate (hash only; the password is not in the repo — see CLAUDE.md to change it)
+    (function () {
+      var HASH = 'cbfad02f9ed2a8d1e08d8f74f5303e9eb93637d47f82ab6f1c15871cf8dd0481';
+      var gate = document.getElementById('ckGate');
+      var form = document.getElementById('ckGateForm');
+      var input = document.getElementById('ckGateInput');
+      var err = document.getElementById('ckGateError');
+      if (!gate || !form) return;
+      function sha256(str) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        });
+      }
+      function unlock() {
+        try { sessionStorage.setItem('ckUnlocked', '1'); } catch (e) {}
+        document.documentElement.classList.remove('ck-locked');
+        window.scrollTo(0, 0);
+        var v = document.getElementById('ckHeroBgVideo');
+        var rb = document.getElementById('ckReplayBtn');
+        if (rb) rb.classList.remove('visible');
+        if (v) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); v.style.opacity = '0.6'; }
+        window.dispatchEvent(new Event('scroll'));
+      }
+      function fail() {
+        err.classList.add('is-visible');
+        gate.classList.remove('is-shake'); void gate.offsetWidth; gate.classList.add('is-shake');
+        input.select();
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = input.value.trim();
+        if (!val) { input.focus(); return; }
+        var check = (window.crypto && crypto.subtle) ? sha256(val) : Promise.reject(new Error('no-subtle'));
+        check.then(function (h) { if (h === HASH) unlock(); else fail(); }).catch(fail);
+      });
+      input.addEventListener('input', function () { err.classList.remove('is-visible'); });
+      if (document.documentElement.classList.contains('ck-locked')) setTimeout(function () { input.focus(); }, 50);
+    })();
+  </script>
 </body>
 </html>
