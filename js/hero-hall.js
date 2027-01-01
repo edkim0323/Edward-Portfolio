@@ -23,11 +23,12 @@
     { src: 'assets/hero/odk-home.webp', ar: 1200 / 670, label: 'Ondemand Korea' },
     { src: 'assets/hero/odk-detail.webp', ar: W, label: 'Ondemand Korea' },
     { src: 'assets/hero/odk-mobile.webp', ar: 480 / 1039, label: 'Ondemand Korea' },
-    { src: 'assets/hero/odk-mobile-detail.webp', ar: 480 / 1039, label: 'Ondemand Korea' },
-    { src: 'assets/hero/ck-cam-layout.webp', ar: C, label: 'Chuokam' },
-    { src: 'assets/hero/ck-pick.webp', ar: C, label: 'Chuokam' },
-    { src: 'assets/hero/ck-reveal.webp', ar: C, label: 'Chuokam' },
-    { src: 'assets/hero/ck-edit.webp', ar: C, label: 'Chuokam' }
+    { src: 'assets/hero/odk-mobile-detail.webp', ar: 480 / 1039, label: 'Ondemand Korea' }
+    // Chuokam screens hidden for now (user comment 2027-01-01); uncomment to hang them again:
+    // { src: 'assets/hero/ck-cam-layout.webp', ar: C, label: 'Chuokam' },
+    // { src: 'assets/hero/ck-pick.webp', ar: C, label: 'Chuokam' },
+    // { src: 'assets/hero/ck-reveal.webp', ar: C, label: 'Chuokam' },
+    // { src: 'assets/hero/ck-edit.webp', ar: C, label: 'Chuokam' }
   ];
   var phones = works.filter(function (w) { return w.ar < 1; });
 
