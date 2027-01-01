@@ -4443,9 +4443,10 @@ ul, ol { list-style: none; }
 .ck-hero-bg-video { left: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 1200px) { .ck-hero-bg-video { opacity: 0.35 !important; } }
 @media (max-width: 760px) { .ck-jm-graph { overflow-x: auto; scrollbar-width: thin; } .ck-emotion-graph { min-width: 760px; } .ck-emotion-graph text { font-size: 15px; } }
-/* tile outlines, subtler (comment 2026-12-29) */
-.tile { border-color: rgba(255,255,255,0.14); background: #141414; }
-.tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.3); }
+/* tile outlines, subtler (comments 2026-12-29 and 2027-01-01: "too stand out") */
+.tile { border-color: rgba(255,255,255,0.06); background: #121212; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+.tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.16); }
+.tile::after { border-radius: inherit; }
 .tile-grid { gap: 20px; }
 .tile--wide-ixr > img { object-position: 50% 50%; }
 /* Home grid with InformXR hidden: three columns, Revel wide, four singles */
