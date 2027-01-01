@@ -4372,11 +4372,15 @@ ul, ol { list-style: none; }
 .ck-device--video { width: 360px; max-width: 100%; justify-self: end; }
 .ck-device-frame { justify-self: end; align-self: stretch; display: flex; align-items: center; justify-content: center; width: 420px; max-width: 100%; border-radius: 32px; background: radial-gradient(circle at 50% 42%, var(--ck-soft, rgba(201,98,63,0.14)) 0%, transparent 72%); padding: 40px 20px; }
 .ck-device-frame .ck-device { width: 340px; max-width: 100%; }
-#case-live .ck-proto { align-items: center; grid-template-columns: minmax(0, 1fr) 420px; gap: 80px; max-width: 1180px; }
-#case-live .ck-device-frame { justify-self: start; width: min(420px, 100%); }
+#case-live .ck-proto { align-items: center; grid-template-columns: minmax(0, 1fr) 440px; gap: 80px; max-width: 1200px; }
+/* Live prototype frame: same flat box as the Screenkey / ODK production-screen videos */
+#case-live .ck-live-fig { margin: 0; width: min(440px, 100%); justify-self: start; }
+#case-live .ck-live-frame { border: 1px solid #5a5754; border-radius: 24px; overflow: hidden; background: #000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+#case-live .ck-live-frame video { display: block; width: auto; height: auto; max-width: 100%; max-height: 760px; border-radius: 12px; background: #fbf5ea; }
+#case-live .ck-live-fig figcaption { margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a8680; text-align: center; }
 @media (max-width: 1100px) {
   #case-live .ck-proto { grid-template-columns: minmax(0, 1fr); max-width: none; gap: 40px; }
-  #case-live .ck-device-frame { justify-self: center; }
+  #case-live .ck-live-fig { justify-self: center; }
 }
 .ck-devices { display: grid; gap: 28px; margin-top: 32px; }
 .ck-devices--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
