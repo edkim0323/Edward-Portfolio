@@ -4443,10 +4443,9 @@ ul, ol { list-style: none; }
 .ck-hero-bg-video { left: 50%; transform: translate(-50%, -50%); }
 @media (max-width: 1200px) { .ck-hero-bg-video { opacity: 0.35 !important; } }
 @media (max-width: 760px) { .ck-jm-graph { overflow-x: auto; scrollbar-width: thin; } .ck-emotion-graph { min-width: 760px; } .ck-emotion-graph text { font-size: 15px; } }
-/* tile outlines, subtler (comments 2026-12-29 and 2027-01-01: "too stand out") */
-.tile { border-color: rgba(255,255,255,0.06); background: #121212; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
-.tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.16); }
-.tile::after { border-radius: inherit; }
+/* tile outlines, subtler (comment 2026-12-29) */
+.tile { border-color: rgba(255,255,255,0.14); background: #141414; }
+.tile:hover, .tile:focus-visible { border-color: rgba(255,255,255,0.3); }
 .tile-grid { gap: 20px; }
 .tile--wide-ixr > img { object-position: 50% 50%; }
 /* Home grid with InformXR hidden: three columns, Revel wide, four singles */
@@ -4725,3 +4724,36 @@ ul, ol { list-style: none; }
 
 /* Chuokam — recorded prototype device */
 .ck-live-device figcaption { text-align: center; margin-top: 18px; }
+
+/* Selected Projects — soft bento tiles (refs: no hard outlines, faint top-lit hairline) */
+.tile-grid { gap: 14px; }
+.tile { border: 0 !important; border-radius: 20px; background: #0e0e10; box-shadow: none; isolation: isolate; }
+.tile::before {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.015) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity 0.4s ease;
+}
+.tile:hover, .tile:focus-visible { border: 0 !important; }
+.tile:hover::before { background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 100%); }
+.tile .tl-tag { border-color: rgba(255,255,255,0.08); }
+
+/* Selected Projects — cover art slightly dimmed at rest */
+.tile-cover > img { opacity: 0.82; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1), filter 0.6s ease, opacity 0.5s ease; }
+.tile:hover .tile-cover > img, .tile:focus-within .tile-cover > img { opacity: 1; }
+
+/* Selected Projects — bento style per reference 1: black tiles on a grey grid, thin gaps, no outlines */
+.tile-grid { gap: 8px; padding: 8px; background: #1a1a1a; border-radius: 6px; max-width: calc(1800px - 48px); width: calc(100% - 48px); }
+.tile { border-radius: 4px; background: #050505; }
+.tile::before { display: none; }
+.tile:hover, .tile:focus-visible { box-shadow: none; }
+@media (max-width: 900px) { .tile-grid { width: calc(100% - 32px); padding: 6px; gap: 6px; } }
+
+/* Home: the page itself is a shade lighter than the black project tiles (comment 2027-01-02: "no separate grey frame around the grid") */
+body.home { background: #141414; }
+body.home .home-nav { background: linear-gradient(to bottom, rgba(20,20,20,0.55), rgba(20,20,20,0)); }
+body.home .home-nav.is-scrolled { background: rgba(20,20,20,0.9); }
+body.home .tile-grid { background: transparent; padding: 0 24px; border-radius: 0; width: auto; max-width: 1800px; gap: 12px; }
+body.home .tile { background: #050505; border-radius: 6px; }
+@media (max-width: 900px) { body.home .tile-grid { width: auto; padding: 0 16px; gap: 10px; } }
